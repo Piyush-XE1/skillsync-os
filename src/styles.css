@@ -77,6 +77,8 @@
   --deep: #3346ff;
   --brand: #3346ff;
   --brand-ink: #ffffff;
+  /* Home header; the launch cover is always --brand. */
+  --hero: var(--brand);
   --brand-pop: #ffd23f;
   --ink: #1d1f4e;
 
@@ -195,29 +197,30 @@
   --deep: #0c6f82;
 }
 
-/* --- Dark theme: deep blue, never black. Bright areas become the accents, and
-   solid blocks and the brand block stay exactly as they are. --- */
+/* --- Dark theme: close to black. Colour appears as text, icons, bars and
+   buttons; nothing large glows. --- */
 :root:where([data-theme="dark"]) {
-  --foreground: #f0f1ff;
-  --surface: #22255a;
-  --surface-elevated: #272a63;
-  --card: #22255a;
-  --popover: #272a63;
-  --muted-foreground: #b9bde6;
+  --foreground: #f1f2f8;
+  --surface: #13141b;
+  --surface-elevated: #191b24;
+  --card: #13141b;
+  --popover: #191b24;
+  --muted-foreground: #a5a8ba;
   --success: #86dc8c;
   --warning: #ffd23f;
   --danger: #ff9ea2;
   --info: #8cc7ff;
-  --border: #363a78;
-  --border-strong: #666bb0;
-  --input: #666bb0;
-  --scrim: rgb(8 9 30 / 0.72);
+  --border: #262934;
+  --border-strong: #5b5f74;
+  --input: #5b5f74;
+  --scrim: rgb(0 0 0 / 0.7);
+  --hero: #12162f;
   color-scheme: dark;
 }
 :root:where([data-theme="dark"]),
 :where([data-theme="dark"]) [data-area] {
-  --background: color-mix(in oklab, var(--area) 5%, #12143a);
-  --surface-2: color-mix(in oklab, var(--area) 11%, #22255a);
+  --background: color-mix(in oklab, var(--area) 2%, #07080c);
+  --surface-2: color-mix(in oklab, var(--area) 7%, #1c1e28);
   --primary: var(--area);
   --primary-glow: color-mix(in oklab, var(--area) 82%, white);
   --primary-foreground: var(--ink);
@@ -255,6 +258,35 @@
   color-scheme: light;
 }
 
+/* In the dark a solid block becomes a dim tint with its colour in the details.
+   Previews of Android widgets keep the widgets' real colours. */
+[data-theme="dark"] .block-solid:not([data-preview]) {
+  background: color-mix(in oklab, var(--area) 17%, #0b0c11);
+  color: #f1f2f8;
+  --foreground: #f1f2f8;
+  --muted-foreground: color-mix(in oklab, var(--area) 34%, #a5a8ba);
+  --primary: var(--area);
+  --primary-glow: color-mix(in oklab, var(--area) 82%, white);
+  --primary-foreground: var(--ink);
+  --secondary: var(--area);
+  --success: #86dc8c;
+  --warning: #ffd23f;
+  --danger: #ff9ea2;
+  --info: #8cc7ff;
+  --surface: color-mix(in oklab, var(--area) 27%, #0b0c11);
+  --surface-2: color-mix(in oklab, var(--area) 31%, #0b0c11);
+  --card: var(--surface);
+  --surface-elevated: var(--surface);
+  --background: color-mix(in oklab, var(--area) 10%, #0b0c11);
+  --border: color-mix(in oklab, var(--area) 32%, #0b0c11);
+  --border-strong: color-mix(in oklab, var(--area) 55%, #0b0c11);
+  --ring: var(--area);
+  color-scheme: dark;
+}
+[data-theme="dark"] .block-solid:not([data-preview]) > svg {
+  color: var(--area);
+}
+
 /* The brand's own block: cobalt with white type. Launch screen and Home. */
 .block-brand {
   background: var(--brand);
@@ -279,12 +311,19 @@
   --muted-foreground: #565981;
 }
 
+[data-theme="dark"] .home-hero {
+  background: var(--hero);
+  --muted-foreground: #a9aecb;
+  --surface: #1e2445;
+  --surface-2: #2a3157;
+  --border: #2a3157;
+}
 [data-theme="dark"] .home-sheet {
   --primary-foreground: var(--ink);
-  background: #1b1e4e;
-  color: #f0f1ff;
-  --foreground: #f0f1ff;
-  --muted-foreground: #b9bde6;
+  background: #1e2445;
+  color: #f1f2f8;
+  --foreground: #f1f2f8;
+  --muted-foreground: #a9aecb;
 }
 
 /* Until the app has drawn, the page carries the splash screen's colour. */
@@ -420,7 +459,7 @@ html.booting {
   pointer-events: none;
 }
 html[data-status-bar="on-brand"] .status-strip {
-  background: var(--brand);
+  background: var(--hero);
 }
 
 html {

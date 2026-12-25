@@ -315,6 +315,7 @@ function WidgetPreview({
     return (
       <div
         data-area="notes"
+        data-preview
         className="block-solid pointer-events-none select-none rounded-3xl px-4 pb-6 pt-3.5"
       >
         <div className="flex items-center justify-between">
@@ -331,6 +332,7 @@ function WidgetPreview({
       <div className="pointer-events-none flex select-none items-center gap-3">
         <div
           data-area="expenses"
+          data-preview
           className="block-solid flex h-[60px] w-[60px] shrink-0 flex-col items-center justify-center rounded-[18px]"
         >
           <span className="text-[28px] font-medium leading-none">+</span>
@@ -347,7 +349,11 @@ function WidgetPreview({
   const done = snapshot?.today.habitsDone ?? 0;
   const total = snapshot?.today.habitsTotal ?? 0;
   return (
-    <div data-area="habits" className="block-solid pointer-events-none select-none rounded-3xl p-3">
+    <div
+      data-area="habits"
+      data-preview
+      className="block-solid pointer-events-none select-none rounded-3xl p-3"
+    >
       <div className="flex items-center justify-between px-0.5 text-[15px] font-bold">
         <span>Habits</span>
         <span>

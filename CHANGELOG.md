@@ -9,7 +9,7 @@ All notable changes to SkillSync OS are documented here.
 - **New look across the whole app: bright, never black.** Pages are lightly
   tinted, cards are white, and each area has its own colour (focus, habits,
   money, code…) for its dashboard tile, page header and buttons.
-- **Dark theme, in deep blue.** Profile has Light, Dark and Match phone; light is
+- **Dark theme, close to black.** Profile has Light, Dark and Match phone; light is
   the default.
 - **New Home.** The header shows how much of today is done and the next thing to
   do, which can be ticked off (and undone) right there. Adding a task moved into

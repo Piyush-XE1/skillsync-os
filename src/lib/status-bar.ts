@@ -1,9 +1,11 @@
 import { nativeSetTheme } from "@/lib/native/bridge";
 
 /** Page colour behind the WebView; matches --background without an area. */
-export const PAGE_COLORS = { light: "#eef1ff", dark: "#15173a" } as const;
+export const PAGE_COLORS = { light: "#eef1ff", dark: "#0b0c11" } as const;
 /** Colour of the splash screen and the Home hero. */
 export const BRAND_COLOR = "#3346ff";
+/** Home header in the dark theme; matches --hero. */
+const DARK_HERO_COLOR = "#12162f";
 
 export type StatusBarTone = "on-brand" | "on-page";
 let current: StatusBarTone | null = null;
@@ -25,6 +27,6 @@ export function syncStatusBar(): void {
   root.dataset.statusBar = current;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", onBrand ? BRAND_COLOR : page);
+    ?.setAttribute("content", onBrand ? (dark ? DARK_HERO_COLOR : BRAND_COLOR) : page);
   void nativeSetTheme(onBrand || dark ? "dark" : "light", page);
 }

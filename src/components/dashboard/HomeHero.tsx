@@ -49,7 +49,7 @@ export function HomeHero() {
   return (
     <header
       ref={ref}
-      className="block-brand -mt-[max(var(--safe-top),12px)] mb-7 rounded-b-[36px] px-5 pb-5 pt-[calc(max(var(--safe-top),12px)+8px)] lg:mt-0 lg:rounded-[36px] lg:p-8"
+      className="block-brand home-hero -mt-[max(var(--safe-top),12px)] mb-7 rounded-b-[36px] px-5 pb-5 pt-[calc(max(var(--safe-top),12px)+8px)] lg:mt-0 lg:rounded-[36px] lg:p-8"
     >
       <div className="flex items-center justify-between gap-4">
         <p className="min-w-0 truncate text-[14px] font-semibold text-muted-foreground">
