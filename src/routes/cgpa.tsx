@@ -96,29 +96,29 @@ function CgpaPage() {
         eyebrow={
           <Link to="/profile" className="page-back-link" aria-label="Back to profile">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">Academic / record</span>
+            <span className="truncate">Profile</span>
           </Link>
         }
-        title="CGPA Tracker."
+        title="CGPA Tracker"
         subtitle="Semester-wise SGPA on the standard 10-point scale."
         right={<PrimaryAction label="Add Semester" onClick={addSemester} />}
       />
 
-      <div className="space-y-6 px-5 lg:px-2 lg:auto-grid-wide lg:items-start lg:space-y-0">
+      <div className="space-y-6 px-3 lg:px-0 lg:auto-grid-wide lg:items-start lg:space-y-0">
         <section className="space-y-3">
           {/* Hero CGPA */}
           <Card className="relative overflow-hidden p-6">
             <div className="pointer-events-none absolute inset-0 gradient-mesh opacity-60" />
             <div className="relative flex items-center justify-between">
               <div>
-                <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="flex items-center gap-2 text-[12px] font-medium text-muted-foreground">
                   <GraduationCap className="h-3.5 w-3.5" strokeWidth={2} />
                   Cumulative GPA
                 </div>
-                <div className="mt-2 text-[46px] font-semibold leading-none tracking-tight">
+                <div className="mt-2 text-[46px] font-extrabold leading-none tracking-[-0.04em]">
                   {hydrated && cgpa !== null ? cgpa.toFixed(2) : "—"}
                 </div>
-                <div className="mt-2 text-[12px] text-muted-foreground">
+                <div className="mt-2 text-[13px] text-muted-foreground">
                   {credits} graded credits · {breakdown.subjects} subjects
                 </div>
               </div>
@@ -131,10 +131,10 @@ function CgpaPage() {
                 {GRADE_KEYS.map((g) => (
                   <div
                     key={g}
-                    className="rounded-[10px] border border-white/[0.06] bg-white/[0.03] px-2 py-1.5 text-center"
+                    className="rounded-2xl border border-transparent bg-surface-2 px-2 py-1.5 text-center"
                   >
                     <div className="text-[13px] font-semibold">{breakdown.counts[g] ?? 0}</div>
-                    <div className="text-[10px] text-muted-foreground">{g}</div>
+                    <div className="text-[12px] text-muted-foreground">{g}</div>
                   </div>
                 ))}
               </div>
@@ -147,7 +147,7 @@ function CgpaPage() {
               <Target className="h-4 w-4 text-[var(--primary)]" strokeWidth={1.75} />
               Target simulator
             </div>
-            <p className="text-[12px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               Pick a target CGPA — SkillSync computes the SGPA your remaining semesters need.
             </p>
             <div className="flex items-center gap-3">
@@ -158,19 +158,19 @@ function CgpaPage() {
                 step={0.1}
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
-                className="w-24 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-center text-[15px] font-semibold focus:border-[var(--primary)]/40 focus:outline-none"
+                className="w-24 rounded-2xl border border-transparent bg-surface-2 px-3 py-2 text-center text-[15px] font-semibold focus:border-[var(--primary)]/40 focus:outline-none"
               />
-              <span className="text-[12.5px] text-muted-foreground">target CGPA</span>
+              <span className="text-[13px] text-muted-foreground">target CGPA</span>
             </div>
             {hydrated && cgpa !== null && targetNum > cgpa ? (
               required !== null ? (
-                <div className="rounded-[10px] border border-success/20 bg-success/10 px-3 py-2.5 text-[12.5px] text-success">
+                <div className="rounded-2xl border border-success/20 bg-success/10 px-3 py-2.5 text-[13px] text-success">
                   <TrendingUp className="mr-1 inline h-3.5 w-3.5" strokeWidth={2} />
                   You need an average of <strong>{required.toFixed(2)}</strong> in your remaining
                   semesters to reach {targetNum.toFixed(1)}.
                 </div>
               ) : (
-                <div className="rounded-[10px] border border-warning/20 bg-warning/10 px-3 py-2.5 text-[12.5px] text-warning">
+                <div className="rounded-2xl border border-warning/20 bg-warning/10 px-3 py-2.5 text-[13px] text-warning">
                   That target is mathematically out of reach — aim slightly lower and keep grinding.
                 </div>
               )
@@ -185,7 +185,7 @@ function CgpaPage() {
             <Card className="p-8 text-center">
               <Calculator className="mx-auto h-8 w-8 text-muted-foreground/50" strokeWidth={1.5} />
               <div className="mt-3 text-[14px] font-medium">No semesters yet</div>
-              <p className="mx-auto mt-1 max-w-[240px] text-[12.5px] text-muted-foreground">
+              <p className="mx-auto mt-1 max-w-[240px] text-[13px] text-muted-foreground">
                 Add a semester, drop in subjects with credits and grades, and watch your CGPA
                 compute itself.
               </p>
@@ -197,12 +197,12 @@ function CgpaPage() {
                 <Card key={sem.id} className="space-y-3 p-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.05] text-[13px] font-semibold">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground/[0.05] text-[13px] font-semibold">
                         {sem.number}
                       </span>
                       <div>
                         <div className="text-[13.5px] font-semibold">Semester {sem.number}</div>
-                        <div className="text-[11px] text-muted-foreground">
+                        <div className="text-[12px] text-muted-foreground">
                           {sem.subjects.length} subjects · {semCredits} credits
                         </div>
                       </div>
@@ -224,16 +224,16 @@ function CgpaPage() {
                       {sem.subjects.map((sub) => (
                         <div
                           key={sub.id}
-                          className="flex items-center gap-2 rounded-[10px] border border-white/[0.05] bg-white/[0.02] px-3 py-2"
+                          className="flex flex-wrap items-center gap-2 rounded-2xl bg-surface-2 px-3 py-2.5"
                         >
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate text-[12.5px] font-medium">{sub.name}</div>
-                            <div className="text-[10.5px] text-muted-foreground">
+                          <div className="min-w-0 flex-1 basis-full sm:basis-0">
+                            <div className="truncate text-[14px] font-semibold">{sub.name}</div>
+                            <div className="text-[12px] text-muted-foreground">
                               {sub.code ? `${sub.code} · ` : ""}
                               {sub.credits} credits
                             </div>
                           </div>
-                          <div className="flex items-center gap-1">
+                          <div className="flex w-full items-center gap-1 sm:w-auto">
                             {GRADE_KEYS.map((g) => (
                               <button
                                 key={g}
@@ -242,10 +242,10 @@ function CgpaPage() {
                                   haptics.selection();
                                 }}
                                 className={cn(
-                                  "flex h-7 w-7 items-center justify-center rounded-md text-[11px] font-semibold transition-colors",
+                                  "flex h-9 min-w-0 flex-1 items-center justify-center rounded-lg text-[13px] font-semibold sm:w-9 transition-colors",
                                   sub.grade === g
                                     ? "gradient-primary text-white"
-                                    : "text-muted-foreground hover:bg-white/[0.05]",
+                                    : "text-muted-foreground hover:bg-foreground/[0.05]",
                                 )}
                               >
                                 {g}
@@ -254,9 +254,9 @@ function CgpaPage() {
                             <button
                               onClick={() => deleteCgpaSubject(sem.id, sub.id)}
                               aria-label={`Remove ${sub.name}`}
-                              className="ml-1 flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-danger/10 hover:text-danger"
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger"
                             >
-                              <Trash2 className="h-3 w-3" strokeWidth={1.75} />
+                              <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                             </button>
                           </div>
                         </div>
@@ -266,7 +266,7 @@ function CgpaPage() {
 
                   <button
                     onClick={() => setOpenSubject(sem.id)}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-white/[0.1] py-2.5 text-[12.5px] font-medium text-muted-foreground transition-colors hover:border-white/[0.2] hover:text-foreground"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border py-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:border-border hover:text-foreground"
                   >
                     <Plus className="h-3.5 w-3.5" strokeWidth={2} /> Add subject
                   </button>

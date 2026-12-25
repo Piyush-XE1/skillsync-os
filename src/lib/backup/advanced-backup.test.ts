@@ -544,6 +544,7 @@ describe("Advanced Backup System", () => {
           hasCompletedFirstLaunch: false,
           onboardingCompleted: false,
           graphicsQuality: "automatic",
+          appearance: "light",
           background: "aurora",
           accent: "#7c3aed",
           haptics: true,

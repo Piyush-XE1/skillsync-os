@@ -42,7 +42,7 @@ export function TooltipContent({
     <span
       role="tooltip"
       className={cn(
-        "pointer-events-none absolute left-1/2 z-50 hidden w-max max-w-56 -translate-x-1/2 rounded-xl border border-white/[0.1] bg-black/90 px-3 py-2 text-left text-[11.5px] leading-relaxed text-white shadow-xl backdrop-blur-md group-hover/tooltip:block",
+        "pointer-events-none absolute left-1/2 z-50 hidden w-max max-w-56 -translate-x-1/2 rounded-xl border border-border bg-[var(--brand)] px-3 py-2 text-left text-[12px] leading-relaxed text-white shadow-xl backdrop-blur-md group-hover/tooltip:block",
         side === "top" ? "bottom-full mb-2" : "top-full mt-2",
         className,
       )}

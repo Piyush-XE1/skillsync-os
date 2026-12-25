@@ -1,30 +1,28 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { toast } from "sonner";
-import { Bell, Check, LayoutGrid, Plus, Search, SlidersHorizontal, X } from "lucide-react";
+import { Check, LayoutGrid, SlidersHorizontal } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { WidgetGrid } from "@/components/widgets/WidgetGrid";
+import { HomeHero } from "@/components/dashboard/HomeHero";
 import { DashboardGuidance } from "@/components/dashboard/DashboardGuidance";
 import { WidgetCustomizer } from "@/components/widgets/WidgetCustomizer";
 import { useAppStore } from "@/store/useAppStore";
-import { visibleWidgets } from "@/lib/widgets";
 import { haptics } from "@/lib/haptics";
 import { sound } from "@/lib/sound";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SkillSync OS — Personal Dashboard & Monograph" },
+      { title: "SkillSync OS — Dashboard" },
       {
         name: "description",
         content:
           "Your local-first dashboard for aims, learning, habits, projects, identity, reflection, and deliberate practice.",
       },
-      { property: "og:title", content: "SkillSync OS — Personal Dashboard & Monograph" },
+      { property: "og:title", content: "SkillSync OS — Dashboard" },
       {
         property: "og:description",
-        content: "The working dashboard you own, paired with a quieter personal monograph.",
+        content: "Study, habits, money and goals in one private dashboard.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -33,41 +31,18 @@ export const Route = createFileRoute("/")({
   component: Dashboard,
 });
 
-function greeting(): string {
-  const hour = new Date().getHours();
-  if (hour < 5) return "A quiet hour";
-  if (hour < 12) return "Good morning";
-  if (hour < 17) return "Good afternoon";
-  if (hour < 22) return "Good evening";
-  return "The day closes";
-}
-
-/**
- * The working dashboard remains intact: guidance, every persisted widget,
- * customization, drag/keyboard reordering, and quick task entry. Only the old
- * oversized TodayHero tile is retired. The identity work leads the page and the
- * complete working dashboard remains directly beneath it. The in-app Quote and
- * Timer blocks were intentionally removed from this screen.
- */
+/** The dashboard: greeting, guidance, and the widget grid the user arranges. */
 function Dashboard() {
-  const profile = useAppStore((state) => state.profile);
   const layout = useAppStore((state) => state.widgets);
   const modules = useAppStore((state) => state.preferences.modules);
 
   const [customizing, setCustomizing] = useState(false);
   const [openCustomizer, setOpenCustomizer] = useState(false);
 
-  const shownCount = visibleWidgets(layout, modules).length;
-  const firstName = profile.name.trim().split(/\s+/)[0] || "Learner";
-
   const startCustomizing = () => {
     haptics.impact();
     sound.open();
     setCustomizing(true);
-    toast("Customize mode", {
-      description: "Drag a card by its grip to rearrange. Tap × to remove one.",
-      duration: 4200,
-    });
   };
 
   const finishCustomizing = () => {
@@ -78,18 +53,15 @@ function Dashboard() {
 
   return (
     <AppShell>
-      <TypographicHomeHeader firstName={firstName} />
+      <HomeHero />
 
-      <div className="px-5 py-4 lg:px-2 lg:py-6">
+      <div className="px-3 lg:px-0">
         <DashboardGuidance />
 
         <section aria-labelledby="dashboard-heading">
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <h2
-              id="dashboard-heading"
-              className="font-editorial text-xl font-normal tracking-[-0.02em] text-foreground"
-            >
-              {customizing ? "Drag to rearrange · × removes" : "Dashboard"}
+          <div className="mb-3 flex items-center justify-between gap-4 px-2 lg:px-0">
+            <h2 id="dashboard-heading" className="editorial-section-title">
+              {customizing ? "Drag to rearrange" : "Dashboard"}
             </h2>
 
             <div className="flex shrink-0 items-center gap-2">
@@ -102,27 +74,19 @@ function Dashboard() {
                       sound.open();
                       setOpenCustomizer(true);
                     }}
-                    className="pressable flex h-10 items-center gap-1.5 border border-border bg-surface px-3 text-[11px] font-semibold uppercase tracking-[0.1em]"
+                    className="pressable bg-surface flex h-10 items-center gap-2 rounded-full px-4 text-[13px] font-bold"
                   >
-                    <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span className="hidden sm:inline">Widgets</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={finishCustomizing}
-                    className="pressable gradient-primary flex h-10 items-center gap-1.5 border border-primary px-3.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary-foreground"
-                  >
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-                    Done
+                    <SlidersHorizontal className="h-4 w-4" strokeWidth={2} />
+                    Widgets
                   </button>
                 </>
               ) : (
                 <button
                   type="button"
                   onClick={startCustomizing}
-                  className="pressable flex h-10 items-center gap-1.5 border border-border bg-surface px-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+                  className="pressable bg-surface flex h-10 items-center gap-2 rounded-full px-4 text-[13px] font-bold"
                 >
-                  <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <LayoutGrid className="h-4 w-4" strokeWidth={2} />
                   Customize
                 </button>
               )}
@@ -130,43 +94,19 @@ function Dashboard() {
           </div>
 
           {customizing ? (
-            <div className="mb-4 flex items-center gap-2 border border-dashed border-primary/40 bg-primary/[0.04] px-3.5 py-2.5 text-[12px] text-muted-foreground">
+            <div className="mb-4 flex items-center gap-2 rounded-2xl border border-dashed border-primary/40 bg-primary/[0.04] px-3.5 py-2.5 text-[13px] text-muted-foreground">
               <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-primary" strokeWidth={2} />
               <span className="min-w-0 flex-1">
-                Drag by the grip, or focus one and press{" "}
-                <kbd className="border border-border bg-surface-2 px-1 font-numerical text-[10px]">
-                  Space
-                </kbd>{" "}
-                then the arrow keys.
+                Hold a card by its dots to move it. Tap × to take it off.
+                <span className="hidden lg:inline">
+                  {" "}
+                  With a keyboard, press Space and then the arrow keys.
+                </span>
               </span>
-              <button
-                type="button"
-                onClick={() => {
-                  sound.close();
-                  setCustomizing(false);
-                }}
-                aria-label="Exit customize mode"
-                className="pressable flex h-7 w-7 items-center justify-center border border-border bg-surface-2 text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-3.5 w-3.5" strokeWidth={2} />
-              </button>
             </div>
           ) : null}
 
           <WidgetGrid customizing={customizing} />
-
-          {!customizing ? (
-            <div className="mt-6 flex justify-center">
-              <button
-                type="button"
-                onClick={startCustomizing}
-                className="pressable flex min-h-10 items-center gap-1.5 border-b border-border px-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
-              >
-                <Plus className="h-3.5 w-3.5" strokeWidth={2} />
-                Add or arrange widgets
-              </button>
-            </div>
-          ) : null}
         </section>
       </div>
 
@@ -179,146 +119,17 @@ function Dashboard() {
       />
 
       {customizing ? (
-        <button
-          type="button"
-          onClick={finishCustomizing}
-          className={cn(
-            "gradient-primary fixed bottom-28 right-6 z-30 flex h-12 items-center gap-2 border border-primary px-5",
-            "transition-transform active:scale-[0.98] lg:bottom-10 lg:right-10",
-          )}
-        >
-          <Check className="h-5 w-5 text-primary-foreground" strokeWidth={2.25} />
-          <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-primary-foreground">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--safe-bottom),10px)+88px)] z-30 flex justify-center lg:bottom-10">
+          <button
+            type="button"
+            onClick={finishCustomizing}
+            className="pressable gradient-primary pointer-events-auto flex h-14 items-center gap-2 rounded-full px-6 text-[15px] font-bold shadow-[var(--shadow-float)]"
+          >
+            <Check className="h-5 w-5" strokeWidth={2.5} />
             Done
-          </span>
-        </button>
-      ) : (
-        <Link
-          to="/planner"
-          aria-label="Add task"
-          onClick={() => {
-            haptics.tap();
-            sound.tap();
-          }}
-          className="gradient-primary fixed bottom-28 right-6 z-30 flex h-12 w-12 items-center justify-center gap-2 border border-primary transition-transform active:scale-[0.98] lg:bottom-10 lg:right-10 lg:w-auto lg:px-5"
-        >
-          <Plus className="h-5 w-5 text-primary-foreground" strokeWidth={2.25} />
-          <span className="hidden text-[12px] font-semibold uppercase tracking-[0.1em] text-primary-foreground lg:inline">
-            Add task
-          </span>
-        </Link>
-      )}
-    </AppShell>
-  );
-}
-
-function TypographicHomeHeader({ firstName }: { firstName: string }) {
-  const words = greeting().split(" ");
-  const lead = words.shift() ?? "Good";
-  const remainder = words.join(" ");
-
-  return (
-    <header className="px-5 lg:px-2">
-      <div className="flex items-center justify-between gap-4 border-y border-border py-3">
-        <div className="font-numerical text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
-          Index / SkillSync OS
+          </button>
         </div>
-        <nav aria-label="Home utilities" className="flex items-center gap-1">
-          <Link
-            to="/search"
-            aria-label="Search SkillSync"
-            onClick={() => sound.select()}
-            className="pressable flex h-9 w-9 items-center justify-center border border-transparent text-muted-foreground hover:border-border hover:text-foreground"
-          >
-            <Search className="h-4 w-4" strokeWidth={1.6} />
-          </Link>
-          <Link
-            to="/notifications"
-            aria-label="Notifications"
-            onClick={() => sound.select()}
-            className="pressable relative flex h-9 w-9 items-center justify-center border border-transparent text-muted-foreground hover:border-border hover:text-foreground"
-          >
-            <Bell className="h-4 w-4" strokeWidth={1.6} />
-            <UnreadBadge />
-          </Link>
-        </nav>
-      </div>
-
-      <div className="py-9 sm:py-12 lg:py-16">
-        <div className="editorial-kicker mb-5">Field notes / Today</div>
-        <h1 className="text-balance leading-[0.82] tracking-[-0.065em]">
-          <span className="font-sans text-xl font-light text-foreground/90 sm:text-2xl">
-            {lead}{" "}
-            {remainder ? (
-              <em className="font-editorial font-normal text-primary">{remainder}</em>
-            ) : null}
-            ,{" "}
-          </span>
-          <span className="font-editorial text-2xl font-normal sm:text-3xl">
-            <ChromaticWord value={firstName} />
-            <span className="text-primary">.</span>
-          </span>
-        </h1>
-      </div>
-    </header>
-  );
-}
-
-const LETTER_COLOURS = [
-  "text-primary",
-  "text-foreground",
-  "text-info",
-  "text-foreground",
-  "text-success",
-  "text-foreground",
-  "text-danger",
-];
-
-function ChromaticWord({ value }: { value: string }) {
-  return (
-    <span aria-label={value}>
-      {Array.from(value).map((letter, index) => (
-        <span
-          aria-hidden="true"
-          className={LETTER_COLOURS[index % LETTER_COLOURS.length]}
-          key={`${letter}-${index}`}
-        >
-          {letter}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function TypeRibbon() {
-  const phrase = "LEARN / BUILD / FOCUS / REVIEW / ITERATE / ";
-  return (
-    <div
-      className="type-ribbon border-y border-border py-3"
-      aria-label="Learn, build, focus, review, iterate"
-    >
-      <div className="type-ribbon-track font-numerical text-[10px] font-semibold tracking-[0.2em] text-muted-foreground">
-        <span>{phrase}</span>
-        <span aria-hidden="true" className="text-primary">
-          {phrase}
-        </span>
-        <span aria-hidden="true">{phrase}</span>
-        <span aria-hidden="true" className="text-info">
-          {phrase}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function UnreadBadge() {
-  const unread = useAppStore(
-    (state) => state.notifications?.items?.filter((item) => !item.read).length ?? 0,
-  );
-  if (!unread) return null;
-  return (
-    <span className="font-numerical absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[8px] font-bold text-primary-foreground">
-      {unread > 9 ? "9+" : unread}
-    </span>
+      ) : null}
+    </AppShell>
   );
 }

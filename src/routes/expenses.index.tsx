@@ -145,7 +145,7 @@ function ExpenseRow({
         touchAction: "pan-y",
       }}
       className={cn(
-        "group/row relative flex items-start gap-2 rounded-[6px] border border-border bg-card py-3 pl-1.5 pr-3",
+        "group/row relative flex items-start gap-2 rounded-2xl border border-transparent bg-card py-3 pl-1.5 pr-3",
         "transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease-out-soft)]",
         "[@media(hover:hover)_and_(pointer:fine)]:hover:border-border-strong [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface",
         dragging &&
@@ -161,10 +161,8 @@ function ExpenseRow({
 
       <span
         className={cn(
-          "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border transition-colors",
-          credit
-            ? "border-success/25 bg-success/10 text-success"
-            : "border-danger/25 bg-danger/10 text-danger",
+          "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
+          credit ? "bg-success/15 text-success" : "bg-danger/15 text-danger",
         )}
         aria-hidden
       >
@@ -178,20 +176,20 @@ function ExpenseRow({
       <div className="min-w-0 flex-1">
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
-            <div className="font-editorial truncate text-[16px] font-normal leading-tight tracking-[-0.015em] text-foreground">
+            <div className="font-editorial truncate text-[16px] leading-tight tracking-[-0.015em] text-foreground">
               {tx.title}
             </div>
             {tx.description ? (
-              <div className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-muted-foreground">
+              <div className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
                 {tx.description}
               </div>
             ) : null}
             {tx.tags?.length ? (
-              <div className="font-numerical mt-1.5 truncate text-[8.5px] uppercase tracking-[0.1em] text-primary">
-                {tx.tags.join(" / ")}
+              <div className="font-numerical mt-1.5 truncate text-[11px] text-primary">
+                {tx.tags.map((tag) => tag.charAt(0).toUpperCase() + tag.slice(1)).join(", ")}
               </div>
             ) : null}
-            <div className="font-numerical mt-1.5 text-[9px] uppercase tracking-[0.06em] text-muted-foreground">
+            <div className="font-numerical mt-1.5 text-[11px] text-muted-foreground">
               {new Date(tx.at).toLocaleDateString(undefined, {
                 day: "numeric",
                 month: "long",
@@ -319,22 +317,20 @@ function ExpenseFormFields({
             onClick={() => patch({ type: kind })}
             aria-pressed={form.type === kind}
             className={
-              "font-numerical min-h-11 flex-1 rounded-[5px] border py-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors " +
+              "font-numerical min-h-11 flex-1 rounded-xl py-2.5 text-[14px] font-semibold transition-colors " +
               (form.type === kind
                 ? kind === "credit"
-                  ? "border-success/35 bg-success/10 text-success"
-                  : "border-danger/35 bg-danger/10 text-danger"
-                : "border-border bg-background text-muted-foreground")
+                  ? "bg-success text-primary-foreground"
+                  : "bg-danger text-primary-foreground"
+                : "bg-surface-2 text-muted-foreground")
             }
           >
-            {kind}
+            {kind === "credit" ? "Money in" : "Money out"}
           </button>
         ))}
       </div>
       <label className="block space-y-1.5">
-        <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-          Title
-        </span>
+        <span className="font-numerical text-[11px] font-medium text-muted-foreground">Title</span>
         <TextField
           value={form.title}
           onChange={(event) => patch({ title: event.target.value })}
@@ -342,7 +338,7 @@ function ExpenseFormFields({
         />
       </label>
       <label className="block space-y-1.5">
-        <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+        <span className="font-numerical text-[11px] font-medium text-muted-foreground">
           Description
         </span>
         <TextArea
@@ -354,7 +350,7 @@ function ExpenseFormFields({
       </label>
       <div className="grid grid-cols-2 gap-2">
         <label className="block space-y-1.5">
-          <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="font-numerical text-[11px] font-medium text-muted-foreground">
             Amount
           </span>
           <TextField
@@ -368,9 +364,7 @@ function ExpenseFormFields({
           />
         </label>
         <label className="block space-y-1.5">
-          <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-            Date
-          </span>
+          <span className="font-numerical text-[11px] font-medium text-muted-foreground">Date</span>
           <TextField
             type="date"
             value={form.date}
@@ -379,7 +373,7 @@ function ExpenseFormFields({
         </label>
       </div>
       <div className="space-y-1.5">
-        <span className="font-numerical block text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+        <span className="font-numerical block text-[11px] font-medium text-muted-foreground">
           Tags
         </span>
         <TagPicker
@@ -581,27 +575,27 @@ function ExpensesPage() {
         eyebrow={
           <Link to="/profile" className="page-back-link" aria-label="Back to profile">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">Money / personal ledger</span>
+            <span className="truncate">Profile</span>
           </Link>
         }
-        title="Expenses."
+        title="Expenses"
         subtitle="A clear, local record of what comes in, what goes out, and when it happened."
         right={<PrimaryAction label="Add Expense" onClick={openAdd} />}
       />
 
-      <div className="space-y-4 px-5 pb-24 lg:px-2">
-        <div className="card-surface flex items-center gap-3 border-l-primary px-4 py-3.5 sm:px-5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-[color-mix(in_oklab,var(--primary)_30%,var(--border))] bg-[color-mix(in_oklab,var(--primary)_9%,var(--surface))] text-primary-glow">
+      <div className="space-y-4 px-3 pb-24 lg:px-0">
+        <div className="card-surface flex items-center gap-3 px-4 py-3.5 sm:px-5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary-glow">
             <TrendingDown className="h-4 w-4" strokeWidth={1.8} />
           </span>
           <div className="min-w-0 flex-1" role="status" aria-live="polite">
-            <div className="font-numerical text-[9px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+            <div className="font-numerical text-[11px] font-semibold text-muted-foreground">
               Monthly spending pace
             </div>
             <div
               title={paceLabel}
               className={cn(
-                "font-editorial mt-0.5 truncate text-[15px] tracking-[-0.015em]",
+                "font-editorial mt-0.5 text-[15px] leading-snug tracking-[-0.015em]",
                 pace && pace.remaining < 0 ? "text-danger" : "text-foreground",
               )}
             >
@@ -614,7 +608,7 @@ function ExpensesPage() {
               setBudgetDraft(monthlyBudget > 0 ? String(monthlyBudget) : "");
               setBudgetOpen(true);
             }}
-            className="font-numerical pressable min-h-10 shrink-0 rounded-[4px] border border-border-strong px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.08em] text-primary-glow transition-colors hover:bg-surface-2"
+            className="font-numerical pressable min-h-10 shrink-0 rounded-xl bg-surface-2 px-3.5 py-2 text-[13px] font-semibold transition-colors hover:bg-border"
           >
             {monthlyBudget > 0 ? "Edit budget" : "Set budget"}
           </button>
@@ -622,7 +616,7 @@ function ExpensesPage() {
 
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             strokeWidth={1.75}
           />
           <TextField
@@ -630,7 +624,7 @@ function ExpensesPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search title, description or tags"
             aria-label="Search expenses"
-            className="pl-10 pr-10"
+            className="bg-surface pl-10 pr-10"
           />
           {query ? (
             <button
@@ -643,7 +637,7 @@ function ExpensesPage() {
           ) : null}
         </div>
 
-        <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="-mx-3 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {FILTERS.map((f) => (
             <button
               key={f}
@@ -655,10 +649,10 @@ function ExpensesPage() {
                 setFilter(f);
               }}
               className={cn(
-                "font-numerical min-h-10 shrink-0 rounded-[4px] border px-3 py-2 text-[9px] font-medium uppercase tracking-[0.08em] transition-colors",
+                "font-numerical min-h-10 shrink-0 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors",
                 filter === f
-                  ? "border-primary bg-[color-mix(in_oklab,var(--primary)_10%,var(--surface))] text-primary-glow"
-                  : "border-border bg-background text-muted-foreground hover:border-border-strong hover:text-foreground",
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-surface text-muted-foreground hover:text-foreground",
               )}
             >
               {f}
@@ -689,10 +683,10 @@ function ExpensesPage() {
           <section key={g.key} className="space-y-3">
             <div className="flex items-end justify-between gap-3 border-b border-border px-1 pb-2.5">
               <div className="flex min-w-0 items-baseline gap-2.5">
-                <h2 className="font-editorial truncate text-[22px] font-normal leading-none tracking-[-0.03em] text-foreground">
+                <h2 className="font-editorial truncate text-[22px] font-extrabold leading-none tracking-[-0.04em] text-foreground">
                   {g.label}
                 </h2>
-                <span className="font-numerical shrink-0 text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                <span className="font-numerical shrink-0 text-[11px] text-muted-foreground">
                   {g.list.length} {g.list.length === 1 ? "entry" : "entries"}
                 </span>
               </div>
@@ -704,25 +698,19 @@ function ExpensesPage() {
             <Card className="overflow-hidden p-0">
               <div className="grid grid-cols-3 text-center">
                 <div className="border-r border-border px-2 py-3.5">
-                  <div className="font-numerical text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
-                    Credit
-                  </div>
+                  <div className="font-numerical text-[11px] text-muted-foreground">Credit</div>
                   <div className="font-numerical mt-1.5 text-[14px] font-semibold tracking-[-0.04em] text-success">
                     {fmtMoney(g.credit)}
                   </div>
                 </div>
                 <div className="border-r border-border px-2 py-3.5">
-                  <div className="font-numerical text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
-                    Debit
-                  </div>
+                  <div className="font-numerical text-[11px] text-muted-foreground">Debit</div>
                   <div className="font-numerical mt-1.5 text-[14px] font-semibold tracking-[-0.04em] text-danger">
                     {fmtMoney(g.debit)}
                   </div>
                 </div>
                 <div className="px-2 py-3.5">
-                  <div className="font-numerical text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
-                    Balance
-                  </div>
+                  <div className="font-numerical text-[11px] text-muted-foreground">Balance</div>
                   <div
                     className={cn(
                       "font-numerical mt-1.5 text-[14px] font-semibold tracking-[-0.04em]",
@@ -781,7 +769,7 @@ function ExpensesPage() {
       >
         <div className="space-y-3 pb-2">
           <label className="block space-y-1.5">
-            <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            <span className="font-numerical text-[11px] font-medium text-muted-foreground">
               Budget · ₹
             </span>
             <TextField
@@ -820,7 +808,7 @@ function ExpensesPage() {
           <ExpenseFormFields form={form} patch={patchForm} savedTags={savedTags} />
           <button
             onClick={() => setConfirmDelete(true)}
-            className="font-numerical pressable flex w-full items-center justify-center gap-2 rounded-[5px] border border-danger/30 bg-danger/5 py-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-danger transition-colors hover:bg-danger/10"
+            className="font-numerical pressable flex w-full items-center justify-center gap-2 rounded-md border border-danger/30 bg-danger/5 py-3 text-[12px] font-semibold text-danger transition-colors hover:bg-danger/10"
           >
             <Trash2 className="h-4 w-4" /> Delete expense
           </button>

@@ -195,6 +195,10 @@ translated into a sentence naming the thing to change. Tokens live in the vault
    Google's own library mints the token in the page, so no client secret is
    stored anywhere. Backups go to a `SkillSync Backups` folder.
 6. Access tokens expire after about an hour; the next action re-prompts.
+7. Set a **backup password**. Drive copies are always encrypted with it
+   (AES-256-GCM) after the birth date is removed; without one nothing is
+   uploaded. It is kept in the IndexedDB `kv` store on this device only, so a
+   restore on another device asks for it. It cannot be reset.
 
 ### Dropbox
 

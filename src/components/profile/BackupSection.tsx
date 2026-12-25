@@ -87,8 +87,8 @@ export function BackupSection() {
   };
 
   return (
-    <section className="space-y-5" aria-label="Backup destinations">
-      <div className="flex items-start gap-3 border-y border-white/[0.07] py-4">
+    <section className="space-y-5 px-3 lg:px-0" aria-label="Backup destinations">
+      <div className="flex items-start gap-3 px-2">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--primary)]" strokeWidth={1.7} />
         <div className="min-w-0">
           <p className="text-[13px] font-medium text-foreground">
@@ -98,7 +98,7 @@ export function BackupSection() {
                 ? `Last protected ${formatRelative(lastMeta.createdAt)}`
                 : "Your data stays local until you choose a destination."}
           </p>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground">
+          <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
             {lastMeta
               ? `${formatBytes(lastMeta.sizeBytes)} · ${Object.values(lastMeta.recordCounts ?? {}).reduce((total, count) => total + count, 0)} records`
               : `Ready to protect ${currentSummary}. Existing SkillSync backup files remain compatible.`}
@@ -109,16 +109,17 @@ export function BackupSection() {
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <Card className="backup-destination-card space-y-5 p-5" elevated>
           <div className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.025] text-foreground">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-transparent bg-surface-2 text-foreground">
               <FileDown className="h-5 w-5" strokeWidth={1.65} />
             </span>
             <div className="min-w-0">
-              <p className="section-kicker">01 / PORTABLE</p>
-              <h2 className="mt-1 font-display text-xl leading-tight">Save to device</h2>
+              <h2 className="flex min-h-11 items-center text-xl font-bold leading-tight tracking-[-0.025em]">
+                Save to device
+              </h2>
             </div>
           </div>
 
-          <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+          <p className="text-[13px] leading-relaxed text-muted-foreground">
             Download one complete JSON file you control. Keep it in Files, an external drive, or
             another private location.
           </p>
@@ -150,7 +151,7 @@ export function BackupSection() {
             </Button>
           </div>
 
-          <p className="text-[10.5px] leading-relaxed text-muted-foreground">
+          <p className="text-[12px] leading-relaxed text-muted-foreground">
             Restore accepts current and earlier SkillSync JSON backups, including password-protected
             files.
           </p>
@@ -162,7 +163,7 @@ export function BackupSection() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2 border border-[var(--danger)]/20 bg-[var(--danger)]/[0.06] px-3 py-2.5 text-[12px] leading-relaxed"
+          className="flex items-start gap-2 border border-[var(--danger)]/20 bg-[var(--danger)]/[0.06] px-3 py-2.5 text-[13px] leading-relaxed"
         >
           <AlertTriangle
             className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--danger)]"
@@ -172,7 +173,7 @@ export function BackupSection() {
           <button
             type="button"
             onClick={clearError}
-            className="focus-ring min-h-11 px-2 text-[11px] text-muted-foreground underline"
+            className="focus-ring min-h-11 px-2 text-[12px] text-muted-foreground underline"
           >
             Dismiss
           </button>
@@ -183,7 +184,7 @@ export function BackupSection() {
         <button
           type="button"
           onClick={() => void undoLastRestore()}
-          className="focus-ring flex min-h-11 w-full items-center gap-2 border border-white/[0.08] px-3 py-2 text-left text-[12px] text-muted-foreground transition-colors hover:border-white/[0.14] hover:text-foreground"
+          className="focus-ring flex min-h-11 w-full items-center gap-2 border border-border px-3 py-2 text-left text-[13px] text-muted-foreground transition-colors hover:border-border hover:text-foreground"
         >
           <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.9} />
           Undo the last restore and return to the safety snapshot
@@ -213,7 +214,7 @@ export function BackupSection() {
         title="Your backup is ready"
         description="Save this portable copy somewhere you can find if this device is lost or reset."
         footer={
-          <div className="pb-[max(env(safe-area-inset-bottom),12px)]">
+          <div className="pb-[max(var(--safe-bottom),12px)]">
             <Button
               className="gradient-primary h-11 w-full"
               onClick={() => void saveCreated("download")}
@@ -238,7 +239,7 @@ export function BackupSection() {
                 )}
               />
             </div>
-            <div className="flex items-start gap-2 text-[11.5px] leading-relaxed text-muted-foreground">
+            <div className="flex items-start gap-2 text-[12px] leading-relaxed text-muted-foreground">
               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--primary)]" />
               The file contains your complete workspace and can be restored from this screen.
             </div>
@@ -259,7 +260,7 @@ export function BackupSection() {
           <div className="space-y-4">
             {pendingRestore.encrypted && !pendingRestore.data ? (
               <>
-                <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+                <p className="text-[13px] leading-relaxed text-muted-foreground">
                   This file is password-protected. Enter its password to inspect it before restore.
                 </p>
                 <Input
@@ -286,7 +287,7 @@ export function BackupSection() {
               </>
             ) : (
               <>
-                <div className="border border-amber-400/15 bg-amber-400/[0.06] p-3 text-[12.5px] leading-relaxed">
+                <div className="border border-amber-400/15 bg-amber-400/[0.06] p-3 text-[13px] leading-relaxed">
                   Restoring replaces this workspace. SkillSync first keeps a safety snapshot so the
                   change can be undone.
                 </div>
@@ -311,12 +312,12 @@ export function BackupSection() {
                   <MiniStat label="Size" value={formatBytes(pendingRestore.sizeBytes)} />
                 </div>
                 {pendingRestore.data && (
-                  <p className="text-[12px] leading-relaxed text-muted-foreground">
+                  <p className="text-[13px] leading-relaxed text-muted-foreground">
                     {describeBackupData(pendingRestore.data)}
                   </p>
                 )}
                 {pendingRestore.warnings.map((warning) => (
-                  <p key={warning} className="text-[11.5px] leading-relaxed text-amber-300/90">
+                  <p key={warning} className="text-[12px] leading-relaxed text-amber-300/90">
                     {warning}
                   </p>
                 ))}
@@ -346,7 +347,7 @@ export function BackupSection() {
               className="mt-0.5 h-4 w-4 shrink-0 text-[var(--danger)]"
               strokeWidth={2}
             />
-            <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               Everything currently in SkillSync will be replaced by this backup. Your automatic
               safety snapshot remains on this device.
             </p>
@@ -367,9 +368,9 @@ export function BackupSection() {
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
-      <div className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{label}</div>
-      <div className="mt-1 truncate text-[12.5px] font-medium">{value}</div>
+    <div className="border border-transparent bg-surface-2 px-3 py-2.5">
+      <div className="text-[12px] text-muted-foreground">{label}</div>
+      <div className="mt-1 truncate text-[13px] font-medium">{value}</div>
     </div>
   );
 }

@@ -15,6 +15,7 @@
  * the next boot restores the real workspace (see `useDemoRecovery`).
  */
 
+import { migrate } from "./migrations";
 import { AppDataSchema, CURRENT_SCHEMA_VERSION, type AppData } from "./schema";
 import { defaultWidgetLayout } from "./widgets";
 import { createDefaultNotifications } from "./notifications/types";
@@ -840,6 +841,7 @@ export function createDemoData(now: Date = new Date()): AppData {
       hasCompletedFirstLaunch: true,
       onboardingCompleted: true,
       graphicsQuality: "automatic",
+      appearance: "light",
       background: "atelier",
       accent: "#C29F62",
       haptics: true,
@@ -909,7 +911,21 @@ export function readDemoSnapshot(): AppData | null {
   try {
     const raw = window.localStorage.getItem(DEMO_SNAPSHOT_KEY);
     if (!raw) return null;
-    return AppDataSchema.parse(JSON.parse(raw));
+    const stored = JSON.parse(raw) as unknown;
+    if (!stored || typeof stored !== "object") return null;
+    // The snapshot may predate an app update, so it takes the same upgrade path
+    // as any other stored workspace.
+    return migrate(stored);
+  } catch {
+    return null;
+  }
+}
+
+/** Raw snapshot text, readable or not. */
+export function readDemoSnapshotText(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(DEMO_SNAPSHOT_KEY);
   } catch {
     return null;
   }

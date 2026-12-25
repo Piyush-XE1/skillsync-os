@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activityStrip, DAILY_FOCUS_GOAL_MINUTES, todaySummary } from "./today";
+import { activityStrip, DAILY_FOCUS_GOAL_MINUTES, todayQueue, todaySummary } from "./today";
 import type { CodingProblem, FocusSession, Goal, Habit, PlannerTask } from "./schema";
 
 const NOW = new Date(2026, 8, 25, 15, 30); // Fri 25 Sep 2026, 15:30 local
@@ -161,5 +161,57 @@ describe("activityStrip", () => {
       expect(day.intensity).toBeGreaterThanOrEqual(0);
       expect(day.intensity).toBeLessThanOrEqual(100);
     }
+  });
+});
+
+describe("todayQueue", () => {
+  const task = (id: string, patch: Partial<PlannerTask> = {}): PlannerTask => ({
+    id,
+    title: id,
+    date: "2026-05-10",
+    priority: "medium",
+    time: "",
+    doneAt: null,
+    done: false,
+    createdAt: 1,
+    ...patch,
+  });
+  const habit = (id: string) => ({ id, title: id, emoji: "", createdAt: 1 }) as Habit;
+
+  it("puts overdue first, then timed, then by priority, then habits", () => {
+    const queue = todayQueue({
+      planner: [
+        task("low", { priority: "low" }),
+        task("high", { priority: "high" }),
+        task("late", { time: "18:00" }),
+        task("early", { time: "09:00" }),
+        task("old", { date: "2026-05-08" }),
+        task("tomorrow", { date: "2026-05-11" }),
+        task("finished", { done: true }),
+      ],
+      habits: [habit("read"), habit("run")],
+      habitLogs: [{ habitId: "read", date: "2026-05-10" }],
+      today: "2026-05-10",
+    });
+    expect(queue.items.map((item) => item.id)).toEqual([
+      "old",
+      "early",
+      "late",
+      "high",
+      "low",
+      "run",
+    ]);
+    expect(queue).toMatchObject({ done: 2, total: 8 });
+  });
+
+  it("is empty when nothing exists, and never counts logs of deleted habits", () => {
+    expect(
+      todayQueue({
+        planner: [],
+        habits: [],
+        habitLogs: [{ habitId: "gone", date: "2026-05-10" }],
+        today: "2026-05-10",
+      }),
+    ).toEqual({ items: [], done: 0, total: 0 });
   });
 });

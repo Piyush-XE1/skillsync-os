@@ -130,28 +130,24 @@ function NotificationSettingsPage() {
   return (
     <AppShell>
       <PageHeader
-        eyebrow="Preferences"
-        title="Notifications."
-        subtitle="Local, offline reminders. Nothing leaves this device."
-        right={
-          <Link
-            to="/profile"
-            aria-label="Back"
-            className="glass flex h-11 w-11 items-center justify-center rounded-[5px] transition-transform active:scale-95"
-          >
-            <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
+        eyebrow={
+          <Link to="/profile" className="page-back-link">
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+            Profile
           </Link>
         }
+        title="Notifications"
+        subtitle="Local, offline reminders. Nothing leaves this device."
       />
 
-      <div className="space-y-7 px-5 lg:px-2">
+      <div className="space-y-7 px-3 lg:px-0">
         {/* Permission */}
         <Card className="p-4">
           <div className="flex items-start gap-3">
             <span
               className={cn(
                 "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl",
-                permission === "granted" ? "gradient-primary" : "bg-white/[0.04]",
+                permission === "granted" ? "gradient-primary" : "bg-foreground/[0.04]",
               )}
             >
               {permission === "denied" || permission === "unsupported" ? (
@@ -168,9 +164,7 @@ function NotificationSettingsPage() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-semibold tracking-tight">{copy.title}</div>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
-                {copy.body}
-              </p>
+              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{copy.body}</p>
               {canAsk ? (
                 <button
                   type="button"
@@ -192,14 +186,14 @@ function NotificationSettingsPage() {
         <section className="space-y-3">
           <SectionHeader title="Delivery" />
           <Card className="p-2">
-            <div className="divide-y divide-white/[0.05]">
+            <div className="divide-y divide-foreground/[0.05]">
               <div className="flex items-center gap-3 px-3 py-3.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground/[0.03]">
                   <Bell className="h-[16px] w-[16px] text-muted-foreground" strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="text-[14px] font-medium tracking-tight">System notifications</div>
-                  <div className="text-[12px] text-muted-foreground">
+                  <div className="text-[13px] text-muted-foreground">
                     Show reminders outside the app
                   </div>
                 </div>
@@ -210,12 +204,12 @@ function NotificationSettingsPage() {
                 />
               </div>
               <div className="flex items-center gap-3 px-3 py-3.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground/[0.03]">
                   <Moon className="h-[16px] w-[16px] text-muted-foreground" strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="text-[14px] font-medium tracking-tight">Quiet hours</div>
-                  <div className="text-[12px] text-muted-foreground">
+                  <div className="text-[13px] text-muted-foreground">
                     Collect silently, don't interrupt
                   </div>
                 </div>
@@ -259,14 +253,14 @@ function NotificationSettingsPage() {
         <section className="space-y-3">
           <SectionHeader title="Categories" />
           <Card className="p-2">
-            <div className="divide-y divide-white/[0.05]">
+            <div className="divide-y divide-foreground/[0.05]">
               {visibleCategories.map((key: CategoryKey) => {
                 const meta = CATEGORY_META[key];
                 const setting = settings.categories?.[key] ?? { enabled: true };
                 return (
                   <div key={key} className="px-3 py-3.5">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground/[0.03]">
                         <CategoryIcon
                           name={meta.icon}
                           className="h-[16px] w-[16px] text-muted-foreground"
@@ -274,7 +268,7 @@ function NotificationSettingsPage() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-[14px] font-medium tracking-tight">{meta.label}</div>
-                        <div className="text-[12px] leading-snug text-muted-foreground">
+                        <div className="text-[13px] leading-snug text-muted-foreground">
                           {meta.description}
                         </div>
                       </div>
@@ -286,7 +280,7 @@ function NotificationSettingsPage() {
                     </div>
                     {meta.timed && setting.enabled ? (
                       <div className="mt-3 flex items-center gap-3 pl-12">
-                        <span className="text-[12.5px] text-muted-foreground">Remind at</span>
+                        <span className="text-[13px] text-muted-foreground">Remind at</span>
                         <TextField
                           type="time"
                           value={setting.time ?? meta.defaultTime ?? "09:00"}
@@ -307,7 +301,7 @@ function NotificationSettingsPage() {
           <SectionHeader title="Weekly summary" />
           <Card className="p-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground/[0.03]">
                 <CategoryIcon
                   name={CATEGORY_META.weeklySummary.icon}
                   className="h-[16px] w-[16px] text-muted-foreground"
@@ -315,7 +309,7 @@ function NotificationSettingsPage() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="text-[14px] font-medium tracking-tight">Weekly digest</div>
-                <div className="text-[12px] text-muted-foreground">
+                <div className="text-[13px] text-muted-foreground">
                   A recap of check-ins, tasks and level
                 </div>
               </div>
@@ -339,7 +333,7 @@ function NotificationSettingsPage() {
                       },
                     })
                   }
-                  className="h-11 flex-1 rounded-[14px] border border-border bg-white/[0.03] px-3 text-[14px] text-foreground outline-none"
+                  className="h-11 flex-1 rounded-[14px] border border-transparent bg-surface-2 px-3 text-[14px] text-foreground outline-none"
                 >
                   {[
                     "Sunday",
@@ -350,7 +344,7 @@ function NotificationSettingsPage() {
                     "Friday",
                     "Saturday",
                   ].map((day, i) => (
-                    <option key={day} value={i} className="bg-[#111]">
+                    <option key={day} value={i} className="bg-surface">
                       {day}
                     </option>
                   ))}
@@ -382,12 +376,10 @@ function NotificationSettingsPage() {
               Send test notification
             </button>
             {testResult ? (
-              <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">
-                {testResult}
-              </p>
+              <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">{testResult}</p>
             ) : null}
             {env ? (
-              <div className="mt-3 space-y-1.5 border-t border-white/[0.05] pt-3">
+              <div className="mt-3 space-y-1.5 border-t border-border pt-3">
                 {(env.native
                   ? ([
                       ["Android app (native bridge)", true],
@@ -408,21 +400,21 @@ function NotificationSettingsPage() {
                       ["Permission granted", permission === "granted"],
                     ] as const)
                 ).map(([label, ok]) => (
-                  <div key={label} className="flex items-center justify-between text-[12.5px]">
+                  <div key={label} className="flex items-center justify-between text-[13px]">
                     <span className="text-muted-foreground">{label}</span>
-                    <span className={ok ? "text-emerald-400" : "text-amber-400"}>
+                    <span className={ok ? "text-success" : "text-amber-400"}>
                       {ok ? "yes" : "no"}
                     </span>
                   </div>
                 ))}
                 {env.native ? (
-                  <p className="pt-1 text-[12px] text-muted-foreground">
+                  <p className="pt-1 text-[13px] text-muted-foreground">
                     {env.scheduledCount ?? 0} reminder
                     {env.scheduledCount === 1 ? "" : "s"} armed at the OS level
                     {env.androidSdk ? ` · Android API ${env.androidSdk}` : ""}
                   </p>
                 ) : null}
-                {env.error ? <p className="pt-1 text-[12px] text-amber-400">{env.error}</p> : null}
+                {env.error ? <p className="pt-1 text-[13px] text-amber-400">{env.error}</p> : null}
               </div>
             ) : null}
           </Card>
@@ -431,10 +423,10 @@ function NotificationSettingsPage() {
         {/* Honest limits */}
         <Card className="p-4">
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.03]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.03]">
               <Info className="h-[16px] w-[16px] text-muted-foreground" strokeWidth={1.75} />
             </span>
-            <div className="min-w-0 flex-1 text-[12.5px] leading-relaxed text-muted-foreground">
+            <div className="min-w-0 flex-1 text-[13px] leading-relaxed text-muted-foreground">
               <div className="mb-1 text-[13.5px] font-semibold text-foreground">
                 How reminders behave
               </div>

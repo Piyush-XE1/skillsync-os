@@ -302,6 +302,65 @@ describe("useBackupStore — cloud glue", () => {
     expect(localCopy.ok && localCopy.backup.data.birthDate).toBe("2000-01-01");
   });
 
+  it("never sends a readable copy to Google Drive", async () => {
+    const { configureCloud } = await import("@/lib/backup/cloud");
+    const vault = await import("@/lib/backup/vault");
+    await configureCloud({
+      provider: "google-drive",
+      clientId: "test.apps.googleusercontent.com",
+      token: "test-token",
+      enabled: true,
+      autoUpload: false,
+    });
+    useAppStore.getState().updateProfile({ name: "Readable Name" });
+    await useBackupStore.getState().create({ skipAutoUpload: true });
+
+    const fetchMock = okFetch({ id: "drive-1", files: [{ id: "folder-1" }] });
+    globalThis.fetch = fetchMock as never;
+
+    // No password yet: nothing leaves the device.
+    await useBackupStore.getState().uploadToCloud("google-drive");
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(useBackupStore.getState().cloud.error).toMatch(/password/i);
+
+    await vault.saveCloudPassword("correct horse");
+    try {
+      await useBackupStore.getState().uploadToCloud("google-drive");
+      const sent = (
+        await Promise.all(
+          fetchMock.mock.calls.map(([, init]) =>
+            init?.body ? new Response(init.body).text() : Promise.resolve(""),
+          ),
+        )
+      ).join("\n");
+      expect(sent).toContain("skillsync-backup");
+      expect(sent).toContain('"encrypted":true');
+      expect(sent).not.toContain("Readable Name");
+    } finally {
+      await vault.kvDelete("cloud.password");
+    }
+  });
+
+  it("opens an encrypted cloud copy with the saved password, and asks otherwise", async () => {
+    const { createCloudSafeBackup } = await import("@/lib/backup/advanced-backup");
+    const vault = await import("@/lib/backup/vault");
+    const data = JSON.parse(useAppStore.getState().exportJSON()) as AppData;
+    const copy = await createCloudSafeBackup(data, "correct horse");
+    expect(copy.meta.encrypted).toBe(true);
+    const from = { source: "cloud", provider: "google-drive", name: "copy.json" } as const;
+
+    await useBackupStore.getState().stageRestore(copy.text, from);
+    expect(useBackupStore.getState().pendingRestore?.data).toBeFalsy();
+
+    await vault.saveCloudPassword("correct horse");
+    try {
+      await useBackupStore.getState().stageRestore(copy.text, from);
+      expect(useBackupStore.getState().pendingRestore?.data?.profile).toEqual(data.profile);
+    } finally {
+      await vault.kvDelete("cloud.password");
+    }
+  });
+
   it("leaves the network alone when auto-upload is off", async () => {
     const { configureCloud } = await import("@/lib/backup/cloud");
     await configureCloud({

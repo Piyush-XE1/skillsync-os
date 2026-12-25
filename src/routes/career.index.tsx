@@ -141,78 +141,78 @@ function CareerPage() {
         eyebrow={
           <Link to="/profile" className="page-back-link" aria-label="Back to profile">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">Placements / pipeline</span>
+            <span className="truncate">Profile</span>
           </Link>
         }
-        title="Career."
+        title="Career"
         subtitle="Track every application, referral, interview, and offer in one private record."
         right={<PrimaryAction label="Add Application" onClick={() => setAddOpen(true)} />}
       />
 
-      <div className="space-y-5 px-5 pb-24 lg:auto-grid-wide lg:space-y-0 lg:px-2 lg:items-start">
+      <div className="space-y-5 px-3 pb-24 lg:auto-grid-wide lg:space-y-0 lg:px-0 lg:items-start">
         {/* Stat row */}
         <Reveal>
           <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Briefcase className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Applications</span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-tight">
+                <span className="text-[30px] font-extrabold tracking-[-0.04em]">
                   {hydrated ? stats.total : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">total</span>
               </div>
-              <div className="mt-2 text-[11.5px] text-muted-foreground">
+              <div className="mt-2 text-[12px] text-muted-foreground">
                 {stats.active} active in pipeline
               </div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Offers</span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-tight">
+                <span className="text-[30px] font-extrabold tracking-[-0.04em]">
                   {hydrated ? stats.offers : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">won</span>
               </div>
-              <div className="mt-2 text-[11.5px] text-muted-foreground">
+              <div className="mt-2 text-[12px] text-muted-foreground">
                 {stats.rejected} rejected
               </div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Users className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Referrals</span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-tight">
+                <span className="text-[30px] font-extrabold tracking-[-0.04em]">
                   {hydrated ? stats.referrals : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">used</span>
               </div>
-              <div className="mt-2 text-[11.5px] text-muted-foreground">
+              <div className="mt-2 text-[12px] text-muted-foreground">
                 {stats.interviewStages} rounds cleared
               </div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Rss className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Response rate</span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-tight">
+                <span className="text-[30px] font-extrabold tracking-[-0.04em]">
                   {hydrated ? `${stats.responseRate}%` : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">responded</span>
               </div>
-              <div className="mt-2 text-[11.5px] text-muted-foreground">
+              <div className="mt-2 text-[12px] text-muted-foreground">
                 avg {stats.avgRounds} rounds per app
               </div>
             </Card>
@@ -233,7 +233,7 @@ function CareerPage() {
                   <div key={s} className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <span className="text-[13px] font-medium">{meta.label}</span>
-                      <span className="text-[12px] text-muted-foreground">{count}</span>
+                      <span className="text-[13px] text-muted-foreground">{count}</span>
                     </div>
                     <ProgressBar value={pct} tone={meta.tone as never} className="h-1" />
                   </div>
@@ -245,7 +245,7 @@ function CareerPage() {
 
         {/* Filter tabs */}
         <Reveal delay={90}>
-          <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-3 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {(["all", ...STATUS_ORDER] as const).map((s) => {
               const isAll = s === "all";
               const label = isAll ? "All" : JOB_STATUS_META[s].label;
@@ -258,10 +258,10 @@ function CareerPage() {
                     setFilter(s);
                   }}
                   className={cn(
-                    "shrink-0 rounded-full border px-3.5 py-1.5 text-[12px] transition-colors",
+                    "shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] transition-colors",
                     filter === s
                       ? "border-primary/40 bg-primary/15 text-foreground"
-                      : "border-white/[0.07] bg-white/[0.02] text-muted-foreground",
+                      : "border-border bg-foreground/[0.02] text-muted-foreground",
                   )}
                 >
                   {label}
@@ -303,7 +303,7 @@ function CareerPage() {
                       <div className="truncate text-[14px] font-semibold tracking-tight">
                         {app.company}
                       </div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11.5px] text-muted-foreground">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-muted-foreground">
                         {app.role ? <span>{app.role}</span> : null}
                         {app.location ? <span>· {app.location}</span> : null}
                         <span>· {daysAgo(app.appliedAt)}</span>
@@ -311,7 +311,7 @@ function CareerPage() {
                       {app.rounds.length > 0 ? (
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                           {app.rounds.map((r) => (
-                            <Chip key={r.id} tone={roundTone(r.outcome)} className="text-[10.5px]">
+                            <Chip key={r.id} tone={roundTone(r.outcome)} className="text-[12px]">
                               {r.name}
                             </Chip>
                           ))}
@@ -346,7 +346,7 @@ function CareerPage() {
       <BottomSheet open={addOpen} onClose={() => setAddOpen(false)} title="Add application">
         <div className="space-y-3.5">
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Company</label>
+            <label className="text-[13px] text-muted-foreground">Company</label>
             <TextField
               autoFocus
               value={company}
@@ -356,7 +356,7 @@ function CareerPage() {
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
-              <label className="text-[12px] text-muted-foreground">Role</label>
+              <label className="text-[13px] text-muted-foreground">Role</label>
               <TextField
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
@@ -364,7 +364,7 @@ function CareerPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[12px] text-muted-foreground">Location</label>
+              <label className="text-[13px] text-muted-foreground">Location</label>
               <TextField
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -373,11 +373,11 @@ function CareerPage() {
             </div>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Status</label>
+            <label className="text-[13px] text-muted-foreground">Status</label>
             <StatusPicker value={status} onChange={setStatus} />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Referral</label>
+            <label className="text-[13px] text-muted-foreground">Referral</label>
             <TextField
               value={referral}
               onChange={(e) => setReferral(e.target.value)}
@@ -386,7 +386,7 @@ function CareerPage() {
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
-              <label className="text-[12px] text-muted-foreground">Link</label>
+              <label className="text-[13px] text-muted-foreground">Link</label>
               <TextField
                 value={link}
                 onChange={(e) => setLink(e.target.value)}
@@ -394,7 +394,7 @@ function CareerPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[12px] text-muted-foreground">Salary (optional)</label>
+              <label className="text-[13px] text-muted-foreground">Salary (optional)</label>
               <TextField
                 value={salary}
                 onChange={(e) => setSalary(e.target.value)}
@@ -427,14 +427,14 @@ function CareerPage() {
         <div className="space-y-3.5">
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
-              <label className="text-[12px] text-muted-foreground">Company</label>
+              <label className="text-[13px] text-muted-foreground">Company</label>
               <TextField
                 value={form.company ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))}
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[12px] text-muted-foreground">Role</label>
+              <label className="text-[13px] text-muted-foreground">Role</label>
               <TextField
                 value={form.role ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
@@ -442,7 +442,7 @@ function CareerPage() {
             </div>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Status</label>
+            <label className="text-[13px] text-muted-foreground">Status</label>
             <StatusPicker
               value={(form.status as JobStatus) ?? "applied"}
               onChange={(s) => setForm((f) => ({ ...f, status: s }))}
@@ -450,14 +450,14 @@ function CareerPage() {
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
-              <label className="text-[12px] text-muted-foreground">Referral</label>
+              <label className="text-[13px] text-muted-foreground">Referral</label>
               <TextField
                 value={form.referral ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, referral: e.target.value }))}
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[12px] text-muted-foreground">Salary</label>
+              <label className="text-[13px] text-muted-foreground">Salary</label>
               <TextField
                 value={form.salary ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, salary: e.target.value }))}
@@ -535,10 +535,10 @@ function StatusPicker({ value, onChange }: { value: JobStatus; onChange: (s: Job
               onChange(s);
             }}
             className={cn(
-              "rounded-xl border px-2 py-2 text-[12px] font-medium transition-colors",
+              "rounded-xl border px-2 py-2 text-[13px] font-medium transition-colors",
               value === s
                 ? "border-primary/40 bg-primary/15 text-foreground"
-                : "border-white/[0.06] bg-white/[0.02] text-muted-foreground",
+                : "border-border bg-foreground/[0.02] text-muted-foreground",
             )}
           >
             {meta.label}
@@ -573,24 +573,24 @@ function RoundsEditor({
             sound.tap();
             setAddOpen(true);
           }}
-          className="flex items-center gap-1 text-[12px] font-medium text-primary"
+          className="flex items-center gap-1 text-[13px] font-medium text-primary"
         >
           <Plus className="h-3.5 w-3.5" /> Add
         </button>
       </div>
       <div className="space-y-2">
         {rounds.length === 0 ? (
-          <p className="text-[12px] text-muted-foreground">No rounds added yet.</p>
+          <p className="text-[13px] text-muted-foreground">No rounds added yet.</p>
         ) : (
           rounds.map((r) => (
             <div
               key={r.id}
-              className="flex items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3"
+              className="flex items-center gap-2 rounded-xl border border-transparent bg-surface-2 p-3"
             >
               <Mic className="h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[13px] font-medium">{r.name}</div>
-                <div className="text-[11px] text-muted-foreground">
+                <div className="text-[12px] text-muted-foreground">
                   {r.type} · {r.outcome}
                 </div>
               </div>
@@ -601,7 +601,7 @@ function RoundsEditor({
                     sound.select();
                     onUpdate(r.id, { outcome: e.target.value as InterviewRound["outcome"] });
                   }}
-                  className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-2 py-1 text-[11px] text-muted-foreground outline-none"
+                  className="rounded-lg border border-transparent bg-surface-2 px-2 py-1 text-[12px] text-muted-foreground outline-none"
                 >
                   {ROUND_OUTCOMES.map((o) => (
                     <option key={o} value={o}>
@@ -627,7 +627,7 @@ function RoundsEditor({
       <BottomSheet open={addOpen} onClose={() => setAddOpen(false)} title="Add round">
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Round name</label>
+            <label className="text-[13px] text-muted-foreground">Round name</label>
             <TextField
               autoFocus
               value={name}
@@ -636,7 +636,7 @@ function RoundsEditor({
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Type</label>
+            <label className="text-[13px] text-muted-foreground">Type</label>
             <div className="grid grid-cols-2 gap-2">
               {ROUND_TYPES.map((t) => (
                 <button
@@ -647,10 +647,10 @@ function RoundsEditor({
                     setType(t);
                   }}
                   className={cn(
-                    "rounded-xl border px-2 py-2 text-[12px] font-medium capitalize transition-colors",
+                    "rounded-xl border px-2 py-2 text-[13px] font-medium capitalize transition-colors",
                     type === t
                       ? "border-primary/40 bg-primary/15 text-foreground"
-                      : "border-white/[0.06] bg-white/[0.02] text-muted-foreground",
+                      : "border-border bg-foreground/[0.02] text-muted-foreground",
                   )}
                 >
                   {t}

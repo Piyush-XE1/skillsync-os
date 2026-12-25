@@ -1,6 +1,4 @@
 @import "@fontsource-variable/manrope";
-@import "@fontsource-variable/playfair-display";
-@import "@fontsource-variable/playfair-display/wght-italic.css";
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss" source(none);
 @source "../src";
@@ -9,28 +7,30 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * SkillSync OS — Monograph Noir
- * One appearance: obsidian canvas, ivory ink, brass punctuation. Locally bundled
- * variable fonts keep the interface private, consistent, and free of network flashes.
+ * SkillSync OS — colour blocks on charcoal.
+ *
+ * Every area of the app owns one colour (`data-area`, see src/lib/areas.ts).
+ * `--primary` always means "this area's colour", so shared components need no
+ * per-page styling. `.block-solid` turns a surface into a solid block of that
+ * colour and flips its contents to dark ink. One typeface throughout; the mono
+ * face is reserved for code.
  */
 
 @theme inline {
   --font-sans:
     "Manrope Variable", "Geist", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  --font-display:
-    "Playfair Display Variable", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
-    Baskerville, Georgia, serif;
+  --font-display: var(--font-sans);
   --font-mono:
     "JetBrains Mono Variable", "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas,
     "Liberation Mono", monospace;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-  --radius-2xl: 12px;
-  --radius-3xl: 14px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -62,61 +62,409 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --shadow-elegant: 0 16px 34px -28px rgba(0, 0, 0, 0.9);
-  --shadow-float: 0 30px 80px -38px rgba(0, 0, 0, 0.96), 0 0 0 1px var(--border);
-  --shadow-glow: 0 12px 34px -22px color-mix(in oklab, var(--primary) 50%, transparent);
+  --shadow-elegant: 0 10px 24px -18px rgba(29, 31, 78, 0.45);
+  --shadow-float: 0 14px 34px -14px rgba(29, 31, 78, 0.38);
+  --shadow-glow: none;
 
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-:root,
-html,
-body,
-html.monograph,
-html.monograph body {
-  --background: #08080a;
-  --foreground: #f3f1ec;
-  --surface: #0e0f12;
-  --surface-2: #15161a;
-  --surface-elevated: #18191d;
-  --card: #111216;
-  --card-foreground: #f3f1ec;
-  --popover: #18191d;
-  --popover-foreground: #f3f1ec;
+:root {
+  /* Every area has a bright colour for solid blocks and a deep one for text,
+     icons and buttons on white. The default pair is the brand's. */
+  --area: #b9c4ff;
+  --deep: #3346ff;
+  --brand: #3346ff;
+  --brand-ink: #ffffff;
+  /* Home header; the launch cover is always --brand. */
+  --hero: var(--brand);
+  --brand-pop: #ffd23f;
+  --ink: #1d1f4e;
 
-  --primary: #c9a664;
-  --primary-glow: #dec38c;
-  --primary-foreground: #08080a;
-  --secondary: #9f814f;
-  --secondary-foreground: #08080a;
-  --glow: color-mix(in oklab, var(--primary) 24%, transparent);
+  --background: color-mix(in oklab, var(--area) 24%, white);
+  --bg-base: var(--background);
+  --foreground: var(--ink);
+  --surface: #ffffff;
+  --surface-2: color-mix(in oklab, var(--area) 20%, white);
+  --surface-elevated: #ffffff;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
 
-  --muted: #18191d;
-  --muted-foreground: #929399;
-  --accent: #1d1c1a;
-  --accent-foreground: #f3f1ec;
+  --primary: var(--deep);
+  --primary-glow: color-mix(in oklab, var(--deep) 86%, var(--ink));
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in oklab, var(--deep) 80%, var(--ink));
+  --secondary-foreground: #ffffff;
+  --glow: transparent;
 
-  --success: #82927d;
-  --warning: #c29f62;
-  --danger: #b7726c;
-  --info: #89949d;
+  --muted: var(--surface-2);
+  --muted-foreground: #565981;
+  --accent: var(--surface-2);
+  --accent-foreground: var(--foreground);
 
-  --border: #28292f;
-  --border-strong: #3a3b42;
-  --divider: #28292f;
-  --input: #3a3b42;
-  --ring: #c9a664;
-  --bg-base: #08080a;
-  --launch-glow: 0.35;
+  --success: #166832;
+  --warning: #8a5f00;
+  --danger: #b52736;
+  --info: #1463b8;
 
+  --border: color-mix(in oklab, var(--ink) 11%, white);
+  --border-strong: color-mix(in oklab, var(--ink) 34%, white);
+  --divider: var(--border);
+  --input: color-mix(in oklab, var(--ink) 34%, white);
+  --ring: var(--deep);
+
+  /* Capacitor writes --safe-area-inset-*; env() covers everything else. */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
+  --scrim: color-mix(in oklab, var(--ink) 55%, transparent);
+
+  color-scheme: light;
+}
+
+/* Custom properties resolve where they are declared, so the derived colours are
+   restated for every element that switches area. */
+[data-area] {
+  --area: #b9c4ff;
+  --deep: #3346ff;
+  --background: color-mix(in oklab, var(--area) 24%, white);
+  --bg-base: var(--background);
+  --surface-2: color-mix(in oklab, var(--area) 20%, white);
+  --muted: var(--surface-2);
+  --accent: var(--surface-2);
+  --primary: var(--deep);
+  --primary-glow: color-mix(in oklab, var(--deep) 86%, var(--ink));
+  --secondary: color-mix(in oklab, var(--deep) 80%, var(--ink));
+  --ring: var(--deep);
+}
+[data-area="focus"] {
+  --area: #ff9466;
+  --deep: #bf3f0a;
+}
+[data-area="habits"] {
+  --area: #86dc70;
+  --deep: #2c7a2c;
+}
+[data-area="expenses"] {
+  --area: #ffd23f;
+  --deep: #b04600;
+}
+[data-area="coding"] {
+  --area: #79bfff;
+  --deep: #1463b8;
+}
+[data-area="career"] {
+  --area: #bba8ff;
+  --deep: #6540d0;
+}
+[data-area="cgpa"] {
+  --area: #ff9fc8;
+  --deep: #bd2560;
+}
+[data-area="learn"] {
+  --area: #55d9c0;
+  --deep: #0a7566;
+}
+[data-area="projects"] {
+  --area: #9aabff;
+  --deep: #4252d0;
+}
+[data-area="planner"] {
+  --area: #ff8d8d;
+  --deep: #c4303f;
+}
+[data-area="notes"] {
+  --area: #f3d98f;
+  --deep: #92500c;
+}
+[data-area="people"] {
+  --area: #e8abf7;
+  --deep: #932fae;
+}
+[data-area="goals"] {
+  --area: #c8ec56;
+  --deep: #3f7a00;
+}
+[data-area="review"] {
+  --area: #8cdcea;
+  --deep: #0c6f82;
+}
+[data-area="analytics"] {
+  --area: #8cdcea;
+  --deep: #0c6f82;
+}
+
+/* --- Dark theme: close to black. Colour appears as text, icons, bars and
+   buttons; nothing large glows. --- */
+:root:where([data-theme="dark"]) {
+  --foreground: #f1f2f8;
+  --surface: #13141b;
+  --surface-elevated: #191b24;
+  --card: #13141b;
+  --popover: #191b24;
+  --muted-foreground: #a5a8ba;
+  --success: #86dc8c;
+  --warning: #ffd23f;
+  --danger: #ff9ea2;
+  --info: #8cc7ff;
+  --border: #262934;
+  --border-strong: #5b5f74;
+  --input: #5b5f74;
+  --scrim: rgb(0 0 0 / 0.7);
+  --hero: #12162f;
   color-scheme: dark;
+}
+:root:where([data-theme="dark"]),
+:where([data-theme="dark"]) [data-area] {
+  --background: color-mix(in oklab, var(--area) 2%, #07080c);
+  --surface-2: color-mix(in oklab, var(--area) 7%, #1c1e28);
+  --primary: var(--area);
+  --primary-glow: color-mix(in oklab, var(--area) 82%, white);
+  --primary-foreground: var(--ink);
+  --secondary: var(--area);
+  --secondary-foreground: var(--ink);
+  --ring: var(--area);
+}
+
+/* A solid block of the area's colour. Contents flip to ink through the same
+   tokens, so any component can sit inside one. */
+.block-solid {
+  background: var(--area);
+  border-color: transparent;
+  color: var(--ink);
+  --foreground: var(--ink);
+  --muted-foreground: color-mix(in oklab, var(--ink) 84%, var(--area));
+  --primary: color-mix(in oklab, var(--deep) 78%, var(--ink));
+  --primary-glow: color-mix(in oklab, var(--deep) 60%, var(--ink));
+  --primary-foreground: #ffffff;
+  --secondary: var(--ink);
+  --success: var(--ink);
+  --warning: var(--ink);
+  --danger: var(--ink);
+  --surface: color-mix(in oklab, white 48%, var(--area));
+  --surface-2: color-mix(in oklab, white 44%, var(--area));
+  --card: color-mix(in oklab, white 48%, var(--area));
+  --border: color-mix(in oklab, var(--ink) 16%, var(--area));
+  --border-strong: color-mix(in oklab, var(--ink) 30%, var(--area));
+  --ring: var(--ink);
+  --info: var(--ink);
+  --background: color-mix(in oklab, var(--area) 24%, white);
+  --surface-elevated: #ffffff;
+  --muted: var(--surface-2);
+  --accent: var(--surface-2);
+  color-scheme: light;
+}
+
+/* In the dark a solid block becomes a dim tint with its colour in the details.
+   Previews of Android widgets keep the widgets' real colours. */
+[data-theme="dark"] .block-solid:not([data-preview]) {
+  background: color-mix(in oklab, var(--area) 17%, #0b0c11);
+  color: #f1f2f8;
+  --foreground: #f1f2f8;
+  --muted-foreground: color-mix(in oklab, var(--area) 34%, #a5a8ba);
+  --primary: var(--area);
+  --primary-glow: color-mix(in oklab, var(--area) 82%, white);
+  --primary-foreground: var(--ink);
+  --secondary: var(--area);
+  --success: #86dc8c;
+  --warning: #ffd23f;
+  --danger: #ff9ea2;
+  --info: #8cc7ff;
+  --surface: color-mix(in oklab, var(--area) 27%, #0b0c11);
+  --surface-2: color-mix(in oklab, var(--area) 31%, #0b0c11);
+  --card: var(--surface);
+  --surface-elevated: var(--surface);
+  --background: color-mix(in oklab, var(--area) 10%, #0b0c11);
+  --border: color-mix(in oklab, var(--area) 32%, #0b0c11);
+  --border-strong: color-mix(in oklab, var(--area) 55%, #0b0c11);
+  --ring: var(--area);
+  color-scheme: dark;
+}
+[data-theme="dark"] .block-solid:not([data-preview]) > svg {
+  color: var(--area);
+}
+
+/* The brand's own block: cobalt with white type. Launch screen and Home. */
+.block-brand {
+  background: var(--brand);
+  color: var(--brand-ink);
+  --foreground: var(--brand-ink);
+  --muted-foreground: #dfe3ff;
+  --primary: var(--brand-pop);
+  --primary-glow: var(--brand-pop);
+  --primary-foreground: var(--ink);
+  --surface: color-mix(in oklab, white 13%, var(--brand));
+  --surface-2: color-mix(in oklab, white 24%, var(--brand));
+  --border: color-mix(in oklab, white 24%, var(--brand));
+  --ring: var(--brand-ink);
+}
+
+/* A white sheet inside the brand block: ordinary page tokens again. */
+.home-sheet {
+  --primary-foreground: #ffffff;
+  background: #ffffff;
+  color: var(--ink);
+  --foreground: var(--ink);
+  --muted-foreground: #565981;
+}
+
+[data-theme="dark"] .home-hero {
+  background: var(--hero);
+  --muted-foreground: #a9aecb;
+  --surface: #1e2445;
+  --surface-2: #2a3157;
+  --border: #2a3157;
+}
+[data-theme="dark"] .home-sheet {
+  --primary-foreground: var(--ink);
+  background: #1e2445;
+  color: #f1f2f8;
+  --foreground: #f1f2f8;
+  --muted-foreground: #a9aecb;
+}
+
+/* Until the app has drawn, the page carries the splash screen's colour. */
+html.booting {
+  background: var(--brand)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23fff' d='M60 10h37.5a12.5 12.5 0 0 1 0 25H60a12.5 12.5 0 0 0 0 25v25a37.5 37.5 0 0 1 0-75Z'/%3E%3Cpath fill='%23ffd23f' d='M60 110H22.5a12.5 12.5 0 0 1 0-25H60a12.5 12.5 0 0 0 0-25V35a37.5 37.5 0 0 1 0 75Z'/%3E%3C/svg%3E")
+    center / 96px 96px no-repeat fixed;
+}
+
+/* --- Launch: transforms and opacity only, so it never drops frames --- */
+.launch-cover {
+  /* Overshoots the screen so the rounded edge appears only as it lifts. */
+  height: calc(100dvh + 40px);
+  border-radius: 0 0 40px 40px;
+  overflow: hidden;
+  will-change: transform;
+}
+.launch-cover[data-phase="lifting"] {
+  transform: translate3d(0, -101%, 0);
+  transition: transform 460ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.launch-stage {
+  transition: opacity 180ms linear;
+}
+.launch-cover[data-phase="lifting"] .launch-stage {
+  opacity: 0;
+}
+.launch-mark {
+  overflow: visible;
+}
+[data-sequence="full"] .launch-mark {
+  animation: launch-turn 900ms cubic-bezier(0.65, 0, 0.2, 1) 180ms both;
+}
+[data-sequence="full"] .mark-top {
+  animation: launch-part-top 1100ms cubic-bezier(0.5, 0, 0.2, 1) 120ms both;
+}
+[data-sequence="full"] .mark-bottom {
+  animation: launch-part-bottom 1100ms cubic-bezier(0.5, 0, 0.2, 1) 120ms both;
+}
+[data-sequence="full"] .ssx-launch-title {
+  animation: launch-word 520ms var(--ease-spring) 980ms both;
+}
+[data-sequence="full"] .ssx-launch-copy {
+  animation: launch-word 520ms var(--ease-spring) 1090ms both;
+}
+@keyframes launch-turn {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes launch-part-top {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translate(16px, -16px);
+  }
+  84% {
+    transform: translate(-3px, 3px);
+  }
+}
+@keyframes launch-part-bottom {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translate(-16px, 16px);
+  }
+  84% {
+    transform: translate(3px, -3px);
+  }
+}
+@keyframes launch-word {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Messages --- */
+.toaster[data-sonner-toaster] {
+  font-family: var(--font-sans);
+}
+.toaster [data-sonner-toast][data-styled="true"] {
+  gap: 10px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--brand);
+  padding: 14px 16px;
+  color: #ffffff;
+  box-shadow: var(--shadow-float);
+}
+.toaster [data-sonner-toast] [data-title] {
+  font-size: 15px;
+  font-weight: 700;
+}
+.toaster [data-sonner-toast][data-styled="true"] [data-description] {
+  color: #dfe3ff;
+  font-size: 13px;
+}
+.toaster [data-sonner-toast][data-type="success"] [data-icon] {
+  color: #86dc70;
+}
+.toaster [data-sonner-toast][data-type="error"] [data-icon] {
+  color: #ff9d9d;
+}
+.toaster [data-sonner-toast][data-styled="true"] [data-button] {
+  height: 40px;
+  border-radius: 12px;
+  background: var(--brand-pop);
+  padding-inline: 16px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* A strip behind the system clock, so scrolled content never runs through it. */
+.status-strip {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 45;
+  height: var(--safe-top);
+  background: var(--background);
+  pointer-events: none;
+}
+html[data-status-bar="on-brand"] .status-strip {
+  background: var(--hero);
 }
 
 html {
   background: var(--bg-base);
   -webkit-tap-highlight-color: transparent;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -131,57 +479,48 @@ body {
   overscroll-behavior-y: contain;
 }
 
-:is(h1, h2, h3) {
-  text-wrap: balance;
+@layer base {
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  :is(p, li) {
+    text-wrap: pretty;
+  }
 }
 
-:is(p, li) {
-  text-wrap: pretty;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
+/* Layered on purpose: outside a layer this beat every text-size utility. */
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
 }
 
 input[type="date"],
 input[type="time"],
 input[type="number"] {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums slashed-zero;
-}
-
-.monograph-background {
-  background: #08080a;
-}
-
-.monograph-grain {
-  opacity: 0.022;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  font-variant-numeric: tabular-nums;
 }
 
 .font-editorial {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .font-numerical,
 .tabular-nums {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums slashed-zero;
-  font-feature-settings: "zero", "ss02";
+  font-variant-numeric: tabular-nums;
 }
 
-.editorial-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
+.editorial-kicker,
+.section-kicker {
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--primary);
+  line-height: 1.4;
+  color: var(--muted-foreground);
 }
 
 .editorial-rule {
@@ -189,36 +528,12 @@ input[type="number"] {
   background: var(--border);
 }
 
-/* Shared editorial hierarchy. These classes deliberately mix the serif display,
-   utilitarian sans, and tabular mono roles without turning controls into artwork. */
 .editorial-page-title {
-  max-width: 14ch;
-  font-family: var(--font-display);
-  font-size: clamp(2.55rem, 1.85rem + 3vw, 4.85rem);
-  font-weight: 500;
-  font-optical-sizing: auto;
-  line-height: 0.94;
-  letter-spacing: -0.052em;
+  font-size: clamp(2.375rem, 1.9rem + 2.2vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-wrap: balance;
-}
-
-.editorial-page-title::first-letter {
-  color: var(--primary-glow);
-}
-
-.page-masthead {
-  position: relative;
-  border-bottom: 1px solid var(--border);
-}
-
-.page-masthead::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 1.25rem;
-  width: clamp(3.25rem, 8vw, 5.5rem);
-  height: 1px;
-  background: var(--primary);
 }
 
 .page-back-link {
@@ -228,59 +543,21 @@ input[type="number"] {
   min-height: 2.75rem;
   align-items: center;
   gap: 0.5rem;
-  margin-left: -0.25rem;
-  padding-inline: 0.25rem;
-  border-radius: 4px;
-  color: var(--primary);
+  margin-block: -0.5rem;
+  border-radius: 10px;
+  color: var(--muted-foreground);
   transition: color 160ms var(--ease-out-soft);
 }
 
 .page-back-link:hover {
-  color: var(--primary-glow);
+  color: var(--foreground);
 }
 
 .editorial-section-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.34rem);
-  font-weight: 500;
-  font-optical-sizing: auto;
-  line-height: 1.15;
+  font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.025em;
-}
-
-@media (min-width: 1024px) {
-  .page-masthead::after {
-    left: 0.5rem;
-  }
-
-  .editorial-frame {
-    border-inline: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
-  }
-}
-
-/* Portfolio-inspired typographic ribbon: motion is decorative and pauses for
-   hover/focus; reduced-motion users receive the same words without travel. */
-.type-ribbon {
-  overflow: hidden;
-}
-.type-ribbon-track {
-  display: flex;
-  width: max-content;
-  animation: type-ribbon-travel 34s linear infinite;
-}
-.type-ribbon-track:hover,
-.type-ribbon:focus-within .type-ribbon-track {
-  animation-play-state: paused;
-}
-.type-ribbon-track > span {
-  display: block;
-  padding-right: 1.75rem;
-  white-space: nowrap;
-}
-@keyframes type-ribbon-travel {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 @layer base {
@@ -314,16 +591,15 @@ input[type="number"] {
 @utility card-surface {
   position: relative;
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  border: 1px solid transparent;
+  border-radius: 20px;
 }
 
 @utility card-elevated {
   position: relative;
   background: var(--surface-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
   box-shadow: var(--shadow-float);
 }
 
@@ -407,9 +683,8 @@ input[type="number"] {
   height: 40px;
   width: 40px;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--surface-2);
-  border: 1px solid var(--border);
   box-shadow: none;
 }
 
@@ -420,9 +695,8 @@ input[type="number"] {
   height: 40px;
   width: 40px;
   flex-shrink: 0;
-  border-radius: 8px;
-  background: color-mix(in oklab, var(--primary) 12%, var(--surface));
-  border: 1px solid color-mix(in oklab, var(--primary) 32%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--primary) 18%, var(--surface));
   color: var(--primary-glow);
 }
 
@@ -437,197 +711,50 @@ input[type="number"] {
   }
 }
 
-/* Folio Circuit -------------------------------------------------------------
- * An app-wide on/off control drawn as an open or closed schematic. It avoids
- * the generic mobile pill while remaining literal: the bridge physically
- * completes the signal when the setting is on. */
-.signal-toggle {
+.switch {
   position: relative;
-  display: grid;
-  width: 5.125rem;
+  display: inline-flex;
+  width: 3.25rem;
   height: 2.75rem;
   flex: 0 0 auto;
-  grid-template-columns: 2.95rem minmax(0, 1fr);
-  align-items: stretch;
-  overflow: visible;
-  border: 1px solid var(--border-strong);
-  border-radius: 3px;
-  background: var(--surface);
-  color: var(--muted-foreground);
-  transition:
-    transform 180ms var(--ease-spring),
-    border-color 220ms var(--ease-out-soft),
-    background-color 220ms var(--ease-out-soft),
-    color 220ms var(--ease-out-soft);
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
+  align-items: center;
 }
-.signal-toggle::before,
-.signal-toggle::after {
+.switch::before {
+  width: 100%;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--border-strong);
+  content: "";
+  transition: background-color 180ms var(--ease-out-soft);
+}
+.switch::after {
   position: absolute;
-  z-index: 2;
-  width: 0.48rem;
-  height: 0.48rem;
-  pointer-events: none;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: #ffffff;
   content: "";
   transition:
-    width 220ms var(--ease-out-soft),
-    height 220ms var(--ease-out-soft),
-    border-color 220ms var(--ease-out-soft);
+    transform 220ms var(--ease-spring),
+    background-color 180ms var(--ease-out-soft);
 }
-.signal-toggle::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid var(--muted-foreground);
-  border-left: 1px solid var(--muted-foreground);
+.switch[data-state="on"]::before {
+  background: var(--primary);
 }
-.signal-toggle::after {
-  right: -1px;
-  bottom: -1px;
-  border-right: 1px solid var(--muted-foreground);
-  border-bottom: 1px solid var(--muted-foreground);
+.switch[data-state="on"]::after {
+  background: var(--primary-foreground);
+  transform: translateX(1.25rem);
 }
-.signal-toggle:hover:not(:disabled) {
-  border-color: color-mix(in oklab, var(--primary) 48%, var(--border));
-  background: var(--surface-2);
-}
-.signal-toggle:active:not(:disabled) {
-  transform: scale(0.97);
-}
-.signal-toggle:disabled {
+.switch:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
-.signal-toggle[data-state="on"] {
-  border-color: color-mix(in oklab, var(--primary) 62%, var(--border));
-  background: color-mix(in oklab, var(--primary) 7%, var(--surface));
-  color: var(--primary-glow);
-}
-.signal-toggle[data-state="on"]::before,
-.signal-toggle[data-state="on"]::after {
-  width: 0.72rem;
-  height: 0.72rem;
-  border-color: var(--primary);
-}
-.signal-toggle__schematic {
-  position: relative;
-  min-width: 0;
-  border-right: 1px solid var(--border);
-}
-.signal-toggle__wire,
-.signal-toggle__bridge {
-  position: absolute;
-  top: calc(50% - 1px);
-  height: 2px;
-  background: color-mix(in oklab, var(--muted-foreground) 62%, transparent);
-}
-.signal-toggle__wire--left {
-  left: 0.38rem;
-  width: 0.68rem;
-}
-.signal-toggle__wire--right {
-  right: 0.34rem;
-  width: 0.72rem;
-}
-.signal-toggle__node {
-  position: absolute;
-  top: calc(50% - 0.19rem);
-  width: 0.38rem;
-  height: 0.38rem;
-  border: 1px solid color-mix(in oklab, var(--muted-foreground) 72%, var(--surface));
-  border-radius: 50%;
-  background: var(--surface);
-  transition:
-    border-color 220ms var(--ease-out-soft),
-    background-color 220ms var(--ease-out-soft);
-}
-.signal-toggle__node--left {
-  left: 0.9rem;
-}
-.signal-toggle__node--right {
-  left: 2rem;
-}
-.signal-toggle__bridge {
-  left: 1.08rem;
-  width: 1.08rem;
-  transform: rotate(-42deg);
-  transform-origin: 0 50%;
-  transition:
-    transform 300ms var(--ease-spring),
-    background-color 220ms var(--ease-out-soft);
-}
-.signal-toggle__tip {
-  position: absolute;
-  top: -0.12rem;
-  right: -0.15rem;
-  width: 0.3rem;
-  height: 0.3rem;
-  border: 1px solid currentColor;
-  background: var(--surface);
-  transform: rotate(45deg);
-  transition:
-    border-color 220ms var(--ease-out-soft),
-    background-color 220ms var(--ease-out-soft);
-}
-.signal-toggle[data-state="on"] .signal-toggle__wire,
-.signal-toggle[data-state="on"] .signal-toggle__bridge {
-  background: var(--primary);
-}
-.signal-toggle[data-state="on"] .signal-toggle__node {
-  border-color: var(--primary);
-  background: var(--primary);
-}
-.signal-toggle[data-state="on"] .signal-toggle__bridge {
-  transform: rotate(0deg);
-}
-.signal-toggle[data-state="on"] .signal-toggle__tip {
-  border-color: var(--primary);
-  background: var(--primary);
-}
-.signal-toggle__readout {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  line-height: 1;
-  animation: signal-readout-in 180ms var(--ease-out-soft) both;
-}
-.signal-toggle__folio {
-  color: var(--muted-foreground);
-  font-size: 0.48rem;
-  letter-spacing: 0.08em;
-}
-.signal-toggle__state {
-  margin-top: 0.22rem;
-  color: currentColor;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-}
-@keyframes signal-readout-in {
-  from {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 @media (forced-colors: active) {
-  .signal-toggle {
-    border-color: ButtonText;
-    background: ButtonFace;
-    color: ButtonText;
+  .switch::before {
+    border: 1px solid ButtonText;
   }
-  .signal-toggle__wire,
-  .signal-toggle__bridge,
-  .signal-toggle[data-state="on"] .signal-toggle__wire,
-  .signal-toggle[data-state="on"] .signal-toggle__bridge,
-  .signal-toggle[data-state="on"] .signal-toggle__node,
-  .signal-toggle[data-state="on"] .signal-toggle__tip {
+  .switch::after {
     background: ButtonText;
   }
 }
@@ -639,7 +766,7 @@ input[type="number"] {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -666,7 +793,8 @@ input[type="number"] {
 }
 
 @utility animate-float-in {
-  animation: float-in 0.32s var(--ease-out-soft) both;
+  /* Not "both": a held transform would trap fixed children inside the page. */
+  animation: float-in 0.32s var(--ease-out-soft) backwards;
 }
 
 @utility animate-sheet-up {
@@ -710,20 +838,20 @@ input[type="number"] {
   animation-delay: -1.4s;
 }
 
-/* Legacy utility name retained for modules; visual treatment is Monograph Noir. */
+/* Legacy utility name retained for modules; it is a plain raised panel. */
 @utility aurora-panel {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 20px;
   background: var(--surface-elevated);
-  border: 1px solid var(--border-strong);
+  border: 1px solid transparent;
   box-shadow: none;
 }
 
 @utility stat-tile {
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: var(--surface-2);
   box-shadow: none;
 }
 
@@ -827,12 +955,14 @@ input[type="number"] {
   background-clip: content-box;
 }
 ::selection {
-  background: color-mix(in oklab, var(--primary) 45%, transparent);
+  background: color-mix(in oklab, var(--primary) 40%, transparent);
   color: var(--foreground);
 }
-:where(a, button, [role="button"], input, textarea, select):focus-visible {
-  outline: 2px solid color-mix(in oklab, var(--primary-glow) 72%, transparent);
-  outline-offset: 2px;
+@layer base {
+  :where(a, button, [role="button"], input, textarea, select):focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--primary-glow) 72%, transparent);
+    outline-offset: 2px;
+  }
 }
 
 @utility no-scrollbar {
@@ -864,17 +994,15 @@ input[type="number"] {
 html.battery-saver .glass,
 html.battery-saver .card-surface,
 html.battery-saver .card-elevated {
-  background: var(--card) !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
 }
-/* Monograph Noir uses opaque paper-like layers; blur is never an appearance mode. */
+/* Surfaces are opaque; blur is never an appearance mode. */
 html [class*="backdrop-blur"] {
   backdrop-filter: none !important;
 }
 html.battery-saver .animate-breathe,
-html.battery-saver .widget-jiggle > *,
-html.battery-saver .signal-toggle__readout {
+html.battery-saver .widget-jiggle > * {
   animation: none !important;
 }
 
@@ -890,10 +1018,6 @@ html.battery-saver .signal-toggle__readout {
   html [class*="backdrop-blur"] {
     backdrop-filter: none !important;
   }
-  .type-ribbon-track {
-    animation: none !important;
-    transform: none !important;
-  }
 }
 
 /* Activity heatmap */
@@ -901,7 +1025,7 @@ html.battery-saver .signal-toggle__readout {
   display: block;
   width: 11px;
   height: 11px;
-  border-radius: 2px;
+  border-radius: 3px;
   background: var(--heat-0, color-mix(in oklab, var(--foreground) 7%, transparent));
   transition:
     background-color 150ms var(--ease-out-soft),
@@ -930,24 +1054,14 @@ html.battery-saver .signal-toggle__readout {
   outline: 2px solid color-mix(in oklab, var(--primary-glow) 76%, transparent);
   outline-offset: 3px;
 }
-.section-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.61rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  line-height: 1.4;
-  color: var(--primary);
-}
-
 .backup-destination-card {
-  min-height: 23rem;
-  border-top: 2px solid color-mix(in oklab, var(--primary) 60%, var(--border));
+  min-height: 0;
 }
 
 .note-library-layout {
   display: grid;
   gap: 1.25rem;
-  padding-inline: 1.25rem;
+  padding-inline: 0.75rem;
 }
 .note-library-sidebar {
   display: flex;
@@ -978,25 +1092,24 @@ html.battery-saver .signal-toggle__readout {
   min-width: max-content;
   align-items: center;
   gap: 0.55rem;
-  border: 1px solid var(--border);
-  border-radius: 5px;
+  border: 1px solid transparent;
+  background: var(--surface);
+  border-radius: 12px;
   padding: 0.5rem 0.7rem;
   color: var(--muted-foreground);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   transition:
     color 150ms var(--ease-out-soft),
     border-color 150ms var(--ease-out-soft),
     background-color 150ms var(--ease-out-soft);
 }
-.note-sidebar-filter:hover,
-.note-sidebar-filter.is-active {
-  border-color: color-mix(in oklab, var(--primary) 44%, var(--border));
-  background: color-mix(in oklab, var(--primary) 8%, var(--surface));
+.note-sidebar-filter:hover {
   color: var(--foreground);
 }
-.note-sidebar-filter.is-active svg {
-  color: var(--primary-glow);
+.note-sidebar-filter.is-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .note-filter-chip,
 .note-active-filter {
@@ -1005,12 +1118,12 @@ html.battery-saver .signal-toggle__readout {
   min-width: max-content;
   align-items: center;
   gap: 0.35rem;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  background: var(--surface);
   border-radius: 999px;
   padding: 0.35rem 0.62rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: 0.75rem;
 }
 .note-filter-chip.is-active,
 .note-filter-chip:hover,
@@ -1030,7 +1143,8 @@ html.battery-saver .signal-toggle__readout {
   min-height: 3rem;
   align-items: center;
   gap: 0.65rem;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
+  border-radius: 14px;
   background: var(--surface);
   padding: 0 0.7rem 0 0.9rem;
   color: var(--muted-foreground);
@@ -1046,7 +1160,7 @@ html.battery-saver .signal-toggle__readout {
   outline: 0;
   background: transparent;
   color: var(--foreground);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 .note-search-field input::placeholder {
   color: var(--muted-foreground);
@@ -1054,25 +1168,25 @@ html.battery-saver .signal-toggle__readout {
 .note-search-field kbd {
   display: none;
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: 8px;
   padding: 0.1rem 0.38rem;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
 }
 .note-select-control select {
   min-height: 2.75rem;
   max-width: 11rem;
-  border: 1px solid var(--border);
-  border-radius: 5px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   background: var(--surface);
   padding: 0 2rem 0 0.75rem;
   color: var(--foreground);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
 }
 .note-view-switch {
   display: flex;
-  border: 1px solid var(--border);
-  border-radius: 5px;
+  overflow: hidden;
+  border-radius: 12px;
   background: var(--surface);
 }
 .note-view-switch button {
@@ -1096,9 +1210,12 @@ html.battery-saver .signal-toggle__readout {
 }
 .note-card {
   position: relative;
+  /* Hundreds of notes stay smooth: cards off screen are not laid out. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
   min-width: 0;
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--border-strong);
+  border: 1px solid transparent;
+  border-radius: 20px;
   background: var(--card);
   transition:
     border-color 160ms var(--ease-out-soft),
@@ -1111,14 +1228,14 @@ html.battery-saver .signal-toggle__readout {
   background: var(--surface);
 }
 .note-card.is-pinned {
-  border-top-color: var(--primary);
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
 }
 .note-card.is-archived {
   opacity: 0.82;
 }
 .note-card-link {
   display: flex;
-  min-height: 16.5rem;
+  min-height: 0;
   flex-direction: column;
   padding: 1.2rem 1.2rem 3.35rem;
 }
@@ -1130,7 +1247,7 @@ html.battery-saver .signal-toggle__readout {
   overflow: hidden;
   margin-top: 1rem;
   color: var(--muted-foreground);
-  font-size: 0.73rem;
+  font-size: 0.8125rem;
   line-height: 1.75;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
@@ -1141,12 +1258,11 @@ html.battery-saver .signal-toggle__readout {
   color: var(--foreground);
 }
 .note-card-tag {
-  border: 1px solid var(--border);
-  border-radius: 3px;
+  background: var(--surface-2);
+  border-radius: 8px;
   padding: 0.18rem 0.42rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 .note-card-meta {
@@ -1156,8 +1272,7 @@ html.battery-saver .signal-toggle__readout {
   margin-top: auto;
   padding-top: 1.25rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.57rem;
+  font-size: 0.75rem;
 }
 .note-card-meta span {
   display: inline-flex;
@@ -1195,6 +1310,7 @@ html.battery-saver .signal-toggle__readout {
   flex-direction: column;
   gap: 0.5rem;
   border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 0.9rem;
   text-align: left;
   transition:
@@ -1203,7 +1319,7 @@ html.battery-saver .signal-toggle__readout {
 }
 .note-template-option > span:last-child {
   color: var(--muted-foreground);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   line-height: 1.55;
 }
 .note-template-option.is-selected {
@@ -1229,8 +1345,7 @@ html.battery-saver .signal-toggle__readout {
   position: relative;
   scroll-margin-top: 5.5rem;
   color: var(--foreground);
-  font-family: var(--font-display);
-  font-weight: 520;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
@@ -1253,8 +1368,6 @@ html.battery-saver .signal-toggle__readout {
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 .note-heading-anchor {
   position: absolute;
@@ -1276,7 +1389,6 @@ html.battery-saver .signal-toggle__readout {
 }
 .note-prose em {
   color: var(--primary-glow);
-  font-family: var(--font-display);
   font-size: 1.06em;
 }
 .note-prose a {
@@ -1304,7 +1416,6 @@ html.battery-saver .signal-toggle__readout {
 }
 .note-prose li::marker {
   color: var(--primary);
-  font-family: var(--font-mono);
   font-size: 0.76em;
 }
 .note-prose .contains-task-list,
@@ -1325,9 +1436,7 @@ html.battery-saver .signal-toggle__readout {
   background: color-mix(in oklab, var(--primary) 5%, var(--surface));
   padding: 0.8rem 1rem;
   color: color-mix(in oklab, var(--foreground) 80%, var(--muted-foreground));
-  font-family: var(--font-display);
   font-size: 1.1em;
-  font-style: italic;
 }
 .note-prose blockquote > :first-child {
   margin-top: 0;
@@ -1337,10 +1446,10 @@ html.battery-saver .signal-toggle__readout {
 }
 .note-prose code {
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: 8px;
   background: var(--surface-2);
   padding: 0.12rem 0.32rem;
-  color: #d9c49d;
+  color: var(--foreground);
   font-family: var(--font-mono);
   font-size: 0.86em;
 }
@@ -1349,7 +1458,7 @@ html.battery-saver .signal-toggle__readout {
   overflow-x: auto;
   margin: 1.3rem 0;
   border: 1px solid var(--border);
-  background: #090a0c;
+  background: var(--background);
   padding: 1rem;
   tab-size: 2;
 }
@@ -1357,7 +1466,7 @@ html.battery-saver .signal-toggle__readout {
   border: 0;
   background: transparent;
   padding: 0;
-  color: #dedbd3;
+  color: var(--foreground);
 }
 .note-prose hr {
   width: min(9rem, 45%);
@@ -1377,7 +1486,7 @@ html.battery-saver .signal-toggle__readout {
   width: 100%;
   min-width: 30rem;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 .note-prose :where(th, td) {
   border-bottom: 1px solid var(--border);
@@ -1387,10 +1496,7 @@ html.battery-saver .signal-toggle__readout {
 .note-prose th {
   background: var(--surface-2);
   color: var(--primary-glow);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
 .note-image-link {
   display: inline-flex;
@@ -1403,9 +1509,7 @@ html.battery-saver .signal-toggle__readout {
   border: 1px dashed var(--border-strong);
   padding: 2rem;
   color: var(--muted-foreground);
-  font-family: var(--font-display);
   font-size: 1.05rem;
-  font-style: italic;
   text-align: center;
 }
 
@@ -1415,13 +1519,10 @@ html.battery-saver .signal-toggle__readout {
   min-height: 3.7rem;
   align-items: center;
   gap: 0.9rem;
-  margin: 0 1.25rem 1rem;
+  margin: 0 0.75rem 1rem;
   border-block: 1px solid var(--border);
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
 }
 .note-reader-route-context {
   display: none;
@@ -1433,12 +1534,12 @@ html.battery-saver .signal-toggle__readout {
   min-height: 2.8rem;
   align-items: center;
   gap: 0.55rem;
-  margin: 0 1.25rem 1rem;
+  margin: 0 0.75rem 1rem;
   border: 1px solid color-mix(in oklab, var(--primary) 25%, var(--border));
   background: color-mix(in oklab, var(--primary) 5%, var(--surface));
   padding: 0.55rem 0.8rem;
   color: var(--muted-foreground);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
 }
 .note-archive-banner button {
   min-height: 2.75rem;
@@ -1452,7 +1553,7 @@ html.battery-saver .signal-toggle__readout {
 .note-reader-shell {
   max-width: 75rem;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 0.75rem;
 }
 .note-reader-title-block {
   max-width: 58rem;
@@ -1462,9 +1563,8 @@ html.battery-saver .signal-toggle__readout {
   max-width: 18ch;
   margin-top: 1rem;
   color: var(--foreground);
-  font-family: var(--font-display);
   font-size: clamp(2.5rem, 7vw, 5.6rem);
-  font-weight: 480;
+  font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 0.94;
   overflow-wrap: anywhere;
@@ -1476,9 +1576,7 @@ html.battery-saver .signal-toggle__readout {
   border-left: 1px solid var(--border-strong);
   padding-left: 0.6rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  text-transform: uppercase;
+  font-size: 0.75rem;
 }
 .note-reader-meta {
   display: flex;
@@ -1486,8 +1584,7 @@ html.battery-saver .signal-toggle__readout {
   gap: 0.7rem 1.15rem;
   margin-top: 1.4rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 .note-reader-meta span {
   display: inline-flex;
@@ -1502,11 +1599,10 @@ html.battery-saver .signal-toggle__readout {
 }
 .note-reader-tags span {
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: 8px;
   padding: 0.25rem 0.5rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
 }
 .note-reader-actions {
   display: flex;
@@ -1526,9 +1622,7 @@ html.battery-saver .signal-toggle__readout {
   border-right: 1px solid var(--border);
   padding: 0 0.8rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.59rem;
-  text-transform: uppercase;
+  font-size: 0.75rem;
 }
 .note-reader-actions button:hover {
   background: var(--surface);
@@ -1565,7 +1659,7 @@ html.battery-saver .signal-toggle__readout {
   align-items: center;
   padding: 0.35rem 0;
   color: var(--muted-foreground);
-  font-size: 0.67rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
 }
 .note-outline li a:hover {
@@ -1582,7 +1676,7 @@ html.battery-saver .signal-toggle__readout {
   gap: 0.5rem;
   border-bottom: 1px solid var(--border);
   color: var(--muted-foreground);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
 }
 .note-connections a:hover {
   color: var(--foreground);
@@ -1590,11 +1684,11 @@ html.battery-saver .signal-toggle__readout {
 
 /* Markdown composer */
 .note-editor-shell {
-  padding: 0 1.25rem;
+  padding: 0 0.75rem;
 }
 .note-editor-topbar {
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 30;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1617,8 +1711,7 @@ html.battery-saver .signal-toggle__readout {
   align-items: center;
   gap: 0.35rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 .note-editor-modes {
@@ -1635,9 +1728,7 @@ html.battery-saver .signal-toggle__readout {
   gap: 0.35rem;
   padding: 0 0.75rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  text-transform: uppercase;
+  font-size: 0.75rem;
 }
 .note-editor-modes button[aria-pressed="true"] {
   color: var(--primary-glow);
@@ -1649,9 +1740,7 @@ html.battery-saver .signal-toggle__readout {
   min-height: 2.75rem;
   padding: 0 0.65rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  text-transform: uppercase;
+  font-size: 0.75rem;
 }
 .note-editor-scroll {
   min-width: 0;
@@ -1670,9 +1759,8 @@ html.battery-saver .signal-toggle__readout {
   outline: 0;
   background: transparent;
   color: var(--foreground);
-  font-family: var(--font-display);
   font-size: clamp(2.15rem, 7vw, 4.8rem);
-  font-weight: 480;
+  font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 1;
 }
@@ -1734,12 +1822,12 @@ html.battery-saver .signal-toggle__readout {
   resize: vertical;
   border: 0;
   outline: 0;
-  background: #0b0c0e;
+  background: var(--card);
   padding: clamp(1rem, 3vw, 1.6rem);
-  color: #dedbd3;
+  color: var(--foreground);
   caret-color: var(--primary-glow);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.85;
   tab-size: 2;
 }
@@ -1760,8 +1848,7 @@ html.battery-saver .signal-toggle__readout {
   padding-bottom: 0.65rem;
   color: var(--muted-foreground);
   font-family: var(--font-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
 }
 .note-editor-details {
   display: none;
@@ -1778,10 +1865,7 @@ html.battery-saver .signal-toggle__readout {
   display: block;
   margin-bottom: 0.4rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
 }
 .note-editor-tags {
   display: flex;
@@ -1795,11 +1879,10 @@ html.battery-saver .signal-toggle__readout {
   align-items: center;
   gap: 0.2rem;
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: 8px;
   padding-left: 0.45rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.57rem;
+  font-size: 0.75rem;
 }
 .note-editor-tags button {
   display: grid;
@@ -1815,14 +1898,13 @@ html.battery-saver .signal-toggle__readout {
 .note-details-stats span {
   padding: 0.65rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
 }
 .note-details-stats strong {
   display: block;
   margin-bottom: 0.15rem;
   color: var(--foreground);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .note-editor-outline {
@@ -1838,7 +1920,7 @@ html.battery-saver .signal-toggle__readout {
   padding: 0.3rem 0;
   overflow: hidden;
   color: var(--muted-foreground);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1861,7 +1943,7 @@ html.battery-saver .signal-toggle__readout {
   gap: 0.4rem;
   background: var(--surface);
   color: var(--muted-foreground);
-  font-size: 0.64rem;
+  font-size: 0.8125rem;
 }
 .note-editor-secondary-actions button:hover {
   color: var(--foreground);
@@ -1925,13 +2007,10 @@ html.battery-saver .signal-toggle__readout {
 }
 
 @media (min-width: 1024px) {
-  .backup-destination-card {
-    min-height: 25rem;
-  }
   .note-library-layout {
     grid-template-columns: 13.5rem minmax(0, 1fr);
     gap: 2rem;
-    padding-inline: 0.5rem;
+    padding-inline: 0;
   }
   .note-library-sidebar {
     position: sticky;
@@ -1975,11 +2054,11 @@ html.battery-saver .signal-toggle__readout {
   }
   .note-reader-shell,
   .note-editor-shell {
-    padding-inline: 0.5rem;
+    padding-inline: 0;
   }
   .note-reader-routebar,
   .note-archive-banner {
-    margin-inline: 0.5rem;
+    margin-inline: 0;
   }
 }
 
@@ -2024,6 +2103,6 @@ html.battery-saver .signal-toggle__readout {
     justify-content: center;
   }
   .note-save-status {
-    font-size: 0.54rem;
+    font-size: 0.75rem;
   }
 }

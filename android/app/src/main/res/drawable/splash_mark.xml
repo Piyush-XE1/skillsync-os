@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash icon. 96dp on the 288dp splash canvas: the exact size and place of the
+     mark on the web launch cover, so the hand-over cannot be seen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group
+        android:scaleX="0.8"
+        android:scaleY="0.8"
+        android:translateX="96"
+        android:translateY="96">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M60,10h37.5a12.5,12.5 0,0 1,0 25H60a12.5,12.5 0,0 0,0 25v25a37.5,37.5 0,0 1,0 -75Z" />
+        <path
+            android:fillColor="#FFD23F"
+            android:pathData="M60,110H22.5a12.5,12.5 0,0 1,0 -25H60a12.5,12.5 0,0 0,0 -25V35a37.5,37.5 0,0 1,0 75Z" />
+    </group>
+</vector>

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BellRing, Sparkles } from "lucide-react";
-import { todayISO } from "@/lib/date";
+import { useClock } from "@/hooks/use-clock";
 import { firstRecoveryHabit } from "@/lib/habit-streaks";
 import { useAppStore } from "@/store/useAppStore";
 import { cn } from "@/lib/utils";
@@ -11,13 +11,7 @@ export function DashboardGuidance() {
   const modules = useAppStore((state) => state.preferences.modules);
   const habits = useAppStore((state) => state.habits);
   const habitLogs = useAppStore((state) => state.habitLogs);
-  const [now, setNow] = useState(() => new Date());
-  const today = todayISO(now);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const { today, hour } = useClock();
 
   const recoveryHabit = useMemo(
     () => (modules.habits ? firstRecoveryHabit(habits, habitLogs, today) : null),
@@ -30,7 +24,7 @@ export function DashboardGuidance() {
     );
     return habits.filter((habit) => !completed.has(habit.id));
   }, [habits, habitLogs, modules.habits, today]);
-  const protectStreak = modules.habits && now.getHours() >= 20 && incompleteHabits.length > 0;
+  const protectStreak = modules.habits && hour >= 20 && incompleteHabits.length > 0;
 
   if (!recoveryHabit && !protectStreak) return null;
 
@@ -40,15 +34,15 @@ export function DashboardGuidance() {
         <Link
           to="/habits"
           className={cn(
-            "pressable flex w-full items-center gap-3 border-l-2 border-primary bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-2 active:scale-[0.99]",
+            "pressable flex w-full items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-2 active:scale-[0.99]",
           )}
         >
           <Sparkles className="h-4 w-4 shrink-0 text-[var(--primary-glow)]" strokeWidth={1.9} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[12.5px] font-semibold">
+            <span className="block text-[13px] font-semibold">
               A tiny restart for {recoveryHabit.title}
             </span>
-            <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+            <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">
               Two missed days are not a reset. Try the smallest version today — even two minutes
               counts.
             </span>
@@ -60,12 +54,12 @@ export function DashboardGuidance() {
       {protectStreak ? (
         <Link
           to="/habits"
-          className="pressable flex w-full items-center gap-3 border-l-2 border-primary bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-2 active:scale-[0.99]"
+          className="pressable flex w-full items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-2 active:scale-[0.99]"
         >
           <BellRing className="h-4 w-4 shrink-0 text-[var(--primary-glow)]" strokeWidth={1.9} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[12.5px] font-semibold">Protect your streak</span>
-            <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+            <span className="block text-[13px] font-semibold">Protect your streak</span>
+            <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">
               {incompleteHabits.length} habit{incompleteHabits.length === 1 ? "" : "s"} still need a
               check-in. One small win keeps the chain alive.
             </span>

@@ -130,25 +130,25 @@ function WidgetsPage() {
 
   return (
     <AppShell>
-      <header className="mb-4 flex items-center gap-3 px-5 pt-1 lg:px-2">
+      <header className="mb-4 flex items-center gap-3 px-3 pt-2 lg:px-0">
         <Link
           to="/profile"
-          className="glass flex h-11 w-11 items-center justify-center rounded-[5px] active:scale-95"
+          className="glass flex h-11 w-11 items-center justify-center rounded-md active:scale-95"
           aria-label="Back"
         >
           <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
         </Link>
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <div className="text-[11px] text-muted-foreground">
             Android · {HOME_WIDGETS.length} launcher widgets
           </div>
-          <h1 className="font-editorial truncate text-[26px] font-normal leading-tight tracking-[-0.03em]">
+          <h1 className="font-editorial truncate text-[26px] font-extrabold leading-tight tracking-[-0.04em]">
             Home screen
           </h1>
         </div>
       </header>
 
-      <div className="space-y-4 px-5 pb-24 lg:px-2">
+      <div className="space-y-4 px-3 pb-24 lg:px-0">
         <div className="rounded-[18px] border border-[color-mix(in_oklab,var(--primary)_24%,transparent)] bg-[color-mix(in_oklab,var(--primary)_6%,var(--surface))] px-4 py-3.5">
           <p className="text-[12.5px] leading-relaxed text-muted-foreground">
             These are real Android launcher widgets — they sit next to your other apps, not inside
@@ -156,7 +156,7 @@ function WidgetsPage() {
             <span className="text-foreground">Widgets</span> →{" "}
             <span className="text-foreground">SkillSync</span> to add them.
           </p>
-          <p className="mt-1.5 text-[11px] text-muted-foreground/75">
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
             The sticky note stays on the device. Expense logging and habit checkmarks use the same
             local records as the app.
           </p>
@@ -164,7 +164,7 @@ function WidgetsPage() {
 
         {!native ? (
           <Card className="flex items-start gap-3 p-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/[0.04]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-foreground/[0.04]">
               <Smartphone className="h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.75} />
             </span>
             <div className="min-w-0 flex-1">
@@ -194,7 +194,7 @@ function WidgetsPage() {
                 type="button"
                 onClick={handleSync}
                 disabled={syncing}
-                className="pressable flex h-10 items-center gap-2 rounded-full border border-border-strong bg-white/[0.03] px-3.5 text-[12px] font-medium disabled:opacity-50"
+                className="pressable flex h-10 items-center gap-2 rounded-full border border-transparent bg-surface-2 bg-foreground/[0.03] px-3.5 text-[12px] font-medium disabled:opacity-50"
               >
                 <RefreshCw
                   className={"h-3.5 w-3.5 " + (syncing ? "animate-spin" : "")}
@@ -215,7 +215,7 @@ function WidgetsPage() {
               return (
                 <Card key={widget.type} className="flex flex-col gap-3 p-4">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/[0.04]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-foreground/[0.04]">
                       <Icon className="h-[18px] w-[18px] text-primary" strokeWidth={1.75} />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -234,7 +234,7 @@ function WidgetsPage() {
                   <WidgetPreview type={widget.type} snapshot={snapshot} />
 
                   <div className="mt-auto flex items-center justify-between gap-3">
-                    <span className="min-w-0 truncate text-[11px] text-muted-foreground/80">
+                    <span className="min-w-0 truncate text-[11px] text-muted-foreground">
                       {widget.interaction}
                     </span>
                     <button
@@ -248,7 +248,7 @@ function WidgetsPage() {
                     </button>
                   </div>
                   {native && !pinningSupported ? (
-                    <p className="text-[10.5px] leading-relaxed text-muted-foreground/70">
+                    <p className="text-[10.5px] leading-relaxed text-muted-foreground">
                       Your launcher may not open a pin dialog — add it from the widget picker
                       instead.
                     </p>
@@ -291,7 +291,7 @@ function WidgetsPage() {
               </div>
             ))}
           </Card>
-          <p className="px-1 text-[11px] leading-relaxed text-muted-foreground/70">
+          <p className="px-1 text-[11px] leading-relaxed text-muted-foreground">
             Widgets never send anything off the device. The note stays in Android local storage;
             habits come from a snapshot the app writes.
           </p>
@@ -303,7 +303,7 @@ function WidgetsPage() {
 
 /* ------------------------------- previews ------------------------------- */
 
-/** In-spirit previews of the native RemoteViews layouts. */
+/** Previews of the native layouts in android/app/src/main/res/layout. */
 function WidgetPreview({
   type,
   snapshot,
@@ -313,17 +313,16 @@ function WidgetPreview({
 }) {
   if (type === "sticky_note") {
     return (
-      <div className="pointer-events-none select-none rounded-[8px] border border-[#d8cbb2] bg-[#f1e8d6] p-3 shadow-[0_6px_18px_rgba(0,0,0,0.28)]">
-        <div className="mx-auto h-1 w-10 rounded-full bg-[#d9c9a8]" />
-        <div className="mt-2 flex items-center justify-between border-b border-[#d8cbb2]/70 pb-1.5">
-          <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[#6f6250]">
-            Note
-          </span>
-          <span className="text-[8px] uppercase tracking-[0.1em] text-[#8d7f69]">Edit ✎</span>
+      <div
+        data-area="notes"
+        data-preview
+        className="block-solid pointer-events-none select-none rounded-3xl px-4 pb-6 pt-3.5"
+      >
+        <div className="flex items-center justify-between">
+          <span className="text-[15px] font-bold">Note</span>
+          <span className="text-[13px] font-medium text-muted-foreground">Edit</span>
         </div>
-        <p className="mt-2 font-serif text-[12px] italic leading-snug text-[#3b342c]">
-          Tap the note to write something worth remembering.
-        </p>
+        <p className="mt-1.5 text-[15px] leading-snug">Tap to write a note</p>
       </div>
     );
   }
@@ -331,14 +330,16 @@ function WidgetPreview({
   if (type === "expense_logger") {
     return (
       <div className="pointer-events-none flex select-none items-center gap-3">
-        <div className="flex h-14 w-14 flex-col items-center justify-center rounded-[10px] border border-[#C29F62]/40 bg-[#101014] shadow-[0_6px_18px_rgba(0,0,0,0.3)]">
-          <span className="font-editorial text-[24px] leading-none text-[#C29F62]">+</span>
-          <span className="mt-0.5 text-[7px] uppercase tracking-[0.14em] text-[#a5a09a]">
-            Spend
-          </span>
+        <div
+          data-area="expenses"
+          data-preview
+          className="block-solid flex h-[60px] w-[60px] shrink-0 flex-col items-center justify-center rounded-[18px]"
+        >
+          <span className="text-[28px] font-medium leading-none">+</span>
+          <span className="text-[12px] font-semibold leading-none">Spend</span>
         </div>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          One tap opens every expense field — title, amount, date, description, tags and type.
+        <p className="text-[12px] leading-relaxed text-muted-foreground">
+          One tap opens every expense field: title, amount, date, description, tags and type.
         </p>
       </div>
     );
@@ -348,38 +349,51 @@ function WidgetPreview({
   const done = snapshot?.today.habitsDone ?? 0;
   const total = snapshot?.today.habitsTotal ?? 0;
   return (
-    <div className="pointer-events-none select-none rounded-[10px] border border-white/[0.08] bg-black/45 p-2.5">
-      <div className="flex items-center justify-between">
-        <span className="text-[8px] uppercase tracking-[0.16em] text-primary">Today</span>
-        <span className="text-[8px] text-muted-foreground">
-          {done} of {total}
+    <div
+      data-area="habits"
+      data-preview
+      className="block-solid pointer-events-none select-none rounded-3xl p-3"
+    >
+      <div className="flex items-center justify-between px-0.5 text-[15px] font-bold">
+        <span>Habits</span>
+        <span>
+          {done} / {total}
         </span>
       </div>
-      <div className="mt-2 space-y-1">
-        {(habits.length
-          ? habits.slice(0, 3)
-          : [{ id: "x", title: "No habits yet", done: false }]
-        ).map((entry) => (
-          <div
-            key={entry.id}
-            className="flex items-center gap-2 rounded-md bg-white/[0.035] px-2 py-1"
-          >
-            <span
-              className={
-                "flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border text-[8px] " +
-                (entry.done
-                  ? "border-[#4ADE80] bg-[#4ADE80]/20 text-[#4ADE80]"
-                  : "border-white/20 text-transparent")
-              }
-            >
-              ✓
-            </span>
-            <span className="min-w-0 flex-1 truncate text-[9.5px] text-foreground/90">
-              {entry.title}
-            </span>
-          </div>
-        ))}
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
+        <div
+          className="h-full rounded-full bg-primary"
+          style={{ width: `${total > 0 ? Math.round((done / total) * 100) : 0}%` }}
+        />
       </div>
+      {habits.length === 0 ? (
+        <p className="mt-2.5 text-[13px] text-muted-foreground">No habits yet</p>
+      ) : (
+        <div className="mt-2.5 space-y-[5px]">
+          {habits.slice(0, 3).map((entry) => (
+            <div key={entry.id} className="flex items-center gap-2 rounded-xl bg-surface-2 p-[7px]">
+              <span
+                className={
+                  "flex h-5 w-5 shrink-0 items-center justify-center rounded-[7px] " +
+                  (entry.done
+                    ? "bg-primary text-primary-foreground"
+                    : "border-2 border-foreground/45")
+                }
+              >
+                {entry.done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}
+              </span>
+              <span
+                className={
+                  "min-w-0 flex-1 truncate text-[13px] " +
+                  (entry.done ? "text-muted-foreground line-through" : "")
+                }
+              >
+                {entry.title}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

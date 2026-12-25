@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- SkillSync brand surface: matches the app's deep matte background. -->
-    <color name="skillsyncBackground">#08080A</color>
-    <color name="colorPrimary">#08080A</color>
-    <color name="colorPrimaryDark">#08080A</color>
-    <color name="colorAccent">#C29F62</color>
+    <!-- The splash screen, launcher icon and Home header: the brand colour in styles.css. -->
+    <color name="skillsyncBrand">#3346FF</color>
+    <color name="colorPrimary">#3346FF</color>
+    <color name="colorPrimaryDark">#3346FF</color>
+    <color name="colorAccent">#3346FF</color>
 
-    <!-- Home screen widgets reuse the app's Monograph Noir palette. -->
-    <color name="widgetBackground">#F20B0B0F</color>
-    <color name="widgetSurface">#14FFFFFF</color>
-    <color name="widgetSurfaceStrong">#1FFFFFFF</color>
-    <color name="widgetStroke">#1FFFFFFF</color>
-    <color name="widgetAccent">#C29F62</color>
-    <color name="widgetAccentSoft">#2EC29F62</color>
-    <color name="widgetText">#F5F2EA</color>
-    <color name="widgetMuted">#8FA39C94</color>
-    <color name="widgetFaint">#5CFFFFFF</color>
-    <color name="widgetSuccess">#4ADE80</color>
-    <color name="widgetDanger">#E5484D</color>
+    <!-- Home screen widgets are solid blocks of their area's colour with indigo
+         ink on top. Keep these in step with the [data-area] rules in styles.css. -->
+    <color name="widgetHabits">#86DC70</color>
+    <color name="widgetMoney">#FFD23F</color>
+    <color name="widgetNotes">#F3D98F</color>
+    <color name="widgetInk">#1D1F4E</color>
+    <color name="widgetInkMuted">#CC1D1F4E</color>
+    <color name="widgetInkFaint">#731D1F4E</color>
+    <color name="widgetInkSoft">#73FFFFFF</color>
+
+    <!-- The sticky-note editor is a white sheet, like the app's own. -->
+    <color name="widgetBackground">#FFFFFF</color>
+    <color name="widgetSurface">#EEF1FF</color>
+    <color name="widgetText">#1D1F4E</color>
+    <color name="widgetMuted">#565981</color>
 </resources>

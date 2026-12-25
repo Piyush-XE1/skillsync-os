@@ -1,5 +1,11 @@
-import { z } from "zod";
-import { CURRENT_SCHEMA_VERSION, AppDataSchema, type AppData, type Person } from "./schema";
+import type { z } from "zod";
+import {
+  CURRENT_SCHEMA_VERSION,
+  AppDataSchema,
+  MODULE_KEYS,
+  type AppData,
+  type Person,
+} from "./schema";
 import { createInitialData } from "./seed";
 import { todayISO } from "./date";
 import { createDefaultNotifications } from "./notifications/types";
@@ -8,6 +14,7 @@ import { DEFAULT_SOUND_VOLUME, clampVolume } from "./sound";
 import { defaultWidgetLayout, moveWidget, normalizeWidgetLayout } from "./widgets";
 import { mergeTags } from "./tags";
 import { normalizePersonRecord } from "./people";
+import { salvage } from "./salvage";
 
 /**
  * Loose shape of persisted data while it is being migrated. It can come from
@@ -385,11 +392,63 @@ const migrators: Record<number, (data: LegacyData) => LegacyData> = {
   }),
 };
 
+/** Top-level lists of records; the migrators assume every entry is an object. */
+const RECORD_LISTS = [
+  "roadmaps",
+  "notes",
+  "projects",
+  "people",
+  "planner",
+  "habits",
+  "habitLogs",
+  "goals",
+  "archetypeTraits",
+  "customQuotes",
+  "antiSelfEntries",
+  "stopwatches",
+] as const satisfies readonly (keyof AppData)[];
+
+/** Remove entries that are not records at all, noting each one. */
+function onlyRecords(list: unknown[], path: string, lost: string[]): unknown[] {
+  return list.filter((entry, index) => {
+    if (entry && typeof entry === "object") return true;
+    lost.push(`${path}[${index}]`);
+    return false;
+  });
+}
+
 export function migrate(input: unknown): AppData {
+  return migrateWithReport(input).data;
+}
+
+/**
+ * Migrate and validate. `lost` lists every stored value that could not be kept,
+ * so callers can preserve the original instead of dropping data silently.
+ */
+export function migrateWithReport(input: unknown): { data: AppData; lost: string[] } {
   const seed = createInitialData();
-  if (!input || typeof input !== "object") return seed;
+  const lost: string[] = [];
+  if (!input || typeof input !== "object") return { data: seed, lost };
 
   let data: LegacyData = { ...seed, ...(input as LegacyData) };
+  for (const key of RECORD_LISTS) {
+    if (Array.isArray(data[key])) data[key] = onlyRecords(data[key], key, lost);
+    else if (data[key] !== undefined && data[key] !== null) {
+      lost.push(key);
+      data[key] = seed[key];
+    }
+  }
+  const storedTransactions = data.expenses?.transactions;
+  if (storedTransactions !== undefined && storedTransactions !== null) {
+    const path = "expenses.transactions";
+    if (!Array.isArray(storedTransactions)) lost.push(path);
+    data.expenses = {
+      ...data.expenses,
+      transactions: Array.isArray(storedTransactions)
+        ? onlyRecords(storedTransactions, path, lost)
+        : [],
+    };
+  }
   const from = typeof data.schemaVersion === "number" ? data.schemaVersion : 0;
 
   for (let v = from; v < CURRENT_SCHEMA_VERSION; v++) {
@@ -425,6 +484,17 @@ export function migrate(input: unknown): AppData {
   {
     const prefs = data.preferences as LegacyData;
     delete prefs.theme;
+    // A retired background is old, not damaged: reset the inert appearance pair
+    // quietly instead of reporting it as lost data.
+    if (!["aurora", "light", "atelier"].includes(prefs.background)) {
+      prefs.background = "atelier";
+      prefs.accent = "#C29F62";
+    }
+    if (Array.isArray(prefs.moduleOrder)) {
+      prefs.moduleOrder = prefs.moduleOrder.filter((key: unknown) =>
+        (MODULE_KEYS as readonly unknown[]).includes(key),
+      );
+    }
     // Sound design: always a boolean + a clamped 0..1 volume.
     if (typeof prefs.sound !== "boolean") prefs.sound = true;
     prefs.soundVolume =
@@ -434,6 +504,7 @@ export function migrate(input: unknown): AppData {
     if (!["automatic", "high-fidelity", "battery-saver"].includes(prefs.graphicsQuality)) {
       prefs.graphicsQuality = "automatic";
     }
+    if (!["light", "dark", "system"].includes(prefs.appearance)) prefs.appearance = "light";
   }
 
   // Widget layout: repair whatever was persisted (unknown ids, duplicates,
@@ -479,7 +550,11 @@ export function migrate(input: unknown): AppData {
     ...data.expenses.transactions.map((tx: LegacyData) => tx.tags as string[]),
   );
   data.people = (Array.isArray(data.people) ? data.people : [])
-    .map((person: unknown) => normalizePersonRecord(person))
+    .map((person: unknown, index: number) => {
+      const normalized = normalizePersonRecord(person);
+      if (!normalized) lost.push(`people[${index}]`);
+      return normalized;
+    })
     .filter((person: Person | null) => person !== null);
   // Planner V2: every task gets an explicit priority.
   data.planner = (data.planner ?? []).map((t: LegacyData) => ({
@@ -515,19 +590,22 @@ export function migrate(input: unknown): AppData {
   }
 
   const parsed = AppDataSchema.safeParse(data);
-  if (parsed.success) return parsed.data;
+  if (parsed.success) return { data: parsed.data, lost };
 
   // Corrupted or partially-incompatible data (e.g. one module written by an
-  // old broken build): salvage valid top-level fields individually, reverting
-  // broken ones to seed values. Never return an invalid shape — callers like
-  // zustand persist would otherwise adopt it and crash the app at runtime.
+  // old broken build): keep every valid record and drop only the broken ones.
+  // A field that is unusable as a whole reverts to its seed value. Never return
+  // an invalid shape — callers would otherwise adopt it and crash at runtime.
   const salvaged: LegacyData = { ...seed };
   for (const [key, fieldSchema] of Object.entries(AppDataSchema.shape)) {
     if (data[key] === undefined) continue;
-    const fieldParsed = (fieldSchema as z.ZodTypeAny).safeParse(data[key]);
-    if (fieldParsed.success) salvaged[key] = fieldParsed.data;
+    const field = salvage(fieldSchema as z.ZodTypeAny, data[key], key, lost);
+    if (field.ok) salvaged[key] = field.value;
+    else lost.push(key);
   }
   salvaged.schemaVersion = CURRENT_SCHEMA_VERSION;
   const finalParse = AppDataSchema.safeParse(salvaged);
-  return finalParse.success ? finalParse.data : seed;
+  if (finalParse.success) return { data: finalParse.data, lost };
+  lost.push("workspace");
+  return { data: seed, lost };
 }

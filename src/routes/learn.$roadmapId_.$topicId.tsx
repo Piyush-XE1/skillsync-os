@@ -81,7 +81,7 @@ function TopicDetail() {
   if (!hydrated) {
     return (
       <AppShell>
-        <div className="px-5 lg:px-2 pt-4 text-muted-foreground">Loading…</div>
+        <div className="px-3 lg:px-0 pt-4 text-muted-foreground">Loading…</div>
       </AppShell>
     );
   }
@@ -89,7 +89,7 @@ function TopicDetail() {
   if (!roadmap || !phase || !topic) {
     return (
       <AppShell>
-        <div className="px-5 lg:px-2 pt-4">
+        <div className="px-3 lg:px-0 pt-4">
           <Link to="/learn" className="text-muted-foreground">
             ← Back
           </Link>
@@ -111,11 +111,11 @@ function TopicDetail() {
 
   return (
     <AppShell>
-      <header className="mb-5 flex items-center justify-between px-5 lg:px-2">
+      <header className="mb-5 flex items-center justify-between px-3 lg:px-0">
         <Link
           to="/learn/$roadmapId"
           params={{ roadmapId }}
-          className="glass flex h-11 w-11 items-center justify-center rounded-[5px] active:scale-95"
+          className="glass flex h-11 w-11 items-center justify-center rounded-md active:scale-95"
           aria-label="Back"
         >
           <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
@@ -129,8 +129,8 @@ function TopicDetail() {
         </IconButton>
       </header>
 
-      <div className="mb-6 px-5 lg:px-2">
-        <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <div className="mb-6 px-3 lg:px-0">
+        <div className="text-[12px] font-medium text-muted-foreground">
           {roadmap.title} · {phase.title}
         </div>
         <input
@@ -140,7 +140,7 @@ function TopicDetail() {
             updateTopic(roadmapId, phaseId, topicId, { title: e.target.value });
             touch();
           }}
-          className="mt-2 w-full bg-transparent text-[24px] font-semibold leading-tight tracking-[-0.02em] outline-none"
+          className="mt-2 w-full bg-transparent text-[24px] font-extrabold leading-tight tracking-[-0.04em] outline-none"
         />
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Chip tone="primary">{pct}%</Chip>
@@ -148,7 +148,7 @@ function TopicDetail() {
             {topic.checklist.filter((c) => c.done).length}/{topic.checklist.length} tasks
           </Chip>
           <Chip>{topic.subtopics.length} subtopics</Chip>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-[12px] text-muted-foreground">
             Last edited{" "}
             {new Date(lastEdited).toLocaleDateString(undefined, {
               month: "short",
@@ -164,7 +164,7 @@ function TopicDetail() {
       </div>
 
       {/* Notes */}
-      <section className="space-y-3 px-5 lg:px-2">
+      <section className="space-y-3 px-3 lg:px-0">
         <SectionHeader title="Notes" />
         <Card className="p-3">
           <TextArea
@@ -180,7 +180,7 @@ function TopicDetail() {
       </section>
 
       {/* Resources */}
-      <section className="mt-6 space-y-3 px-5 lg:px-2">
+      <section className="mt-6 space-y-3 px-3 lg:px-0">
         <SectionHeader
           title="Resources"
           action={
@@ -204,10 +204,10 @@ function TopicDetail() {
           />
         ) : (
           <Card className="p-2">
-            <div className="divide-y divide-white/[0.05]">
+            <div className="divide-y divide-foreground/[0.05]">
               {topic.resources.map((r) => (
                 <div key={r.id} className="flex items-center gap-3 px-2 py-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.04]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground/[0.04]">
                     <LinkIcon className="h-3.5 w-3.5 text-muted-foreground" />
                   </span>
                   <a
@@ -218,14 +218,14 @@ function TopicDetail() {
                     className="min-w-0 flex-1"
                   >
                     <div className="truncate text-[13.5px] font-medium">{r.label}</div>
-                    <div className="truncate text-[11px] text-muted-foreground">{r.url}</div>
+                    <div className="truncate text-[12px] text-muted-foreground">{r.url}</div>
                   </a>
                   <a
                     href={safeHref(r.url)}
                     target="_blank"
                     rel="noreferrer"
                     aria-disabled={!isSafeUrl(r.url)}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.03] text-muted-foreground"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground/[0.03] text-muted-foreground"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
@@ -251,7 +251,7 @@ function TopicDetail() {
       </section>
 
       {/* Checklist */}
-      <section className="mt-6 space-y-3 px-5 lg:px-2">
+      <section className="mt-6 space-y-3 px-3 lg:px-0">
         <SectionHeader
           title="Checklist"
           action={
@@ -276,7 +276,7 @@ function TopicDetail() {
                   {c.done ? (
                     <CheckCircle2 className="h-5 w-5 text-[var(--primary)]" />
                   ) : (
-                    <Circle className="h-5 w-5 text-muted-foreground/60" strokeWidth={1.5} />
+                    <Circle className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />
                   )}
                 </button>
                 <input
@@ -338,7 +338,7 @@ function TopicDetail() {
       </section>
 
       {/* Subtopics */}
-      <section className="mt-6 space-y-3 px-5 lg:px-2">
+      <section className="mt-6 space-y-3 px-3 lg:px-0">
         <SectionHeader title="Subtopics" />
         <div className="space-y-2">
           {topic.subtopics.map((sub) => (
@@ -474,7 +474,7 @@ function SubtopicBlock({
   const [newCheck, setNewCheck] = useState("");
   const pct = subtopicPct(sub);
   return (
-    <div className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-3">
+    <div className="rounded-2xl border border-transparent bg-surface-2 p-3">
       <div className="flex items-center gap-2">
         <button onClick={onToggleOpen} className="flex h-6 w-6 items-center justify-center">
           {open ? (
@@ -517,7 +517,7 @@ function SubtopicBlock({
                   {c.done ? (
                     <CheckCircle2 className="h-4 w-4 text-[var(--primary)]" />
                   ) : (
-                    <Circle className="h-4 w-4 text-muted-foreground/60" strokeWidth={1.5} />
+                    <Circle className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
                   )}
                 </button>
                 <input

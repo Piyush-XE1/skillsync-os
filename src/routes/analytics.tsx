@@ -140,7 +140,7 @@ function AnalyticsPage() {
     () =>
       learningBreakdown(data).map((s) => ({
         ...s,
-        color: s.label === "Completed" ? "var(--primary)" : "oklch(1 0 0 / 0.10)",
+        color: s.label === "Completed" ? "var(--primary)" : "var(--border)",
       })),
     [data],
   );
@@ -174,18 +174,18 @@ function AnalyticsPage() {
         eyebrow={
           <Link to="/profile" className="page-back-link" aria-label="Back to profile">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">Insights / overview</span>
+            <span className="truncate">Profile</span>
           </Link>
         }
-        title="Analytics."
+        title="Analytics"
         subtitle="Progress, quietly measured across the practices that matter."
       />
 
-      <div className="space-y-6 px-5 lg:px-2 lg:auto-grid-wide lg:space-y-0 lg:items-start">
+      <div className="space-y-6 px-3 lg:px-0 lg:auto-grid-wide lg:space-y-0 lg:items-start">
         <div className="grid grid-cols-2 gap-3 lg:col-span-full lg:grid-cols-4">
           <Card className="p-4">
-            <div className="text-[12px] text-muted-foreground">Learning</div>
-            <div className="mt-2 text-[28px] font-semibold tracking-tight">
+            <div className="text-[13px] text-muted-foreground">Learning</div>
+            <div className="mt-2 text-[28px] font-extrabold tracking-[-0.04em]">
               {hydrated ? overallLearning : 0}%
             </div>
             <div className="mt-2">
@@ -193,8 +193,8 @@ function AnalyticsPage() {
             </div>
           </Card>
           <Card className="p-4">
-            <div className="text-[12px] text-muted-foreground">Projects</div>
-            <div className="mt-2 text-[28px] font-semibold tracking-tight">
+            <div className="text-[13px] text-muted-foreground">Projects</div>
+            <div className="mt-2 text-[28px] font-extrabold tracking-[-0.04em]">
               {hydrated ? projectProgress : 0}%
             </div>
             <div className="mt-2">
@@ -202,9 +202,9 @@ function AnalyticsPage() {
             </div>
           </Card>
           <Card className="p-4">
-            <div className="text-[12px] text-muted-foreground">Habit streaks alive</div>
+            <div className="text-[13px] text-muted-foreground">Habit streaks alive</div>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="text-[28px] font-semibold tracking-tight">
+              <span className="text-[28px] font-extrabold tracking-[-0.04em]">
                 {hydrated ? aliveHabits : 0}
               </span>
               <span className="text-[13px] text-muted-foreground">/ {habits.length}</span>
@@ -215,7 +215,7 @@ function AnalyticsPage() {
               <Timer className="h-5 w-5 text-[var(--primary-glow)]" strokeWidth={1.75} />
             </div>
             <div>
-              <div className="text-[12px] text-muted-foreground">Focus · 14 days</div>
+              <div className="text-[13px] text-muted-foreground">Focus · 14 days</div>
               <div className="mt-1 text-[16px] font-semibold tracking-tight">
                 {hydrated ? formatMinutes(focusWeek.reduce((s, d) => s + d.minutes, 0)) : "—"}
               </div>
@@ -228,16 +228,16 @@ function AnalyticsPage() {
           <SectionHeader title={`Activity (${ACTIVITY_DAYS} days)`} />
           <Card className="p-4">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-[12.5px] text-muted-foreground">
+              <span className="text-[13px] text-muted-foreground">
                 {hydrated ? `${activity.total} actions logged` : "—"} · habits, focus, topics &
                 tasks
               </span>
               <div className="flex items-center gap-1">
-                <span className="text-[10px] text-muted-foreground">Less</span>
+                <span className="text-[12px] text-muted-foreground">Less</span>
                 {[0, 1, 2, 3, 4].map((l) => (
                   <span key={l} data-level={l} className="heat-cell" />
                 ))}
-                <span className="text-[10px] text-muted-foreground">More</span>
+                <span className="text-[12px] text-muted-foreground">More</span>
               </div>
             </div>
             <Heatmap cells={activity.cells} weeks={Math.ceil(ACTIVITY_DAYS / 7)} />
@@ -249,14 +249,14 @@ function AnalyticsPage() {
           <SectionHeader title="Learning velocity" />
           <Card className="space-y-3 p-5">
             <div className="flex items-baseline justify-between">
-              <span className="text-[32px] font-semibold tracking-tight">
+              <span className="text-[32px] font-extrabold tracking-[-0.04em]">
                 {hydrated ? velocity.last7 : "—"}
               </span>
-              <span className="text-[12px] text-muted-foreground">topics this week</span>
+              <span className="text-[13px] text-muted-foreground">topics this week</span>
             </div>
             <div
               className={
-                "flex items-center gap-1.5 text-[12.5px] font-medium " +
+                "flex items-center gap-1.5 text-[13px] font-medium " +
                 (velocity.delta >= 0 ? "text-success" : "text-danger")
               }
             >
@@ -279,7 +279,7 @@ function AnalyticsPage() {
               }
               tone="gradient"
             />
-            <div className="flex justify-between text-[11px] text-muted-foreground">
+            <div className="flex justify-between text-[12px] text-muted-foreground">
               <span>Last week: {velocity.prev7}</span>
               <span>This week: {velocity.last7}</span>
             </div>
@@ -291,15 +291,15 @@ function AnalyticsPage() {
           <SectionHeader title="Momentum (30 days)" />
           <Card className="p-4 sm:p-5">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Activity className="h-3.5 w-3.5" strokeWidth={2} />
                 Weighted daily effort across habits, focus, topics, tasks & solves
               </div>
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
-                <span className="rounded-full bg-[var(--primary)]/15 px-2.5 py-1 text-[11px] font-medium text-[var(--primary-glow)]">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
+                <span className="rounded-full bg-[var(--primary)]/15 px-2.5 py-1 text-[12px] font-medium text-[var(--primary-glow)]">
                   {momentum.reduce((s, d) => s + d.value, 0)} pts
                 </span>
-                <span className="text-[11px]">
+                <span className="text-[12px]">
                   Best day: {Math.max(...momentum.map((d) => d.value))}
                 </span>
               </div>
@@ -312,7 +312,7 @@ function AnalyticsPage() {
         <section className="space-y-3">
           <SectionHeader title="Deep work (30 days)" />
           <Card className="p-4 sm:p-5">
-            <div className="mb-2 flex items-center justify-between text-[12px] text-muted-foreground">
+            <div className="mb-2 flex items-center justify-between text-[13px] text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <Flame className="h-3.5 w-3.5 text-[var(--warning)]" strokeWidth={2} />
                 {deepStreak}-day streak
@@ -337,7 +337,7 @@ function AnalyticsPage() {
         <section className="space-y-3">
           <SectionHeader title="Learning completion" />
           <Card className="p-5">
-            <div className="mb-4 flex items-center gap-2 text-[12px] text-muted-foreground">
+            <div className="mb-4 flex items-center gap-2 text-[13px] text-muted-foreground">
               <Target className="h-3.5 w-3.5" strokeWidth={2} />
               Topics completed vs. remaining
             </div>
@@ -364,7 +364,7 @@ function AnalyticsPage() {
         <section className="space-y-3">
           <SectionHeader title="Coding · solved (8 weeks)" />
           <Card className="p-4 sm:p-5">
-            <div className="mb-2 flex items-center justify-between text-[12px] text-muted-foreground">
+            <div className="mb-2 flex items-center justify-between text-[13px] text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <Braces className="h-3.5 w-3.5" strokeWidth={2} />
                 {data.coding.problems.length} problems total
@@ -386,8 +386,8 @@ function AnalyticsPage() {
               <DonutChart segments={difficultySegs} size={120} stroke={14} sublabel="Difficulty" />
               <Legend segments={difficultySegs} />
             </div>
-            <div className="border-t border-white/[0.06] pt-4">
-              <div className="mb-3 flex items-center gap-2 text-[12px] text-muted-foreground">
+            <div className="border-t border-border pt-4">
+              <div className="mb-3 flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Braces className="h-3.5 w-3.5" strokeWidth={2} /> Platforms
               </div>
               {platformSegs.length > 0 ? (
@@ -396,7 +396,7 @@ function AnalyticsPage() {
                   <Legend segments={platformSegs} />
                 </div>
               ) : (
-                <p className="text-[12px] text-muted-foreground">
+                <p className="text-[13px] text-muted-foreground">
                   Log a problem on the Code page to see your platform mix.
                 </p>
               )}
@@ -408,11 +408,11 @@ function AnalyticsPage() {
         <section className="space-y-3 lg:col-span-full">
           <SectionHeader title="Habit consistency (10 weeks)" />
           {habits.length === 0 ? (
-            <Card className="p-6 text-center text-[12.5px] text-muted-foreground">
+            <Card className="p-6 text-center text-[13px] text-muted-foreground">
               No habits yet.
             </Card>
           ) : (
-            <Card className="divide-y divide-white/[0.05] p-4">
+            <Card className="divide-y divide-foreground/[0.05] p-4">
               {habitCells.map(({ habit, streak, cells }) => (
                 <div key={habit.id} className="flex items-center gap-3 py-2.5 first:pt-1 last:pb-1">
                   <div className="flex w-28 shrink-0 items-center gap-2">
@@ -422,8 +422,8 @@ function AnalyticsPage() {
                       className="h-4 w-4 shrink-0 text-primary"
                     />
                     <div className="min-w-0">
-                      <div className="truncate text-[12.5px] font-medium">{habit.title}</div>
-                      <div className="text-[10.5px] text-muted-foreground">
+                      <div className="truncate text-[13px] font-medium">{habit.title}</div>
+                      <div className="text-[12px] text-muted-foreground">
                         {streak.current} current · {streak.best} best
                       </div>
                     </div>
@@ -441,7 +441,7 @@ function AnalyticsPage() {
           <Card>
             <div className="space-y-4">
               {roadmaps.length === 0 ? (
-                <div className="text-center text-[12.5px] text-muted-foreground">
+                <div className="text-center text-[13px] text-muted-foreground">
                   No roadmaps yet.
                 </div>
               ) : (
@@ -451,7 +451,7 @@ function AnalyticsPage() {
                     <div key={r.id} className="space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-[13px] font-medium">{r.title}</span>
-                        <span className="text-[12px] text-muted-foreground">
+                        <span className="text-[13px] text-muted-foreground">
                           {hydrated ? `${pct}%` : "—"}
                         </span>
                       </div>
@@ -469,7 +469,7 @@ function AnalyticsPage() {
           <Card>
             <div className="space-y-3">
               {projects.length === 0 ? (
-                <div className="text-center text-[12.5px] text-muted-foreground">
+                <div className="text-center text-[13px] text-muted-foreground">
                   No projects yet.
                 </div>
               ) : (
@@ -477,7 +477,7 @@ function AnalyticsPage() {
                   <div key={p.id} className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <span className="text-[13px] font-medium">{p.title}</span>
-                      <span className="text-[11.5px] text-muted-foreground">{p.progress}%</span>
+                      <span className="text-[12px] text-muted-foreground">{p.progress}%</span>
                     </div>
                     <ProgressBar value={p.progress} tone="gradient" />
                   </div>
@@ -493,8 +493,8 @@ function AnalyticsPage() {
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-white/[0.05] bg-white/[0.02] px-3 py-2">
-      <div className="text-[10.5px] uppercase tracking-wider text-muted-foreground">{label}</div>
+    <div className="rounded-xl border border-transparent bg-surface-2 px-3 py-2">
+      <div className="text-[12px] text-muted-foreground">{label}</div>
       <div className="mt-0.5 text-[16px] font-semibold tabular-nums tracking-tight">{value}</div>
     </div>
   );

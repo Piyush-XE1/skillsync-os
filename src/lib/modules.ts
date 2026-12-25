@@ -182,10 +182,7 @@ export function dataForEnabledModules(
   };
 }
 
-export function orderedModules(
-  modules: Record<ModuleKey, boolean>,
-  order?: readonly ModuleKey[],
-) {
+export function orderedModules(modules: Record<ModuleKey, boolean>, order?: readonly ModuleKey[]) {
   const enabled = MODULE_CATALOG.filter((item) => modules[item.key]);
   if (!order || order.length === 0) return enabled;
   const rank = new Map<ModuleKey, number>();

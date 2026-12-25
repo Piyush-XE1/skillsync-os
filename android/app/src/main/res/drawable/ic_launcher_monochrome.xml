@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark in one colour, for Android 13+ themed icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.45"
+        android:scaleY="0.45"
+        android:translateX="27"
+        android:translateY="27">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M60,10h37.5a12.5,12.5 0,0 1,0 25H60a12.5,12.5 0,0 0,0 25v25a37.5,37.5 0,0 1,0 -75Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M60,110H22.5a12.5,12.5 0,0 1,0 -25H60a12.5,12.5 0,0 0,0 -25V35a37.5,37.5 0,0 1,0 75Z" />
+    </group>
+</vector>

@@ -2,6 +2,61 @@
 
 All notable changes to SkillSync OS are documented here.
 
+## [Unreleased]
+
+## [5.0.0] — 2026-12-25
+
+### Changed
+
+- **New look across the whole app: bright, never black.** Pages are lightly
+  tinted, cards are white, and each area has its own colour (focus, habits,
+  money, code…) for its dashboard tile, page header and buttons.
+- **Dark theme, close to black.** Profile has Light, Dark and Match phone; light is
+  the default.
+- **New Home.** The header shows how much of today is done and the next thing to
+  do, which can be ticked off (and undone) right there. Adding a task moved into
+  it, so no floating button covers the tiles.
+- **New logo and launch animation.** Two hooks lock together into an S. The mark
+  parts, turns and locks on first launch; after that the app opens straight away.
+- The bottom bar shows Home, your first three modules and "All", which opens
+  every section as a coloured tile.
+- Messages appear above the bottom bar, within reach, instead of over the title.
+- App icon, splash screen, themed icon and home screen widgets match.
+
+### Fixed
+
+- **The app no longer closes when Android stops its page process** to free
+  memory; the screen is rebuilt with everything that was saved.
+- **A second mobile build no longer opens to a blank screen.** It could package a
+  new page with an earlier build's scripts. The build now starts clean and stops
+  if a script is missing.
+- "Today" is right after midnight when the app was left open.
+- Back closes a sheet, then a page, then leaves the app from Home, instead of
+  walking through every screen visited before.
+- Opening the app no longer flashes a wrong colour, and content stays clear of
+  the status bar on older WebViews.
+- A phone maker's forced dark mode no longer recolours the app.
+- A WebView too old for the app gets an explanation instead of a broken page.
+- A page that fails offers "Try again" and "Go home".
+- Rebuilding the app from the background no longer reopens an old reminder.
+- The widget list no longer offers two widgets that Home never shows.
+- Grade buttons, planner rows and small check circles are usable on small phones.
+- One damaged record no longer discards its whole module. Valid records are
+  kept, and the untouched original is stored so it can be downloaded.
+- Unreadable saved data no longer looks like an empty app. It is kept, and a
+  notice explains what happened.
+- Two open tabs no longer overwrite each other's changes.
+- Demo mode refuses to start when the real workspace cannot be stashed first.
+- A failed save (storage full or blocked) is shown instead of throwing.
+
+### Security
+
+- **Google Drive copies are now encrypted** with a backup password, as the
+  privacy policy says. Copies uploaded by earlier versions were not encrypted;
+  delete them from the SkillSync Backups folder in Drive.
+- The Android app no longer includes workspace data in Google's automatic device
+  backup. Direct phone-to-phone transfer still works.
+
 ## [4.5.1] — 2026-10-25
 
 ### Fixed

@@ -187,7 +187,7 @@ export function AreaChart({
             transform: "translate(-50%, -115%)",
           }}
         >
-          <div className="text-[10px] text-muted-foreground">{data[hover].label}</div>
+          <div className="text-[12px] text-muted-foreground">{data[hover].label}</div>
           <div className="text-[13px] font-semibold tabular-nums text-foreground">
             {data[hover].value}
             {valueSuffix}
@@ -294,7 +294,7 @@ export function BarChart({
             transform: "translate(-50%, -125%)",
           }}
         >
-          <div className="text-[10px] text-muted-foreground">{data[hover].label}</div>
+          <div className="text-[12px] text-muted-foreground">{data[hover].label}</div>
           <div className="text-[13px] font-semibold tabular-nums text-foreground">
             {data[hover].value}
             {valueSuffix}
@@ -343,7 +343,7 @@ export function DonutChart({
           cy={cy}
           r={r}
           fill="none"
-          stroke="oklch(1 0 0 / 0.07)"
+          stroke="color-mix(in oklab, var(--foreground) 10%, transparent)"
           strokeWidth={stroke}
         />
         {arcs.map((a) => (
@@ -365,7 +365,7 @@ export function DonutChart({
           {label ?? (total > 0 ? formatCompact(total) : "—")}
         </span>
         {sublabel ? (
-          <span className="mt-1 max-w-[70%] text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+          <span className="mt-1 max-w-[70%] text-[12px] font-medium text-muted-foreground">
             {sublabel}
           </span>
         ) : null}
@@ -385,7 +385,7 @@ export function Legend({
   return (
     <ul className="space-y-1.5">
       {segments.map((s) => (
-        <li key={s.label} className="flex items-center gap-2 text-[12px]">
+        <li key={s.label} className="flex items-center gap-2 text-[13px]">
           <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: s.color }} />
           <span className="flex-1 text-muted-foreground">{s.label}</span>
           <span className="font-semibold tabular-nums">{s.value}</span>

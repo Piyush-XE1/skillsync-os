@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
+import { persist, type PersistStorage } from "zustand/middleware";
 import type {
   AppData,
   Roadmap,
@@ -36,8 +36,22 @@ import type {
 } from "@/lib/schema";
 import { AppDataSchema, CURRENT_SCHEMA_VERSION } from "@/lib/schema";
 import { createInitialData } from "@/lib/seed";
-import { clearDemoSnapshot, createDemoData, readDemoSnapshot, saveDemoSnapshot } from "@/lib/demo";
+import {
+  clearDemoSnapshot,
+  createDemoData,
+  readDemoSnapshot,
+  readDemoSnapshotText,
+  saveDemoSnapshot,
+} from "@/lib/demo";
 import { migrate } from "@/lib/migrations";
+import {
+  getStorageStatus,
+  isWorkspaceSaved,
+  keepOriginal,
+  readOtherTabChange,
+  withoutSaving,
+  workspaceStorage,
+} from "@/lib/workspace-storage";
 import { setLastBackupMeta } from "@/lib/backup/advanced-backup";
 import { newId } from "@/lib/id";
 import { todayISO } from "@/lib/date";
@@ -328,7 +342,7 @@ type State = AppData & {
   resetAll: () => void;
 
   // demo workspace (showcase / viva mode)
-  /** Snapshot the real workspace, then adopt the demo persona. */
+  /** Snapshot the real workspace, then adopt the demo. False (and no change) if it can't. */
   loadDemoWorkspace: () => boolean;
   /** Restore the snapshot taken by `loadDemoWorkspace`. */
   exitDemoWorkspace: () => boolean;
@@ -1650,8 +1664,21 @@ export const useAppStore = create<State>()(
           }
           const migrated = migrate(parsed);
           const valid = AppDataSchema.parse(migrated);
-          clearDemoSnapshot();
+          const previous = { ...toAppData(get()), demoMode: get().demoMode };
           set({ ...valid, demoMode: false });
+          if (!isWorkspaceSaved()) {
+            // Nothing reached the disk: go back rather than show a workspace
+            // that would be gone after a reload.
+            set(previous);
+            return {
+              ok: false,
+              error:
+                getStorageStatus().problem === "full"
+                  ? "There is not enough browser storage for this workspace. Nothing was changed."
+                  : "Saving is currently paused or blocked on this device. Nothing was changed.",
+            };
+          }
+          clearDemoSnapshot();
           return { ok: true };
         } catch (e) {
           return { ok: false, error: errorMessage(e, "Invalid file") };
@@ -1667,21 +1694,33 @@ export const useAppStore = create<State>()(
       },
 
       loadDemoWorkspace: () => {
-        // Snapshot first: if storage is full/blocked we still enter the demo,
-        // but the caller is told so it can warn the user.
-        const saved = saveDemoSnapshot(toAppData(get()));
+        // Already in the demo: a second snapshot would replace the real
+        // workspace with the demo persona.
+        if (get().demoMode) return true;
+        // No snapshot, no demo — the real workspace would be overwritten.
+        if (!isWorkspaceSaved() || !saveDemoSnapshot(toAppData(get()))) return false;
         set({ ...createDemoData(), demoMode: true });
-        return saved;
+        return true;
       },
       exitDemoWorkspace: () => {
         const snapshot = readDemoSnapshot();
         if (!snapshot) {
+          // Unreadable is not worthless: keep the original where the user can
+          // still download it.
+          const raw = readDemoSnapshotText();
+          if (raw === null || keepOriginal(raw, "corrupt")) clearDemoSnapshot();
           set({ demoMode: false });
-          clearDemoSnapshot();
           return false;
         }
-        clearDemoSnapshot();
         set({ ...snapshot, demoMode: false });
+        // Drop the snapshot only once the workspace is really back on disk. If
+        // it did not fit next to the snapshot, let it take the snapshot's place.
+        const fits = isWorkspaceSaved();
+        clearDemoSnapshot();
+        if (!fits) {
+          set({});
+          if (!isWorkspaceSaved()) saveDemoSnapshot(snapshot);
+        }
         return true;
       },
       recoverFromDemo: () => {
@@ -1693,21 +1732,45 @@ export const useAppStore = create<State>()(
     {
       name: STORAGE_KEY,
       version: CURRENT_SCHEMA_VERSION,
-      storage: createJSONStorage(() =>
+      storage:
         // No storage during SSR — persist skips hydration when this is undefined.
         typeof window !== "undefined"
-          ? window.localStorage
-          : (undefined as unknown as StateStorage),
-      ),
+          ? workspaceStorage
+          : (undefined as unknown as PersistStorage<AppData>),
       // Only persist plain data fields — never the action functions.
       partialize: toAppData,
       onRehydrateStorage: () => (state) => {
         state?.markHydrated();
       },
-      migrate: (persistedState) => migrate(persistedState),
     },
   ),
 );
+
+/**
+ * Take over what another tab saved. Without this each tab keeps writing its own
+ * full copy of the workspace and silently erases the other's changes.
+ */
+export function adoptOtherTabChanges(): void {
+  const data = readOtherTabChange(STORAGE_KEY);
+  if (!data) return;
+  withoutSaving(() =>
+    // The snapshot exists exactly while some tab is showing the demo.
+    useAppStore.setState({ ...data, demoMode: readDemoSnapshotText() !== null }),
+  );
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY) adoptOtherTabChanges();
+  });
+  // Frozen and back/forward-cached pages miss storage events, so look again
+  // before the user can edit anything.
+  window.addEventListener("pageshow", adoptOtherTabChanges);
+  window.addEventListener("focus", adoptOtherTabChanges);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") adoptOtherTabChanges();
+  });
+}
 
 export function useHydrated() {
   return useAppStore((s) => s._hydrated);

@@ -10,6 +10,7 @@ import {
   WIDGET_BY_ID,
   availableWidgets,
   normalizeWidgetLayout,
+  RETIRED_WIDGETS,
   type WidgetId,
   type WidgetPlacement,
 } from "@/lib/widgets";
@@ -58,14 +59,14 @@ function WidgetRow({
   };
 
   return (
-    <div className="flex items-center gap-3 rounded-[16px] border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
+    <div className="flex items-center gap-3 rounded-[16px] border border-transparent bg-surface-2 px-3 py-2.5">
       <span className="icon-tile h-9 w-9 rounded-xl">
         <Icon className="h-4 w-4" strokeWidth={1.75} />
       </span>
 
       <div className="min-w-0 flex-1">
         <div className="truncate text-[13px] font-medium tracking-tight">{def.title}</div>
-        <div className="truncate text-[11px] text-muted-foreground">{def.hint}</div>
+        <div className="truncate text-[12px] text-muted-foreground">{def.hint}</div>
       </div>
 
       {entry.visible ? (
@@ -75,7 +76,7 @@ function WidgetRow({
             onClick={() => resizeWidget(entry.id)}
             aria-label={`Resize ${def.title} (currently ${SIZE_LABEL[entry.size]})`}
             title={`Size: ${SIZE_LABEL[entry.size]}`}
-            className="pressable flex h-8 items-center gap-1 rounded-[10px] bg-white/[0.05] px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-white/[0.09] hover:text-foreground"
+            className="pressable flex h-8 items-center gap-1 rounded-2xl bg-foreground/[0.05] px-2 text-[12px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.09] hover:text-foreground"
           >
             <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.75} />
             {SIZE_LABEL[entry.size]}
@@ -123,7 +124,9 @@ export function WidgetCustomizer({ open, onClose }: { open: boolean; onClose: ()
 
   const onDashboard = normalized.filter((entry) => entry.visible && allowed.has(entry.id));
   const available = normalized.filter((entry) => !entry.visible && allowed.has(entry.id));
-  const hiddenByModule = normalized.filter((entry) => !allowed.has(entry.id));
+  const hiddenByModule = normalized.filter(
+    (entry) => !allowed.has(entry.id) && !RETIRED_WIDGETS.has(entry.id),
+  );
 
   const reset = () => {
     const previous = normalized;
@@ -167,7 +170,7 @@ export function WidgetCustomizer({ open, onClose }: { open: boolean; onClose: ()
         <section className="space-y-2.5">
           <SectionHeader title={`On your dashboard · ${onDashboard.length}`} />
           {onDashboard.length === 0 ? (
-            <p className="rounded-[16px] border border-dashed border-white/[0.08] px-4 py-6 text-center text-[12.5px] text-muted-foreground">
+            <p className="rounded-[16px] border border-dashed border-border px-4 py-6 text-center text-[13px] text-muted-foreground">
               Nothing on the grid. Switch a widget on below.
             </p>
           ) : (
@@ -187,7 +190,7 @@ export function WidgetCustomizer({ open, onClose }: { open: boolean; onClose: ()
         <section className="space-y-2.5">
           <SectionHeader title={`Available · ${available.length}`} />
           {available.length === 0 ? (
-            <p className="rounded-[16px] border border-dashed border-white/[0.08] px-4 py-6 text-center text-[12.5px] text-muted-foreground">
+            <p className="rounded-[16px] border border-dashed border-border px-4 py-6 text-center text-[13px] text-muted-foreground">
               Every widget for your enabled modules is already on the dashboard.
             </p>
           ) : (
@@ -209,7 +212,7 @@ export function WidgetCustomizer({ open, onClose }: { open: boolean; onClose: ()
             <SectionHeader title="Needs a module" />
             <div
               className={cn(
-                "space-y-2 rounded-[16px] border border-white/[0.05] bg-white/[0.015] p-3 opacity-70",
+                "space-y-2 rounded-[16px] border border-transparent bg-surface-2 p-3 opacity-70",
               )}
             >
               {hiddenByModule.map((entry) => {
@@ -222,8 +225,8 @@ export function WidgetCustomizer({ open, onClose }: { open: boolean; onClose: ()
                       <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[12.5px] font-medium">{def.title}</div>
-                      <div className="truncate text-[11px] text-muted-foreground">
+                      <div className="truncate text-[13px] font-medium">{def.title}</div>
+                      <div className="truncate text-[12px] text-muted-foreground">
                         {typeof def.module === "string"
                           ? `Turn on the ${def.module} module to use it`
                           : "Enable a contributing module to use it"}

@@ -24,9 +24,9 @@ function OverlayPortal({ children }: { children: ReactNode }) {
 const OVERLAY_EXIT_MS = 200;
 
 const BACKDROP_ENTER =
-  "absolute inset-0 bg-black/60 animate-in fade-in duration-200 motion-reduce:animate-none";
+  "absolute inset-0 bg-[var(--scrim)] animate-in fade-in duration-200 motion-reduce:animate-none";
 const BACKDROP_EXIT =
-  "absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
+  "absolute inset-0 bg-[var(--scrim)] opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
 
 /**
  * Responsive edit surface:
@@ -92,7 +92,7 @@ export function BottomSheet({
           className={cn(
             "glass relative mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-t-[12px] bg-surface shadow-[var(--shadow-float)] outline-none transition-[max-height,margin] duration-200 ease-[var(--ease-out-soft)] motion-reduce:animate-none motion-reduce:transition-none",
             // Tablet & desktop: centered dialog / modal instead of a bottom sheet.
-            "md:max-w-lg md:rounded-[10px] lg:max-w-xl",
+            "md:max-w-lg md:rounded-3xl lg:max-w-xl",
             closing
               ? "translate-y-[14px] opacity-0 transition-[opacity,transform] duration-200 ease-in md:translate-y-0 md:scale-[0.96]"
               : "animate-sheet-up md:animate-dialog-pop",
@@ -103,18 +103,17 @@ export function BottomSheet({
             maxHeight: kb > 0 ? `calc(100dvh - ${kb}px - 16px)` : "min(92dvh, 100svh - 16px)",
           }}
         >
-          <div className="mx-auto mt-3 h-px w-10 shrink-0 bg-primary/60 md:hidden" />
+          <div className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-border-strong md:hidden" />
           <div className="flex shrink-0 items-start gap-4 border-b border-border px-6 pb-4 pt-4 md:pt-6">
             <div className="min-w-0 flex-1">
-              <div aria-hidden className="mb-2 h-px w-6 bg-primary" />
               <h3
                 id={titleId}
-                className="font-editorial min-w-0 text-[23px] font-normal leading-tight tracking-[-0.025em] text-foreground md:text-[27px]"
+                className="font-editorial min-w-0 text-[23px] font-extrabold leading-tight tracking-[-0.04em] text-foreground md:text-[27px]"
               >
                 {title}
               </h3>
               {description ? (
-                <p className="mt-1.5 max-w-[52ch] text-[12.5px] leading-relaxed text-muted-foreground">
+                <p className="mt-1.5 max-w-[52ch] text-[13px] leading-relaxed text-muted-foreground">
                   {description}
                 </p>
               ) : null}
@@ -124,7 +123,7 @@ export function BottomSheet({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="pressable flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-border bg-surface-2 text-muted-foreground transition-colors hover:text-foreground"
+                className="pressable flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent bg-surface-2 text-muted-foreground transition-colors hover:text-foreground"
               >
                 <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
@@ -134,7 +133,7 @@ export function BottomSheet({
             ref={bodyRef}
             className={cn(
               "min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-4 [touch-action:pan-y]",
-              footer ? "pb-3" : "pb-[max(env(safe-area-inset-bottom),24px)] md:pb-6",
+              footer ? "pb-3" : "pb-[max(var(--safe-bottom),24px)] md:pb-6",
             )}
             style={kb > 0 ? { paddingBottom: footer ? 12 : 16 } : undefined}
           >
@@ -144,7 +143,7 @@ export function BottomSheet({
             <div
               className="shrink-0 border-t border-border bg-surface px-6 pt-3 md:pb-5"
               style={{
-                paddingBottom: kb > 0 ? 12 : "max(env(safe-area-inset-bottom),20px)",
+                paddingBottom: kb > 0 ? 12 : "max(var(--safe-bottom),20px)",
               }}
             >
               {footer}
@@ -214,7 +213,7 @@ export function ConfirmDialog({
           aria-describedby={description ? descId : undefined}
           tabIndex={-1}
           className={cn(
-            "glass relative w-full max-w-sm rounded-[10px] bg-surface p-6 shadow-[var(--shadow-float)] outline-none motion-reduce:animate-none motion-reduce:transition-none",
+            "glass relative w-full max-w-sm rounded-2xl bg-surface p-6 shadow-[var(--shadow-float)] outline-none motion-reduce:animate-none motion-reduce:transition-none",
             closing
               ? "scale-[0.96] opacity-0 transition-[opacity,transform] duration-200 ease-in"
               : "animate-dialog-pop",
@@ -232,7 +231,7 @@ export function ConfirmDialog({
             <button
               type="button"
               onClick={onClose}
-              className="pressable flex-1 rounded-[6px] border border-border-strong py-3 text-[14px] font-medium text-foreground"
+              className="pressable flex-1 rounded-xl border border-transparent bg-surface-2 py-3 text-[14px] font-medium text-foreground"
             >
               Cancel
             </button>
@@ -246,7 +245,7 @@ export function ConfirmDialog({
                 onClose();
               }}
               className={cn(
-                "pressable flex-1 rounded-[6px] border py-3 text-[14px] font-medium text-primary-foreground",
+                "pressable flex-1 rounded-xl border py-3 text-[14px] font-medium text-primary-foreground",
                 destructive ? "border-danger bg-danger" : "gradient-primary border-primary",
               )}
             >

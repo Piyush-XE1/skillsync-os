@@ -111,7 +111,7 @@ export function AntiSelfSection() {
                 }
               >
                 <div className="mb-2 flex items-center justify-between sm:mb-0 sm:block">
-                  <span className="font-numerical text-[10px] text-muted-foreground/70">
+                  <span className="font-numerical text-[10px] text-muted-foreground">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <DragHandle {...handleProps} active={dragging} className="sm:mt-3" />

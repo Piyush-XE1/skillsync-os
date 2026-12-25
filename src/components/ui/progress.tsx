@@ -21,7 +21,7 @@ export function Progress({
       aria-valuenow={Math.round(pct)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={cn("h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]", className)}
+      className={cn("h-1.5 w-full overflow-hidden rounded-full bg-foreground/[0.07]", className)}
     >
       <div
         className={cn(

@@ -69,6 +69,9 @@ function checkWellFormed(file) {
     if (source.startsWith("<!--", lt)) {
       const end = source.indexOf("-->", lt);
       if (end < 0) return fail(file, line, "unterminated comment");
+      if (source.slice(lt + 4, end).includes("--")) {
+        fail(file, line, 'comments may not contain "--"');
+      }
       advance(source.slice(lt, end + 3));
       i = end + 3;
       continue;

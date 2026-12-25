@@ -34,19 +34,17 @@ function StatefulToggle() {
   return <Toggle label="Quiet hours" on={on} onChange={setOn} />;
 }
 
-describe("Folio Circuit toggle", () => {
-  it("exposes native switch semantics and a clear visual readout", () => {
+describe("Toggle", () => {
+  it("exposes native switch semantics", () => {
     act(() => root.render(<StatefulToggle />));
 
     const toggle = container.querySelector<HTMLButtonElement>('[role="switch"]');
     expect(toggle?.getAttribute("aria-label")).toBe("Quiet hours");
     expect(toggle?.getAttribute("aria-checked")).toBe("false");
     expect(toggle?.dataset.state).toBe("off");
-    expect(toggle?.textContent).toContain("00");
-    expect(toggle?.textContent).toContain("OFF");
   });
 
-  it("closes the circuit with one click and emits feedback once", () => {
+  it("turns on with one click and emits feedback once", () => {
     act(() => root.render(<StatefulToggle />));
     const toggle = container.querySelector<HTMLButtonElement>('[role="switch"]')!;
 
@@ -54,8 +52,6 @@ describe("Folio Circuit toggle", () => {
 
     expect(toggle.getAttribute("aria-checked")).toBe("true");
     expect(toggle.dataset.state).toBe("on");
-    expect(toggle.textContent).toContain("01");
-    expect(toggle.textContent).toContain("ON");
     expect(feedback.haptic).toHaveBeenCalledOnce();
     expect(feedback.haptic).toHaveBeenCalledWith(true);
     expect(feedback.sound).toHaveBeenCalledOnce();

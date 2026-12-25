@@ -4,15 +4,15 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="5dp"
-    android:background="@drawable/widget_surface"
+    android:background="@drawable/widget_habit_row"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="7dp">
 
     <ImageView
         android:id="@+id/habit_row_mark"
-        android:layout_width="18dp"
-        android:layout_height="18dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
         android:contentDescription="Habit state"
         android:src="@drawable/widget_habit_box" />
 
@@ -24,14 +24,14 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textColor="@color/widgetText"
-        android:textSize="10.5sp" />
+        android:textColor="@color/widgetInk"
+        android:textSize="13sp" />
 
     <TextView
         android:id="@+id/habit_row_meta"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
-        android:textColor="@color/widgetMuted"
-        android:textSize="8sp" />
+        android:textColor="@color/widgetInkMuted"
+        android:textSize="12sp" />
 </LinearLayout>

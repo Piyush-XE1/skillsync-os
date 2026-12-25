@@ -43,30 +43,30 @@ function ModulesPage() {
 
   return (
     <AppShell>
-      <header className="mb-4 flex items-center gap-3 px-5 pt-1 lg:px-2">
+      <header className="mb-4 flex items-center gap-3 px-3 pt-2 lg:px-0">
         <Link
           to="/profile"
-          className="glass flex h-11 w-11 items-center justify-center rounded-[5px] active:scale-95"
+          className="glass flex h-11 w-11 items-center justify-center rounded-md active:scale-95"
           aria-label="Back"
         >
           <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
         </Link>
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <div className="text-[12px] text-muted-foreground">
             Preferences · {activeCount} active
           </div>
-          <h1 className="font-editorial truncate text-[26px] font-normal leading-tight tracking-[-0.03em]">
+          <h1 className="font-editorial truncate text-[26px] font-extrabold leading-tight tracking-[-0.04em]">
             Modules
           </h1>
         </div>
       </header>
 
-      <div className="space-y-4 px-5 pb-24 lg:px-2">
+      <div className="space-y-4 px-3 pb-24 lg:px-0">
         <div className="rounded-[18px] border border-[color-mix(in_oklab,var(--primary)_24%,transparent)] bg-[color-mix(in_oklab,var(--primary)_6%,var(--surface))] px-4 py-3.5">
-          <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+          <p className="text-[13px] leading-relaxed text-muted-foreground">
             All modules remain free and can be toggled on/off at any time in Profile → Modules.
           </p>
-          <p className="mt-1.5 text-[11px] text-muted-foreground/75">
+          <p className="mt-1.5 text-[12px] text-muted-foreground">
             Turning a module off only hides its navigation and widgets. Your local records stay
             safe.
           </p>
@@ -75,11 +75,9 @@ function ModulesPage() {
         {activeModules.length > 1 ? (
           <Card className="p-4">
             <div className="mb-3">
-              <div className="text-[13px] font-semibold tracking-tight">
-                Navigation order beside Home
-              </div>
-              <p className="mt-0.5 text-[12px] text-muted-foreground">
-                Rearrange the order of your active modules in the bottom bar.
+              <div className="text-[13px] font-semibold tracking-tight">Module order</div>
+              <p className="mt-0.5 text-[13px] text-muted-foreground">
+                The first three sit in the bottom bar. The rest are under All.
               </p>
             </div>
             <div className="space-y-1.5">
@@ -88,7 +86,7 @@ function ModulesPage() {
                 return (
                   <div
                     key={mod.key}
-                    className="flex items-center justify-between gap-2 rounded-[6px] border border-border/60 bg-white/[0.02] px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-foreground/[0.02] px-3 py-2"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <Icon className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
@@ -100,7 +98,7 @@ function ModulesPage() {
                         aria-label={`Move ${mod.title} up`}
                         disabled={index === 0}
                         onClick={() => moveModule(index, -1)}
-                        className="flex h-7 w-7 items-center justify-center rounded-[4px] border border-border/70 text-muted-foreground hover:text-foreground disabled:opacity-30"
+                        className="flex h-7 w-7 items-center justify-center rounded-md border border-border/70 text-muted-foreground hover:text-foreground disabled:opacity-30"
                       >
                         <ChevronUp className="h-3.5 w-3.5" />
                       </button>
@@ -109,7 +107,7 @@ function ModulesPage() {
                         aria-label={`Move ${mod.title} down`}
                         disabled={index === activeModules.length - 1}
                         onClick={() => moveModule(index, 1)}
-                        className="flex h-7 w-7 items-center justify-center rounded-[4px] border border-border/70 text-muted-foreground hover:text-foreground disabled:opacity-30"
+                        className="flex h-7 w-7 items-center justify-center rounded-md border border-border/70 text-muted-foreground hover:text-foreground disabled:opacity-30"
                       >
                         <ChevronDown className="h-3.5 w-3.5" />
                       </button>
@@ -124,7 +122,7 @@ function ModulesPage() {
         <div className="auto-grid">
           {MODULE_CATALOG.map(({ key, title, description, icon: Icon }) => (
             <Card key={key} className="flex items-start gap-3 p-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/[0.04]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-foreground/[0.04]">
                 <Icon className="h-5 w-5 text-muted-foreground" strokeWidth={1.75} />
               </span>
               <div className="min-w-0 flex-1">
@@ -136,7 +134,7 @@ function ModulesPage() {
                     label={title}
                   />
                 </div>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                   {description}
                 </p>
               </div>

@@ -50,11 +50,11 @@ export function ProjectOverview({
             </Chip>
             {project.deadline ? <Chip>Due {project.deadline}</Chip> : null}
           </div>
-          <h3 className="font-editorial mt-2 text-[22px] font-normal leading-tight tracking-[-0.03em] text-foreground">
+          <h3 className="font-editorial mt-2 text-[22px] font-extrabold leading-tight tracking-[-0.04em] text-foreground">
             {project.title}
           </h3>
           {description ? (
-            <p className="mt-2 whitespace-pre-wrap text-[12.5px] leading-relaxed text-muted-foreground">
+            <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-muted-foreground">
               {description}
             </p>
           ) : null}
@@ -70,7 +70,7 @@ export function ProjectOverview({
       </div>
 
       <div className="mt-5">
-        <div className="flex items-center justify-between text-[12px] text-muted-foreground">
+        <div className="flex items-center justify-between text-[13px] text-muted-foreground">
           <span>Progress</span>
           <span className="font-numerical tabular-nums text-foreground/80">
             {project.progress}%
@@ -84,7 +84,7 @@ export function ProjectOverview({
           {tech.map((item, index) => (
             <span
               key={`${item}-${index}`}
-              className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-1 text-[10.5px] font-medium text-muted-foreground"
+              className="rounded-md border border-transparent bg-surface-2 px-2 py-1 text-[12px] font-medium text-muted-foreground"
             >
               {item}
             </span>
@@ -94,7 +94,7 @@ export function ProjectOverview({
 
       {tasks.length > 0 ? (
         <details className="group mt-4 border-t border-border pt-3">
-          <summary className="font-numerical flex cursor-pointer list-none items-center justify-between text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+          <summary className="font-numerical flex cursor-pointer list-none items-center justify-between text-[11px] text-muted-foreground">
             <span>
               Tasks · {completed} of {tasks.length} done
             </span>
@@ -102,10 +102,10 @@ export function ProjectOverview({
           </summary>
           <ul className="mt-2.5 space-y-1.5">
             {tasks.map((task) => (
-              <li key={task.id} className="flex items-start gap-2 text-[12px]">
+              <li key={task.id} className="flex items-start gap-2 text-[13px]">
                 <span
                   className={cn(
-                    "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border",
+                    "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-md border",
                     task.done
                       ? "border-success/50 bg-success/10 text-success"
                       : "border-border text-transparent",
@@ -125,11 +125,11 @@ export function ProjectOverview({
 
       {notes ? (
         <details className="group mt-3 border-t border-border pt-3">
-          <summary className="font-numerical flex cursor-pointer list-none items-center justify-between text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+          <summary className="font-numerical flex cursor-pointer list-none items-center justify-between text-[11px] text-muted-foreground">
             <span>Notes</span>
             <span className="transition-transform group-open:rotate-90">›</span>
           </summary>
-          <p className="mt-2.5 whitespace-pre-wrap text-[12px] leading-relaxed text-foreground/80">
+          <p className="mt-2.5 whitespace-pre-wrap text-[13px] leading-relaxed text-foreground/80">
             {notes}
           </p>
         </details>
@@ -142,13 +142,13 @@ export function ProjectOverview({
               href={safeHref(link)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-[11.5px] text-primary-glow hover:underline"
+              className="inline-flex items-center gap-1.5 text-[12px] text-primary-glow hover:underline"
             >
               <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span className="truncate">{link}</span>
             </a>
           ) : (
-            <span className="text-[11.5px] text-muted-foreground">{link}</span>
+            <span className="text-[12px] text-muted-foreground">{link}</span>
           )}
         </div>
       ) : null}

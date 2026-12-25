@@ -1,6 +1,6 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Plus, Trash2, CalendarClock } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Plus, Trash2, CalendarClock } from "lucide-react";
 import { AppShell, PageHeader } from "@/components/layout/AppShell";
 import { Card, Chip, SectionHeader } from "@/components/ui/primitives";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -77,8 +77,7 @@ function PlannerPage() {
   return (
     <AppShell>
       <PageHeader
-        eyebrow="Planner"
-        title="This week."
+        title="This week"
         subtitle="Design your days with intention."
         right={
           <div className="glass flex items-center rounded-full">
@@ -103,7 +102,7 @@ function PlannerPage() {
         }
       />
 
-      <div className="space-y-6 px-5 lg:px-2">
+      <div className="space-y-6 px-3 lg:px-0">
         <Card className="p-4">
           <div className="mb-3 flex items-center justify-between px-1">
             <span className="text-[13px] font-medium">
@@ -129,12 +128,10 @@ function PlannerPage() {
                     "flex flex-col items-center gap-1.5 rounded-2xl border py-2.5 transition-all active:scale-[0.96]",
                     isSel
                       ? "border-transparent gradient-primary text-white shadow-[var(--shadow-glow)]"
-                      : "border-white/[0.05] bg-white/[0.02] text-muted-foreground",
+                      : "border-border bg-foreground/[0.02] text-muted-foreground",
                   )}
                 >
-                  <span className="text-[10px] font-medium uppercase tracking-wider">
-                    {weekdays[i]}
-                  </span>
+                  <span className="text-[12px] font-medium">{weekdays[i]}</span>
                   <span
                     className={cn(
                       "text-[15px] font-semibold tracking-tight",
@@ -166,7 +163,7 @@ function PlannerPage() {
                   addGuard.current = false;
                   setOpen(true);
                 }}
-                className="inline-flex items-center gap-1"
+                className="-my-3 inline-flex min-h-11 items-center gap-1 px-2 font-semibold"
               >
                 <Plus className="h-3 w-3" /> Add
               </button>
@@ -195,17 +192,20 @@ function PlannerPage() {
                         updateTask(t.id, { done: !t.done });
                       }}
                       className={cn(
-                        "h-4 w-4 rounded-full border transition-colors",
-                        t.done ? "border-transparent gradient-primary" : "border-white/15",
+                        "relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors after:absolute after:-inset-2.5",
+                        t.done ? "border-transparent gradient-primary" : "border-border-strong",
                       )}
-                      aria-label="Toggle"
-                    />
+                      aria-pressed={t.done}
+                      aria-label={`${t.title || "Task"} done`}
+                    >
+                      {t.done ? <Check className="h-3.5 w-3.5" strokeWidth={3.5} /> : null}
+                    </button>
                     <input
                       {...NO_AUTOFILL_PROPS}
                       value={t.title}
                       onChange={(e) => updateTask(t.id, { title: e.target.value })}
                       className={cn(
-                        "flex-1 bg-transparent text-[13.5px] outline-none",
+                        "min-w-0 flex-1 bg-transparent text-[15px] outline-none",
                         t.done ? "text-muted-foreground line-through" : "",
                       )}
                     />
@@ -231,7 +231,7 @@ function PlannerPage() {
             <EmptyState title="Nothing upcoming" />
           ) : (
             <Card>
-              <div className="divide-y divide-white/[0.05]">
+              <div className="divide-y divide-foreground/[0.05]">
                 {upcoming.map((t) => {
                   const d = fromISO(t.date);
                   return (
@@ -240,15 +240,15 @@ function PlannerPage() {
                       onClick={() => setSelected(t.date)}
                       className="flex w-full items-center gap-3 py-3 text-left first:pt-0 last:pb-0"
                     >
-                      <div className="flex h-10 w-10 flex-col items-center justify-center rounded-xl bg-white/[0.03]">
-                        <span className="text-[9px] font-medium uppercase text-muted-foreground">
+                      <div className="flex h-10 w-10 flex-col items-center justify-center rounded-xl bg-foreground/[0.03]">
+                        <span className="text-[11px] font-medium text-muted-foreground">
                           {d.toLocaleString(undefined, { month: "short" })}
                         </span>
                         <span className="text-[14px] font-semibold">{d.getDate()}</span>
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[13.5px] font-medium">{t.title}</div>
-                        <div className="text-[11.5px] text-muted-foreground">
+                        <div className="text-[12px] text-muted-foreground">
                           {t.time || "All day"}
                         </div>
                       </div>
@@ -268,11 +268,8 @@ function PlannerPage() {
                 const h = 20 + (weekCounts[i] / maxCount) * 60;
                 return (
                   <div key={iso} className="flex flex-col items-center gap-2">
-                    <div
-                      className="w-full rounded-md bg-gradient-to-t from-[var(--primary)]/40 to-[var(--primary)]/70"
-                      style={{ height: `${h}px` }}
-                    />
-                    <span className="text-[10px] text-muted-foreground">{weekdays[i][0]}</span>
+                    <div className="w-full rounded-md bg-primary" style={{ height: `${h}px` }} />
+                    <span className="text-[12px] text-muted-foreground">{weekdays[i][0]}</span>
                   </div>
                 );
               })}

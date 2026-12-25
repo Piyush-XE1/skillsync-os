@@ -80,7 +80,7 @@ final class WidgetRender {
         progress(views, R.id.widget_progress, total <= 0 ? 0 : Math.round(done * 100f / total));
 
         views.removeAllViews(R.id.widget_habit_list);
-        int rows = rowsFor(minHeightDp, 78, 38, habits.length(), 8);
+        int rows = rowsFor(minHeightDp, 70, 40, habits.length(), 8);
         for (int i = 0; i < Math.min(rows, habits.length()); i++) {
             JSONObject habit = habits.optJSONObject(i);
             if (habit != null) {
@@ -91,7 +91,6 @@ final class WidgetRender {
         boolean empty = habits.length() == 0;
         visible(views, R.id.widget_empty, empty);
         visible(views, R.id.widget_habit_list, !empty);
-        views.setOnClickPendingIntent(R.id.widget_cta, WidgetIntents.open(context, widgetId, "/habits"));
         views.setOnClickPendingIntent(R.id.widget_root, WidgetIntents.open(context, widgetId, "/habits"));
     }
 
@@ -113,7 +112,7 @@ final class WidgetRender {
         row.setTextViewText(R.id.habit_row_title, shorten(title, 32));
         row.setTextColor(
                 R.id.habit_row_title,
-                color(context, done ? R.color.widgetMuted : R.color.widgetText));
+                color(context, done ? R.color.widgetInkMuted : R.color.widgetInk));
         row.setInt(
                 R.id.habit_row_title,
                 "setPaintFlags",

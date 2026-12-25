@@ -10,11 +10,11 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="sans-serif"
         android:text="@string/widget_note_editor_title"
-        android:textColor="@color/widgetAccent"
-        android:textSize="11sp"
-        android:letterSpacing="0.12" />
+        android:textColor="@color/widgetText"
+        android:textSize="20sp"
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/note_editor_input"
@@ -30,7 +30,7 @@
         android:padding="12dp"
         android:textColor="@color/widgetText"
         android:textColorHint="@color/widgetMuted"
-        android:textSize="14sp" />
+        android:textSize="16sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -45,7 +45,8 @@
             android:background="@drawable/widget_surface"
             android:text="@string/widget_note_clear"
             android:textColor="@color/widgetMuted"
-            android:textSize="11sp" />
+            android:textAllCaps="false"
+            android:textSize="14sp" />
 
         <View
             android:layout_width="0dp"
@@ -58,7 +59,8 @@
             android:layout_height="wrap_content"
             android:background="@drawable/widget_pill_accent"
             android:text="@string/widget_note_save"
-            android:textColor="@color/skillsyncBackground"
-            android:textSize="11sp" />
+            android:textColor="@color/widgetInk"
+            android:textAllCaps="false"
+            android:textSize="14sp" />
     </LinearLayout>
 </LinearLayout>

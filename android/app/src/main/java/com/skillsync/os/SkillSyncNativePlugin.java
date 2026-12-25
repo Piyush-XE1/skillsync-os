@@ -286,20 +286,24 @@ public class SkillSyncNativePlugin extends Plugin {
     /* -------------------------------- theme -------------------------------- */
 
     /**
-     * Applies the SkillSync theme to the Android system bars and caches it, so
-     * the next cold start paints the right colours immediately. Android's own
-     * light/dark setting is never consulted.
+     * Sets the Android bar icons ("light" means dark icons on a light page) and
+     * the colour behind the page. The web app decides; see getSystemTheme.
      */
     @PluginMethod
     public void setTheme(PluginCall call) {
-        final String theme = "light".equals(call.getString("theme", "dark")) ? "light" : "dark";
-        Integer background = ThemeController.parseColor(call.getString("background"), theme);
-        ThemeController.store(getContext(), theme, background);
+        final String theme = call.getString("theme", "light");
+        final String background = call.getString("background");
         final android.app.Activity activity = getActivity();
         if (activity != null) {
-            activity.runOnUiThread(() -> ThemeController.apply(activity, theme));
+            activity.runOnUiThread(() -> ThemeController.apply(activity, theme, background));
         }
         call.resolve(ok(true));
+    }
+
+    /** The phone's dark mode, for people who chose "Match phone". */
+    @PluginMethod
+    public void getSystemTheme(PluginCall call) {
+        call.resolve(new JSObject().put("dark", ThemeController.isSystemDark(getContext())));
     }
 
     /* ----------------------------- files ----------------------------- */

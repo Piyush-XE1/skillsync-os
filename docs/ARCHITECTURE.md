@@ -57,9 +57,14 @@
 - Migrations are **additive**: new domains (Focus, CGPA, Coding, Career) start empty
   with safe defaults; existing records are enriched (e.g. planner tasks gain
   `priority`, topics gain `completedAt`).
-- If the full parse fails, `migrate()` re-parses each top-level field against
-  its own schema and keeps the survivors — a corrupted single module can
-  never take down the whole workspace.
+- If the full parse fails, `migrate()` keeps every valid record and drops only
+  the broken ones (`src/lib/salvage.ts`).
+- All reads and writes go through `src/lib/workspace-storage.ts`. It validates
+  on every load, copies an original it could not fully read to
+  `skillsync:recovery:*` before anything overwrites it, and reports failed
+  saves to `DataSafetyNotice` instead of throwing.
+- Open tabs adopt each other's saves through `storage` events, so one tab never
+  writes a stale copy over another's changes.
 
 ## 4. Aims & goals (the anti-gamification decision)
 
@@ -140,10 +145,37 @@ alarm in `WidgetScheduler` keeps "today" honest. Full detail:
 
 ## 9. Design system
 
-Three themes (Aurora, Light, Atelier) share one token set in `styles.css`.
-Components consume semantic tokens only (`var(--primary)`, `card-surface`,
-`gradient-primary`…), so adding a theme is a token exercise, not a component
-rewrite.
+A light theme and an optional near-black dark one, with one colour per area of the app. For each
+`[data-area="…"]`, `styles.css` sets a bright `--area` (solid blocks, page tint)
+and a deep `--deep` (text, icons and buttons on white; `--primary` is always
+`var(--deep)`). Components using semantic tokens (`var(--primary)`,
+`card-surface`, `gradient-primary`…) take the colours of whatever area they sit
+in. The root route sets `data-area` from the URL (`areaForPath` in
+`src/lib/areas.ts`); dashboard tiles, navigation items and search results set it
+on themselves.
+
+`block-solid` fills a surface with its area colour, `block-brand` with the brand
+cobalt; both restate the text tokens, so children need no special casing. To add
+an area, add one `[data-area]` rule; an unknown area gets the brand's pair.
+
+**Themes:** `preferences.appearance` is `light` (default), `dark` or `system`;
+`ThemeManager` resolves it to `data-theme` on `<html>`, and the init script does
+the same before first paint. Dark swaps the page tokens and makes `--primary` the
+bright `--area`. Solid blocks become dim tints and Home's header goes navy; the
+launch cover stays cobalt, and previews of Android widgets opt out with
+`data-preview`. Blocks restate every page token, so extend both versions together. "Match phone" asks Android (`getSystemTheme`), since the
+WebView always reports light. Text on `--primary` must use
+`text-primary-foreground`, never plain white.
+
+**Start-up** is one continuous picture: the native splash (`splash_mark.xml`),
+the window behind the WebView (`splash.xml`), `html.booting` and
+`AppLaunchScreen` all show the same 96dp mark on the same cobalt. Change one and
+change all four. `setStatusBar` (`src/lib/status-bar.ts`) then picks readable
+status-bar icons, and `--safe-top` / `--safe-bottom` hold the bar sizes; use
+those, not `env()`, which older Android WebViews report as zero.
+
+**"Today"** in a component comes from `useToday()` / `useClock()`, never from
+`todayISO()` during render: Android keeps the app open across midnight.
 
 ## 10. Interaction layer — widgets, drag-sort & sound
 

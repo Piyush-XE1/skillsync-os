@@ -1,39 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1 × 1 launcher widget: a single unmistakable action, no tiny text. -->
+<!-- 1 × 1 launcher widget: a single unmistakable action. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <FrameLayout
-        android:layout_width="56dp"
-        android:layout_height="56dp"
+    <LinearLayout
+        android:layout_width="60dp"
+        android:layout_height="60dp"
         android:layout_gravity="center"
-        android:background="@drawable/widget_expense_tile">
+        android:background="@drawable/widget_expense_tile"
+        android:gravity="center"
+        android:orientation="vertical">
 
-        <LinearLayout
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:text="+"
+            android:textColor="@color/widgetInk"
+            android:textSize="28dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:text="+"
-                android:textColor="@color/widgetAccent"
-                android:textSize="24sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="SPEND"
-                android:textColor="@color/widgetText"
-                android:textSize="8sp"
-                android:letterSpacing="0.1" />
-        </LinearLayout>
-    </FrameLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:text="Spend"
+            android:textColor="@color/widgetInk"
+            android:textSize="12dp" />
+    </LinearLayout>
 </FrameLayout>

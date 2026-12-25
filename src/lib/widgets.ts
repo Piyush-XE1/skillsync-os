@@ -336,7 +336,7 @@ export function visibleWidgets(
 ): WidgetPlacement[] {
   return normalizeWidgetLayout(layout).filter((entry) => {
     if (!entry.visible) return false;
-    if (entry.id === "goals" || entry.id === "quickAccess") return false;
+    if (RETIRED_WIDGETS.has(entry.id)) return false;
     return hasEnabledModule(WIDGET_BY_ID[entry.id].module, modules);
   });
 }
@@ -427,7 +427,15 @@ export function resetWidgetLayout(): WidgetPlacement[] {
   return defaultWidgetLayout();
 }
 
+/**
+ * Taken off Home: the navigation bar and the Aims page cover them. Their ids
+ * stay in the catalogue so saved layouts and old backups still load.
+ */
+export const RETIRED_WIDGETS: ReadonlySet<WidgetId> = new Set<WidgetId>(["goals", "quickAccess"]);
+
 /** Catalogue entries the settings sheet should offer for these module flags. */
 export function availableWidgets(modules: Partial<Record<ModuleKey, boolean>>): WidgetDefinition[] {
-  return WIDGET_DEFINITIONS.filter((def) => hasEnabledModule(def.module, modules));
+  return WIDGET_DEFINITIONS.filter(
+    (def) => !RETIRED_WIDGETS.has(def.id) && hasEnabledModule(def.module, modules),
+  );
 }

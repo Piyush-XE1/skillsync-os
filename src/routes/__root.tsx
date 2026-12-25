@@ -3,31 +3,34 @@ import {
   Link,
   createRootRoute,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, type ReactNode } from "react";
 
+import { areaForPath } from "@/lib/areas";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
-import { AppBackground } from "@/components/layout/backgrounds";
 import { AppLaunchScreen } from "@/components/layout/AppLaunchScreen";
 import { OnboardingFocusSheet } from "@/components/layout/OnboardingFocusSheet";
 import { NotificationRunner } from "@/components/notifications/NotificationRunner";
 import { HomeWidgetRunner } from "@/components/widgets/HomeWidgetRunner";
 import { BackupRunner } from "@/components/backup/BackupRunner";
+import { DataSafetyNotice } from "@/components/backup/DataSafetyNotice";
+import { BRAND_COLOR, setStatusBar } from "@/lib/status-bar";
 import { ThemeManager, APPEARANCE_INIT_SCRIPT } from "@/hooks/use-theme";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <div className="editorial-kicker mb-3">Error / 404</div>
+        <div className="editorial-kicker mb-3">Page not found</div>
         <h1 className="font-editorial text-[clamp(4.5rem,18vw,8rem)] font-medium leading-none tracking-[-0.06em] text-primary-glow">
           404
         </h1>
-        <h2 className="font-editorial mt-4 text-[26px] font-normal tracking-[-0.03em] text-foreground">
+        <h2 className="font-editorial mt-4 text-[26px] font-extrabold tracking-[-0.04em] text-foreground">
           Page not found
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -36,7 +39,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-[5px] border border-primary bg-primary px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground transition-colors hover:bg-primary-glow"
+            className="font-numerical pressable inline-flex h-12 items-center justify-center rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground transition-colors hover:bg-primary-glow"
           >
             Go home
           </Link>
@@ -59,14 +62,14 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   }, [normalized]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <div className="editorial-kicker mb-3">System notice</div>
-        <h1 className="font-editorial text-[30px] font-normal tracking-[-0.035em] text-foreground">
-          This page didn't load
+        <div className="editorial-kicker mb-3">Something went wrong</div>
+        <h1 className="font-editorial text-[30px] font-extrabold tracking-[-0.04em] text-foreground">
+          This page stopped working
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Your data is safe on this phone. Try again, or go back to Home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -74,13 +77,13 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
               router.invalidate();
               reset();
             }}
-            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-[5px] border border-primary bg-primary px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground transition-colors hover:bg-primary-glow"
+            className="font-numerical pressable inline-flex h-12 items-center justify-center rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground transition-colors hover:bg-primary-glow"
           >
             Try again
           </button>
           <a
             href="/"
-            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-[5px] border border-border-strong bg-background px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground transition-colors hover:bg-surface-2"
+            className="font-numerical pressable inline-flex h-12 items-center justify-center rounded-xl bg-surface px-5 text-[14px] font-semibold text-foreground transition-colors hover:bg-surface-2"
           >
             Go home
           </a>
@@ -102,7 +105,7 @@ export const Route = createRootRoute({
         content:
           "width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, interactive-widget=resizes-content",
       },
-      { name: "theme-color", content: "#08080A" },
+      { name: "theme-color", content: BRAND_COLOR },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
@@ -147,10 +150,9 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    // suppressHydrationWarning: the fixed appearance and rendering-quality
-    // classes are owned by the pre-paint script below (and ThemeManager
-    // afterwards), not by React, so the canvas arrives with zero flash.
-    <html lang="en" className="dark monograph" suppressHydrationWarning>
+    // suppressHydrationWarning: the start-up and rendering-quality classes are
+    // owned by the pre-paint script below, not by React.
+    <html lang="en" className="monograph" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: APPEARANCE_INIT_SCRIPT }} />
@@ -164,10 +166,20 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  const area = useRouterState({ select: (state) => areaForPath(state.location.pathname) });
+  // On <html> rather than a wrapper, so sheets portalled to <body> match too.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.area = area;
+  }, [area]);
+  // Home sets its own while its hero is on screen.
+  useEffect(() => {
+    if (area !== "home") setStatusBar("on-page");
+  }, [area]);
+
   return (
     <>
       <ThemeManager />
-      <AppBackground />
+      <div className="status-strip lg:hidden" aria-hidden="true" />
       <AppLaunchScreen />
       <OnboardingFocusSheet />
       <NotificationRunner />
@@ -175,6 +187,7 @@ function RootComponent() {
       <BackupRunner />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <DataSafetyNotice />
       <Toaster />
     </>
   );

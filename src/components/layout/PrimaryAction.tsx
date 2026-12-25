@@ -25,16 +25,14 @@ export function PrimaryAction({
         props.onClick?.(e);
       }}
       className={cn(
-        "pressable gradient-primary inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[6px] border border-primary px-0 text-primary-foreground transition-colors duration-200 hover:bg-primary-glow",
+        "pressable gradient-primary inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-0 transition-colors duration-200 hover:bg-primary-glow",
         "w-11 lg:w-auto lg:px-4",
         className,
       )}
       {...props}
     >
-      <Plus className="h-[17px] w-[17px]" strokeWidth={2} />
-      <span className="font-numerical hidden text-[10px] font-semibold uppercase tracking-[0.1em] lg:inline">
-        {label}
-      </span>
+      <Plus className="h-5 w-5" strokeWidth={2.25} />
+      <span className="hidden text-[14px] font-bold lg:inline">{label}</span>
     </button>
   );
 }

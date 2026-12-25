@@ -50,7 +50,7 @@ export function TabsList({ children, className }: { children?: ReactNode; classN
     <div
       role="tablist"
       className={cn(
-        "inline-flex items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] p-1",
+        "inline-flex items-center gap-1 rounded-xl border border-transparent bg-surface-2 p-1",
         className,
       )}
     >
@@ -81,8 +81,8 @@ export function TabsTrigger({
       disabled={disabled}
       onClick={() => setValue(value)}
       className={cn(
-        "flex-1 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-muted-foreground transition-all duration-200 ease-[var(--ease-out-soft)] disabled:pointer-events-none disabled:opacity-50",
-        isActive && "bg-white/[0.07] text-foreground shadow-sm",
+        "flex-1 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-muted-foreground transition-all duration-200 ease-[var(--ease-out-soft)] disabled:pointer-events-none disabled:opacity-50",
+        isActive && "bg-foreground/[0.07] text-foreground shadow-sm",
         className,
       )}
     >

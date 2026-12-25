@@ -1,19 +1,28 @@
-/**
- * SkillSync OS monograph mark.
- *
- * One flat, local-only SVG: ivory serif initial, brass rule, and a graphite
- * hairline. It intentionally has no gradient, glow, or theme-dependent colour.
- */
+/** The two hooks of the SkillSync mark. Each is the other turned half a circle. */
 export const MARK_VIEWBOX = "0 0 120 120";
+export const MARK_TOP =
+  "M60 10h37.5a12.5 12.5 0 0 1 0 25H60a12.5 12.5 0 0 0 0 25v25a37.5 37.5 0 0 1 0-75Z";
+export const MARK_BOTTOM =
+  "M60 110H22.5a12.5 12.5 0 0 1 0-25H60a12.5 12.5 0 0 0 0-25V35a37.5 37.5 0 0 1 0 75Z";
 
+/** The bare mark, for cobalt backgrounds. The halves carry classes to animate. */
+export function SkillSyncMark({ size = 96, className }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox={MARK_VIEWBOX} aria-hidden className={className}>
+      <path className="mark-top" d={MARK_TOP} fill="#ffffff" />
+      <path className="mark-bottom" d={MARK_BOTTOM} fill="#ffd23f" />
+    </svg>
+  );
+}
+
+/** The app-icon version: the mark on its cobalt tile. */
 export function SkillSyncLogo({
   size = 128,
   className,
-  glow: _glow = false,
 }: {
   size?: number;
   className?: string;
-  /** Retained for call-site compatibility; Monograph Noir never renders glow. */
+  /** Retained for call-site compatibility; the mark never glows. */
   glow?: boolean;
 }) {
   return (
@@ -25,20 +34,11 @@ export function SkillSyncLogo({
       aria-label="SkillSync OS"
       className={className}
     >
-      <rect x="12.5" y="12.5" width="95" height="95" fill="#08080A" stroke="#24252A" />
-      <text
-        x="60"
-        y="83"
-        textAnchor="middle"
-        fill="#F3F1EC"
-        fontFamily="Playfair Display Variable, Iowan Old Style, Palatino Linotype, Baskerville, Georgia, serif"
-        fontSize="78"
-        fontWeight="500"
-      >
-        S
-      </text>
-      <line x1="42" y1="94" x2="78" y2="94" stroke="#C29F62" strokeWidth="1.8" />
-      <circle cx="60" cy="94" r="1.9" fill="#C29F62" />
+      <rect width="120" height="120" rx="32" fill="#3346ff" />
+      <g transform="translate(24 24) scale(0.6)">
+        <path d={MARK_TOP} fill="#ffffff" />
+        <path d={MARK_BOTTOM} fill="#ffd23f" />
+      </g>
     </svg>
   );
 }

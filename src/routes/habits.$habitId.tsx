@@ -8,6 +8,7 @@ import { SemanticIcon, SemanticIconPicker } from "@/components/common/SemanticIc
 import { BottomSheet, ConfirmDialog } from "@/components/edit/Sheet";
 import { TextField } from "@/components/edit/Fields";
 import { ActionButton, IconButton } from "@/components/edit/Buttons";
+import { useToday } from "@/hooks/use-clock";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 import { todayISO, addDaysISO, fromISO } from "@/lib/date";
 import { DEFAULT_HABIT_ICON } from "@/lib/semantic-icons";
@@ -52,7 +53,7 @@ function HabitDetail() {
   const [monthOffset, setMonthOffset] = useState(0);
 
   const doneSet = useMemo(() => new Set(logs.map((l) => l.date)), [logs]);
-  const today = todayISO();
+  const today = useToday();
 
   const currentStreak = useMemo(() => {
     let s = 0;
@@ -123,14 +124,14 @@ function HabitDetail() {
   if (!hydrated) {
     return (
       <AppShell>
-        <div className="px-5 lg:px-2 pt-4 text-muted-foreground">Loading…</div>
+        <div className="px-3 lg:px-0 pt-4 text-muted-foreground">Loading…</div>
       </AppShell>
     );
   }
   if (!habit) {
     return (
       <AppShell>
-        <div className="px-5 lg:px-2 pt-4">
+        <div className="px-3 lg:px-0 pt-4">
           <Link to="/habits" className="text-muted-foreground">
             ← Back
           </Link>
@@ -146,10 +147,10 @@ function HabitDetail() {
 
   return (
     <AppShell>
-      <header className="mb-5 flex items-center justify-between px-5 lg:px-2">
+      <header className="mb-5 flex items-center justify-between px-3 lg:px-0">
         <Link
           to="/habits"
-          className="glass flex h-11 w-11 items-center justify-center rounded-[5px] active:scale-95"
+          className="glass flex h-11 w-11 items-center justify-center rounded-md active:scale-95"
           aria-label="Back"
         >
           <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
@@ -172,16 +173,16 @@ function HabitDetail() {
         </div>
       </header>
 
-      <div className="mb-6 px-5 lg:px-2">
+      <div className="mb-6 px-3 lg:px-0">
         <div className="flex items-center gap-3">
-          <div className="icon-tile-accent h-14 w-14 rounded-[6px]">
+          <div className="icon-tile-accent h-14 w-14 rounded-xl">
             <SemanticIcon value={habit.emoji} fallback={DEFAULT_HABIT_ICON} className="h-6 w-6" />
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="font-editorial truncate text-[28px] font-normal leading-tight tracking-[-0.03em]">
+            <h1 className="font-editorial truncate text-[28px] font-extrabold leading-tight tracking-[-0.04em]">
               {habit.title}
             </h1>
-            <div className="mt-1 flex items-center gap-1.5 text-[12px] text-muted-foreground">
+            <div className="mt-1 flex items-center gap-1.5 text-[13px] text-muted-foreground">
               <Flame className="h-3 w-3" /> {currentStreak} day streak · Best {bestStreak}
             </div>
           </div>
@@ -190,7 +191,7 @@ function HabitDetail() {
         <button
           onClick={() => toggleHabitToday(habit.id)}
           className={cn(
-            "font-numerical pressable mt-5 flex w-full items-center justify-center gap-2 rounded-[6px] border py-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors",
+            "font-numerical pressable mt-5 flex w-full items-center justify-center gap-2 rounded-xl border py-3.5 text-[12px] font-semibold transition-colors",
             doneToday
               ? "border-primary gradient-primary text-primary-foreground"
               : "border-border-strong bg-background text-foreground hover:bg-surface",
@@ -201,16 +202,16 @@ function HabitDetail() {
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 px-5 lg:px-2">
+      <div className="grid grid-cols-3 gap-3 px-3 lg:px-0">
         <StatCard icon={Flame} label="Current" value={String(currentStreak)} />
         <StatCard icon={Trophy} label="Best" value={String(bestStreak)} />
         <StatCard icon={Percent} label="30-day" value={`${Math.round((last30 / 30) * 100)}%`} />
       </div>
 
-      <section className="mt-6 space-y-3 px-5 lg:px-2">
+      <section className="mt-6 space-y-3 px-3 lg:px-0">
         <SectionHeader title="This week" />
         <Card>
-          <div className="mb-2 flex items-center justify-between text-[12px] text-muted-foreground">
+          <div className="mb-2 flex items-center justify-between text-[13px] text-muted-foreground">
             <span>{last7Hits} of 7 days</span>
             <span>{Math.round((last7Hits / 7) * 100)}%</span>
           </div>
@@ -218,10 +219,10 @@ function HabitDetail() {
         </Card>
       </section>
 
-      <section className="mt-6 space-y-3 px-5 lg:px-2">
+      <section className="mt-6 space-y-3 px-3 lg:px-0">
         <SectionHeader title="This month" />
         <Card>
-          <div className="mb-2 flex items-center justify-between text-[12px] text-muted-foreground">
+          <div className="mb-2 flex items-center justify-between text-[13px] text-muted-foreground">
             <span>{last30} of 30 days</span>
             <span>{Math.round((last30 / 30) * 100)}%</span>
           </div>
@@ -229,10 +230,10 @@ function HabitDetail() {
         </Card>
       </section>
 
-      <section className="mt-6 space-y-3 px-5 lg:px-2">
+      <section className="mt-6 space-y-3 px-3 lg:px-0">
         <SectionHeader title="Overall" />
         <Card>
-          <div className="mb-2 flex items-center justify-between text-[12px] text-muted-foreground">
+          <div className="mb-2 flex items-center justify-between text-[13px] text-muted-foreground">
             <span>Success rate since start</span>
             <span>{overallPct}%</span>
           </div>
@@ -251,7 +252,7 @@ function HabitDetail() {
         </Card>
       </section>
 
-      <section className="mt-6 space-y-3 px-5 lg:px-2">
+      <section className="mt-6 space-y-3 px-3 lg:px-0">
         <SectionHeader
           title="Calendar"
           action={
@@ -274,7 +275,7 @@ function HabitDetail() {
           }
         />
         <Card>
-          <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[10px] uppercase tracking-wider text-muted-foreground">
+          <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[12px] text-muted-foreground">
             {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
               <div key={i}>{d}</div>
             ))}
@@ -289,11 +290,11 @@ function HabitDetail() {
                   key={i}
                   onClick={() => toggleHabitToday(habit.id, c.iso!)}
                   className={cn(
-                    "flex h-8 items-center justify-center rounded-lg border text-[11px] font-medium transition-all active:scale-95",
+                    "flex h-8 items-center justify-center rounded-lg border text-[12px] font-medium transition-all active:scale-95",
                     done
                       ? "border-transparent gradient-primary text-white"
-                      : "border-white/[0.05] bg-white/[0.02] text-muted-foreground",
-                    isToday && !done ? "border-white/25" : "",
+                      : "border-border bg-foreground/[0.02] text-muted-foreground",
+                    isToday && !done ? "border-border" : "",
                   )}
                 >
                   {c.day}
@@ -309,14 +310,14 @@ function HabitDetail() {
           <SemanticIconPicker value={icon} onChange={setIcon} label="Habit icon" />
           <TextField autoFocus value={title} onChange={(e) => setTitle(e.target.value)} />
           <div className="space-y-1.5">
-            <label className="block text-[12px] text-muted-foreground">Start date</label>
+            <label className="block text-[13px] text-muted-foreground">Start date</label>
             <TextField
               type="date"
               value={startInput}
               max={today}
               onChange={(e) => setStartInput(e.target.value)}
             />
-            <p className="text-[11.5px] text-muted-foreground/80">
+            <p className="text-[12px] text-muted-foreground">
               Stats and calendar are calculated from this date. Check-ins before this date are
               preserved but ignored in totals.
             </p>
@@ -363,8 +364,8 @@ function StatCard({
   value: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-3">
-      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+    <div className="rounded-2xl border border-transparent bg-surface-2 p-3">
+      <div className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
         <Icon className="h-3 w-3" /> {label}
       </div>
       <div className="mt-1 text-[20px] font-semibold tracking-tight">{value}</div>

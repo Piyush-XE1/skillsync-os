@@ -23,6 +23,7 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { areaForPath } from "@/lib/areas";
 import { haptics } from "@/lib/haptics";
 import { sound } from "@/lib/sound";
 import { useAppStore } from "@/store/useAppStore";
@@ -113,13 +114,13 @@ export function SideNav() {
       aria-label="Primary"
       data-collapsed={collapsed ? "true" : "false"}
       className={cn(
-        "sticky top-0 hidden h-[100dvh] shrink-0 flex-col gap-2 border-r border-border bg-background px-3 py-5 transition-[width] duration-300 ease-[var(--ease-out-soft)] lg:flex",
+        "sticky top-0 hidden h-[100dvh] shrink-0 flex-col gap-2 px-3 py-5 transition-[width] duration-300 ease-[var(--ease-out-soft)] lg:flex",
         collapsed ? "w-[76px]" : "w-[248px]",
       )}
     >
       <div
         className={cn(
-          "mb-3 flex items-center gap-2 border-b border-border pb-4",
+          "mb-2 flex items-center gap-2 pb-2",
           collapsed ? "justify-center" : "justify-between",
         )}
       >
@@ -128,18 +129,9 @@ export function SideNav() {
         ) : (
           <div className="flex min-w-0 items-center gap-2.5 pl-1">
             <SkillSyncLogo size={26} />
-            <div className="min-w-0 leading-none">
-              <div className="truncate tracking-[-0.035em] text-foreground">
-                <span className="text-[14px] font-semibold">Skill</span>
-                <span className="font-editorial text-[19px] italic text-primary-glow">Sync</span>
-                <span className="font-numerical ml-1 text-[8px] tracking-[0.16em] text-muted-foreground">
-                  OS
-                </span>
-              </div>
-              <div className="font-numerical mt-1.5 truncate text-[8px] uppercase tracking-[0.14em] text-muted-foreground">
-                Personal practice system
-              </div>
-            </div>
+            <span className="truncate text-[17px] font-extrabold tracking-[-0.03em]">
+              SkillSync
+            </span>
           </div>
         )}
 
@@ -150,7 +142,7 @@ export function SideNav() {
             toggle();
           }}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="pressable flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-surface hover:text-foreground"
+          className="pressable flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-surface hover:text-foreground"
         >
           {collapsed ? (
             <PanelLeftOpen className="h-[18px] w-[18px]" strokeWidth={1.75} />
@@ -177,34 +169,30 @@ export function SideNav() {
                   sound.select();
                 }
               }}
+              data-area={areaForPath(item.to)}
+              aria-current={active ? "page" : undefined}
               className={cn(
-                "group relative flex items-center gap-3 rounded-[5px] border px-3 py-2.5 transition-colors duration-200 ease-[var(--ease-out-soft)]",
+                "group flex min-h-10 shrink-0 items-center gap-3 rounded-xl border border-transparent px-3 transition-colors duration-200 ease-[var(--ease-out-soft)]",
                 collapsed && "justify-center px-0",
                 active
-                  ? "border-border-strong bg-surface text-foreground"
-                  : "border-transparent text-muted-foreground hover:border-border hover:bg-surface/70 hover:text-foreground",
+                  ? "block-solid font-bold"
+                  : "font-semibold text-muted-foreground hover:bg-surface hover:text-foreground",
               )}
             >
               <Icon
-                className={cn(
-                  "h-[17px] w-[17px] shrink-0 transition-colors",
-                  active && "text-primary-glow",
-                )}
-                strokeWidth={active ? 2 : 1.65}
+                className={cn("h-[18px] w-[18px] shrink-0", !active && "text-primary")}
+                strokeWidth={2}
               />
               {collapsed ? null : (
                 <>
-                  <span className="truncate text-[12.5px] font-medium tracking-[-0.01em]">
-                    {item.label}
-                  </span>
+                  <span className="truncate text-[14px] tracking-[-0.01em]">{item.label}</span>
                   {item.kbd ? (
-                    <kbd className="font-numerical ml-auto border border-border bg-background px-1.5 py-0.5 text-[8.5px] text-muted-foreground/80">
+                    <kbd className="ml-auto text-[12px] font-medium text-muted-foreground">
                       {item.kbd}
                     </kbd>
                   ) : null}
                 </>
               )}
-              {active ? <span className="absolute inset-y-2 left-0 w-px bg-primary" /> : null}
             </Link>
           );
         })}

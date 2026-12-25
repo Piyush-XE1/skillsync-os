@@ -98,7 +98,7 @@ function RoadmapDetail() {
   if (!hydrated) {
     return (
       <AppShell>
-        <div className="px-5 lg:px-2 pt-4 text-muted-foreground">Loading…</div>
+        <div className="px-3 lg:px-0 pt-4 text-muted-foreground">Loading…</div>
       </AppShell>
     );
   }
@@ -106,7 +106,7 @@ function RoadmapDetail() {
   if (!roadmap) {
     return (
       <AppShell>
-        <div className="px-5 lg:px-2 pt-4">
+        <div className="px-3 lg:px-0 pt-4">
           <Link to="/learn" className="text-muted-foreground">
             ← Back
           </Link>
@@ -122,11 +122,11 @@ function RoadmapDetail() {
 
   return (
     <AppShell>
-      <header className="mb-4 px-5 lg:px-2">
+      <header className="mb-4 px-3 lg:px-0">
         <div className="flex items-center justify-between">
           <button
             onClick={() => navigate({ to: "/learn" })}
-            className="glass flex h-11 w-11 items-center justify-center rounded-[5px] active:scale-95"
+            className="glass flex h-11 w-11 items-center justify-center rounded-md active:scale-95"
             aria-label="Back"
           >
             <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
@@ -152,7 +152,7 @@ function RoadmapDetail() {
         </div>
 
         <div className="mt-5">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <div className="flex items-center gap-2 text-[12px] font-semibold text-muted-foreground">
             <span
               className="inline-block h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: accent }}
@@ -170,22 +170,12 @@ function RoadmapDetail() {
         </div>
 
         {/* Hero: course overview */}
-        <div className="relative mt-5 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
-          <div
-            className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full opacity-40 blur-3xl"
-            style={{ background: `radial-gradient(circle, ${accent}, transparent 70%)` }}
-          />
+        <div className="relative mt-5 overflow-hidden rounded-2xl border border-transparent bg-surface-2 p-4">
           <div className="relative flex items-center justify-between gap-4">
-            <CircularProgress
-              value={pct}
-              size={68}
-              stroke={7}
-              label={`${pct}%`}
-              sublabel="complete"
-            />
+            <CircularProgress value={pct} size={68} stroke={7} label={`${pct}%`} />
             <div className="flex-1">
               <div className="text-[13px] font-semibold tracking-tight">Journey progress</div>
-              <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
+              <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
                 <span>
                   {roadmap.phases.length} phase{roadmap.phases.length === 1 ? "" : "s"}
                 </span>
@@ -198,7 +188,7 @@ function RoadmapDetail() {
               </div>
               <div className="mt-2 flex items-center gap-1.5">
                 <LocateFixed className="h-3.5 w-3.5" style={{ color: accent }} strokeWidth={2} />
-                <span className="text-[11.5px] text-muted-foreground">
+                <span className="text-[12px] text-muted-foreground">
                   {totals.done} of {totals.topics} topics mastered
                 </span>
               </div>
@@ -207,7 +197,7 @@ function RoadmapDetail() {
         </div>
       </header>
 
-      <div className="px-5 lg:px-2">
+      <div className="px-3 lg:px-0">
         {roadmap.phases.length === 0 ? (
           <EmptyState
             title="Chart your course"
@@ -222,7 +212,7 @@ function RoadmapDetail() {
           <div className="relative pb-2">
             {/* Continuous journey track */}
             <div
-              className="absolute left-[18.5px] top-[74px] bottom-[74px] w-[3px] rounded-full bg-white/[0.08]"
+              className="absolute left-[18.5px] top-[74px] bottom-[74px] w-[3px] rounded-full bg-foreground/[0.08]"
               aria-hidden
             />
 
@@ -262,7 +252,7 @@ function RoadmapDetail() {
 
                       <Card className="min-w-0 flex-1 space-y-3 overflow-hidden p-4">
                         {/* Phase header */}
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -274,17 +264,14 @@ function RoadmapDetail() {
                             {done ? (
                               <CheckCircle2 className="h-5 w-5" style={{ color: accent }} />
                             ) : (
-                              <Circle
-                                className="h-5 w-5 text-muted-foreground/60"
-                                strokeWidth={1.5}
-                              />
+                              <Circle className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />
                             )}
                           </button>
                           <button
                             onClick={() =>
                               setCollapsed((c) => ({ ...c, [phase.id]: !c[phase.id] }))
                             }
-                            className="flex flex-1 items-center gap-2 text-left"
+                            className="flex min-w-0 flex-1 items-center gap-2 text-left"
                           >
                             {isCollapsed ? (
                               <ChevronRight className="h-4 w-4 text-muted-foreground" />
@@ -296,7 +283,7 @@ function RoadmapDetail() {
                             </span>
                             <Chip tone={done ? "success" : "default"}>{pPct}%</Chip>
                           </button>
-                          <div className="flex shrink-0 items-center gap-0.5">
+                          <div className="flex shrink-0 basis-full items-center justify-end gap-1 sm:basis-auto">
                             <IconButton
                               aria-label="Move up"
                               size="sm"
@@ -336,14 +323,14 @@ function RoadmapDetail() {
                         {!isCollapsed ? (
                           <div className="pt-1">
                             {phase.topics.length === 0 ? (
-                              <div className="rounded-xl border border-dashed border-white/[0.06] px-3 py-4 text-center text-[12.5px] text-muted-foreground">
+                              <div className="rounded-xl border border-dashed border-border px-3 py-4 text-center text-[13px] text-muted-foreground">
                                 No stops on this leg yet
                               </div>
                             ) : (
                               <ul className="relative space-y-2">
                                 {/* Branch trunk connecting topic stops */}
                                 <span
-                                  className="absolute bottom-3 left-[7px] top-3 w-[2px] rounded-full bg-white/[0.08]"
+                                  className="absolute bottom-3 left-[7px] top-3 w-[2px] rounded-full bg-foreground/[0.08]"
                                   aria-hidden
                                 />
                                 {phase.topics.map((topic, topicIdx) => {
@@ -353,7 +340,7 @@ function RoadmapDetail() {
                                     <li key={topic.id} className="relative pl-4">
                                       {/* spur + node */}
                                       <span
-                                        className="absolute left-[6px] top-[14px] h-[2px] w-[14px] rounded-full bg-white/[0.12]"
+                                        className="absolute left-[6px] top-[14px] h-[2px] w-[14px] rounded-full bg-foreground/[0.12]"
                                         aria-hidden
                                       />
                                       <span
@@ -361,7 +348,7 @@ function RoadmapDetail() {
                                         style={
                                           tDone
                                             ? {
-                                                background: `linear-gradient(135deg, ${accent}, var(--secondary))`,
+                                                background: accent,
                                               }
                                             : undefined
                                         }
@@ -372,7 +359,7 @@ function RoadmapDetail() {
                                             strokeWidth={3}
                                           />
                                         ) : (
-                                          <span className="h-[9px] w-[9px] rounded-full border border-white/[0.28] bg-white/[0.06]" />
+                                          <span className="h-[9px] w-[9px] rounded-full border border-transparent bg-surface-2" />
                                         )}
                                       </span>
 
@@ -398,9 +385,9 @@ function RoadmapDetail() {
                                             });
                                           }
                                         }}
-                                        className="cursor-pointer rounded-xl border border-white/[0.05] bg-white/[0.015] p-3 transition-colors hover:bg-white/[0.025]"
+                                        className="cursor-pointer rounded-xl border border-transparent bg-surface-2 p-3 transition-colors hover:bg-foreground/[0.025]"
                                       >
-                                        <div className="flex items-center gap-2">
+                                        <div className="flex flex-wrap items-center gap-2">
                                           <button
                                             onClick={(e) => {
                                               e.stopPropagation();
@@ -428,12 +415,12 @@ function RoadmapDetail() {
                                               />
                                             ) : (
                                               <Circle
-                                                className="h-5 w-5 text-muted-foreground/60"
+                                                className="h-5 w-5 text-muted-foreground"
                                                 strokeWidth={1.5}
                                               />
                                             )}
                                           </button>
-                                          <div className="flex-1 text-left">
+                                          <div className="min-w-0 flex-1 text-left">
                                             <div
                                               className={cn(
                                                 "text-[13.5px] font-medium",
@@ -442,7 +429,7 @@ function RoadmapDetail() {
                                             >
                                               {topic.title}
                                             </div>
-                                            <div className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                                            <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] text-muted-foreground">
                                               <span>{tPct}%</span>
                                               {topic.subtopics.length > 0 ? (
                                                 <span>· {topic.subtopics.length} subtopics</span>
@@ -455,7 +442,7 @@ function RoadmapDetail() {
                                               ) : null}
                                             </div>
                                           </div>
-                                          <div className="flex shrink-0 items-center gap-0.5">
+                                          <div className="flex shrink-0 basis-full items-center justify-end gap-1 sm:basis-auto">
                                             <IconButton
                                               size="sm"
                                               aria-label="Up"
@@ -505,7 +492,7 @@ function RoadmapDetail() {
                                               const hasChecklist = sub.checklist.length > 0;
                                               return (
                                                 <li key={sub.id}>
-                                                  <div className="rounded-lg transition-colors hover:bg-white/[0.02]">
+                                                  <div className="rounded-lg transition-colors hover:bg-foreground/[0.02]">
                                                     <div className="flex w-full items-center gap-1 py-0.5">
                                                       <button
                                                         onClick={(e) => {
@@ -533,7 +520,7 @@ function RoadmapDetail() {
                                                           />
                                                         ) : (
                                                           <Circle
-                                                            className="h-4 w-4 text-muted-foreground/60"
+                                                            className="h-4 w-4 text-muted-foreground"
                                                             strokeWidth={1.5}
                                                           />
                                                         )}
@@ -561,7 +548,7 @@ function RoadmapDetail() {
                                                         )}
                                                         <span
                                                           className={cn(
-                                                            "flex-1 truncate text-[12.5px]",
+                                                            "flex-1 truncate text-[13px]",
                                                             complete
                                                               ? "text-muted-foreground line-through"
                                                               : "text-foreground/85",
@@ -570,7 +557,7 @@ function RoadmapDetail() {
                                                           {sub.title}
                                                         </span>
                                                         {hasChecklist ? (
-                                                          <span className="text-[10.5px] text-muted-foreground">
+                                                          <span className="text-[12px] text-muted-foreground">
                                                             {sPct}%
                                                           </span>
                                                         ) : null}
@@ -594,7 +581,7 @@ function RoadmapDetail() {
                                                                   { done: !c.done },
                                                                 );
                                                               }}
-                                                              className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-white/[0.03]"
+                                                              className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-foreground/[0.03]"
                                                             >
                                                               {c.done ? (
                                                                 <CheckCircle2
@@ -603,13 +590,13 @@ function RoadmapDetail() {
                                                                 />
                                                               ) : (
                                                                 <Circle
-                                                                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60"
+                                                                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
                                                                   strokeWidth={1.5}
                                                                 />
                                                               )}
                                                               <span
                                                                 className={cn(
-                                                                  "flex-1 truncate text-[11.5px]",
+                                                                  "flex-1 truncate text-[12px]",
                                                                   c.done
                                                                     ? "text-muted-foreground line-through"
                                                                     : "text-foreground/75",
@@ -640,7 +627,7 @@ function RoadmapDetail() {
                                 setAddTopicToPhase(phase.id);
                                 setTopicTitle("");
                               }}
-                              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/[0.08] py-2.5 text-[12.5px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-border py-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
                             >
                               <Plus className="h-3.5 w-3.5" /> Add stop to this leg
                             </button>
@@ -662,7 +649,7 @@ function RoadmapDetail() {
         {roadmap.phases.length > 0 ? (
           <button
             onClick={() => setNewPhase(true)}
-            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-white/[0.08] py-3.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border py-3.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <Plus className="h-4 w-4" /> Add a phase to the journey
           </button>

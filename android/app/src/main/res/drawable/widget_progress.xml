@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Thin accent meter used for habit completion and the focus goal. -->
+<!-- Ink meter for habit completion. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
-            <solid android:color="@color/widgetSurfaceStrong" />
+            <solid android:color="@color/widgetInkSoft" />
             <corners android:radius="999dp" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
         <clip>
             <shape android:shape="rectangle">
-                <solid android:color="@color/widgetAccent" />
+                <solid android:color="@color/widgetInk" />
                 <corners android:radius="999dp" />
             </shape>
         </clip>

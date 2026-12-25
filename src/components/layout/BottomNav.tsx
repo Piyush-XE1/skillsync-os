@@ -1,11 +1,69 @@
+import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, User, Users } from "lucide-react";
+import {
+  CalendarHeart,
+  ChartNoAxesColumn,
+  Grid2x2,
+  House,
+  Search,
+  Target,
+  User,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { BottomSheet } from "@/components/edit/Sheet";
 import { cn } from "@/lib/utils";
+import { areaForPath } from "@/lib/areas";
 import { haptics } from "@/lib/haptics";
 import { sound } from "@/lib/sound";
 import { useKeyboardOpen, useOverlayOpen } from "@/hooks/use-keyboard-inset";
 import { orderedModules } from "@/lib/modules";
 import { useAppStore } from "@/store/useAppStore";
+
+/** Modules shown in the bar itself; everything else lives in the "All" sheet. */
+const PINNED = 3;
+
+const MORE = [
+  { to: "/people", label: "People", icon: Users },
+  { to: "/goals", label: "Aims", icon: Target },
+  { to: "/review", label: "Review", icon: CalendarHeart },
+  { to: "/analytics", label: "Analytics", icon: ChartNoAxesColumn },
+  { to: "/search", label: "Search", icon: Search },
+  { to: "/profile", label: "Profile", icon: User },
+] as const;
+
+const ITEM = "focus-ring flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl py-1";
+
+function ItemBody({
+  icon: Icon,
+  label,
+  active,
+}: {
+  icon: LucideIcon;
+  label: string;
+  active: boolean;
+}) {
+  return (
+    <>
+      <span
+        className={cn(
+          "flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200",
+          active ? "bg-primary text-primary-foreground" : "text-muted-foreground",
+        )}
+      >
+        <Icon className="h-5 w-5" strokeWidth={active ? 2.25 : 1.9} />
+      </span>
+      <span
+        className={cn(
+          "max-w-full truncate text-[11px] font-semibold",
+          active ? "text-foreground" : "text-muted-foreground",
+        )}
+      >
+        {label}
+      </span>
+    </>
+  );
+}
 
 export function BottomNav() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -13,140 +71,102 @@ export function BottomNav() {
   const moduleOrder = useAppStore((state) => state.preferences.moduleOrder);
   const keyboardOpen = useKeyboardOpen();
   const overlayOpen = useOverlayOpen();
+  const [open, setOpen] = useState(false);
   const hidden = keyboardOpen || overlayOpen;
-  const enabledModules = orderedModules(modules, moduleOrder);
+
+  const enabled = orderedModules(modules, moduleOrder);
+  const pinned = enabled.slice(0, PINNED);
+  const isActive = (route: string) =>
+    route === "/" ? pathname === "/" : pathname === route || pathname.startsWith(`${route}/`);
+  const elsewhere = pathname !== "/" && !pinned.some((module) => isActive(module.route));
+
+  const select = (active: boolean) => {
+    if (active) return;
+    haptics.selection();
+    sound.select();
+  };
+
+  const all = [
+    ...enabled.map(({ route, navLabel, icon }) => ({ to: route, label: navLabel, icon })),
+    ...MORE,
+  ];
 
   return (
-    <nav
-      aria-label="Primary"
-      aria-hidden={hidden}
-      className={cn(
-        "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-[max(env(safe-area-inset-bottom),10px)] transition-all duration-200 ease-[var(--ease-out-soft)] lg:hidden",
-        hidden && "translate-y-[140%] opacity-0",
-      )}
-    >
-      <div
+    <>
+      <nav
+        aria-label="Primary"
+        aria-hidden={hidden}
         className={cn(
-          "card-elevated mx-3 flex w-full max-w-lg items-center gap-1 rounded-[9px] px-2 py-2",
-          hidden ? "pointer-events-none" : "pointer-events-auto",
+          "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(var(--safe-bottom),10px)] transition-all duration-200 ease-[var(--ease-out-soft)] lg:hidden",
+          hidden && "translate-y-[140%] opacity-0",
         )}
       >
-        <Link
-          to="/"
-          aria-label="Dashboard"
-          aria-current={pathname === "/" ? "page" : undefined}
-          onClick={() => pathname !== "/" && sound.select()}
+        <div
           className={cn(
-            "flex w-[54px] shrink-0 flex-col items-center gap-0.5 rounded-[5px] px-1 py-1 transition-colors",
-            pathname === "/" ? "text-foreground" : "text-muted-foreground",
+            "card-elevated flex w-full max-w-lg items-stretch rounded-3xl p-2",
+            hidden ? "pointer-events-none" : "pointer-events-auto",
           )}
         >
-          <span
-            className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-[4px] border border-transparent",
-              pathname === "/" && "border-primary bg-primary text-primary-foreground",
-            )}
+          <Link
+            to="/"
+            aria-label="Dashboard"
+            aria-current={isActive("/") ? "page" : undefined}
+            onClick={() => select(isActive("/"))}
+            className={ITEM}
           >
-            <LayoutDashboard
-              className="h-[17px] w-[17px]"
-              strokeWidth={pathname === "/" ? 2.2 : 1.75}
-            />
-          </span>
-          <span className="font-numerical max-w-full truncate text-[9px] font-medium uppercase tracking-[0.06em]">
-            Home
-          </span>
-        </Link>
-
-        <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto overscroll-x-contain">
-          {enabledModules.map((module) => {
-            const active = pathname === module.route || pathname.startsWith(`${module.route}/`);
-            const Icon = module.icon;
+            <ItemBody icon={House} label="Home" active={isActive("/")} />
+          </Link>
+          {pinned.map((module) => {
+            const active = isActive(module.route);
             return (
               <Link
                 key={module.key}
                 to={module.route}
                 aria-label={module.navLabel}
                 aria-current={active ? "page" : undefined}
-                onClick={() => {
-                  if (!active) {
-                    haptics.selection();
-                    sound.select();
-                  }
-                }}
-                className={cn(
-                  "flex w-[54px] shrink-0 flex-col items-center gap-0.5 rounded-[5px] px-1 py-1 transition-colors",
-                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground/80",
-                )}
+                onClick={() => select(active)}
+                className={ITEM}
               >
-                <span
-                  className={cn(
-                    "flex h-8 w-8 items-center justify-center rounded-[4px] border border-transparent",
-                    active && "border-primary bg-primary text-primary-foreground",
-                  )}
-                >
-                  <Icon className="h-[17px] w-[17px]" strokeWidth={active ? 2.2 : 1.75} />
-                </span>
-                <span className="font-numerical max-w-full truncate text-[9px] font-medium uppercase tracking-[0.06em]">
-                  {module.navLabel}
-                </span>
+                <ItemBody icon={module.icon} label={module.navLabel} active={active} />
               </Link>
             );
           })}
-          <Link
-            to="/people"
-            aria-label="People I Met"
-            aria-current={pathname === "/people" ? "page" : undefined}
-            onClick={() => pathname !== "/people" && sound.select()}
-            className={cn(
-              "flex w-[54px] shrink-0 flex-col items-center gap-0.5 rounded-[5px] px-1 py-1 transition-colors",
-              pathname === "/people" ? "text-foreground" : "text-muted-foreground",
-            )}
+          <button
+            type="button"
+            aria-label="All sections"
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            onClick={() => {
+              haptics.tap();
+              setOpen(true);
+            }}
+            className={ITEM}
           >
-            <span
-              className={cn(
-                "flex h-8 w-8 items-center justify-center rounded-[4px] border border-transparent",
-                pathname === "/people" && "border-primary bg-primary text-primary-foreground",
-              )}
-            >
-              <Users
-                className="h-[17px] w-[17px]"
-                strokeWidth={pathname === "/people" ? 2.2 : 1.75}
-              />
-            </span>
-            <span className="font-numerical max-w-full truncate text-[9px] font-medium uppercase tracking-[0.06em]">
-              People
-            </span>
-          </Link>
+            <ItemBody icon={Grid2x2} label="All" active={elsewhere} />
+          </button>
         </div>
+      </nav>
 
-        <Link
-          to="/profile"
-          aria-label="Profile"
-          aria-current={
-            pathname === "/profile" || pathname.startsWith("/profile/") ? "page" : undefined
-          }
-          onClick={() => !pathname.startsWith("/profile") && sound.select()}
-          className={cn(
-            "flex w-[50px] shrink-0 flex-col items-center gap-0.5 rounded-[5px] px-1 py-1 transition-colors",
-            pathname === "/profile" || pathname.startsWith("/profile/")
-              ? "text-foreground"
-              : "text-muted-foreground",
-          )}
-        >
-          <span
-            className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-[4px] border border-transparent",
-              pathname.startsWith("/profile") &&
-                "border-primary bg-primary text-primary-foreground",
-            )}
-          >
-            <User className="h-[17px] w-[17px]" strokeWidth={1.75} />
-          </span>
-          <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.06em]">
-            Profile
-          </span>
-        </Link>
-      </div>
-    </nav>
+      <BottomSheet open={open} onClose={() => setOpen(false)} title="Everything">
+        <nav aria-label="All sections" className="grid grid-cols-3 gap-2.5 pb-2">
+          {all.map(({ to, label, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              data-area={areaForPath(to)}
+              aria-current={isActive(to) ? "page" : undefined}
+              onClick={() => {
+                select(isActive(to));
+                setOpen(false);
+              }}
+              className="block-solid pressable focus-ring flex aspect-[1.15] min-w-0 flex-col justify-between rounded-2xl p-3"
+            >
+              <Icon className="h-6 w-6" strokeWidth={2} />
+              <span className="truncate text-[13px] font-bold tracking-[-0.01em]">{label}</span>
+            </Link>
+          ))}
+        </nav>
+      </BottomSheet>
+    </>
   );
 }

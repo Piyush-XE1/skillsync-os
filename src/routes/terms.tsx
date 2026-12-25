@@ -16,23 +16,23 @@ export const Route = createFileRoute("/terms")({
 function TermsPage() {
   return (
     <AppShell>
-      <header className="mb-4 flex items-center gap-3 px-5 pt-1 lg:px-2">
+      <header className="mb-4 flex items-center gap-3 px-3 pt-2 lg:px-0">
         <Link
           to="/profile"
-          className="glass flex h-11 w-11 items-center justify-center rounded-[5px] active:scale-95"
+          className="glass flex h-11 w-11 items-center justify-center rounded-md active:scale-95"
           aria-label="Back"
         >
           <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
         </Link>
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Legal</div>
-          <h1 className="font-editorial truncate text-[26px] font-normal leading-tight tracking-[-0.03em]">
+          <div className="text-[12px] text-muted-foreground">Legal</div>
+          <h1 className="font-editorial truncate text-[26px] font-extrabold leading-tight tracking-[-0.04em]">
             Terms of Service
           </h1>
         </div>
       </header>
 
-      <div className="space-y-4 px-5 pb-12 lg:px-2">
+      <div className="space-y-4 px-3 pb-12 lg:px-0">
         <Card className="space-y-3 p-5 text-[13.5px] leading-relaxed text-muted-foreground">
           <p className="text-foreground font-medium">Use of SkillSync OS</p>
           <p>

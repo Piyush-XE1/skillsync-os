@@ -304,10 +304,11 @@ export const PreferencesSchema = z.object({
   onboardingCompleted: z.boolean().default(false),
   /** Controls restrained motion and rendering cost. */
   graphicsQuality: GraphicsQualitySchema.default("automatic"),
+  /** Light unless the user chooses otherwise; "system" follows the phone. */
+  appearance: z.enum(["light", "dark", "system"]).default("light"),
   /**
    * Deprecated appearance fields retained only so historical backups remain
-   * readable. Monograph Noir is always rendered; these values no longer alter
-   * the interface and are not exposed as settings.
+   * readable. They no longer alter the interface; `appearance` picks the theme.
    */
   background: z.enum(["aurora", "light", "atelier"]).default("atelier"),
   accent: z.string().default("#C29F62"),
@@ -571,6 +572,7 @@ export const AppDataSchema = z.object({
     hasCompletedFirstLaunch: false,
     onboardingCompleted: false,
     graphicsQuality: "automatic",
+    appearance: "light",
     background: "atelier",
     accent: "#C29F62",
     haptics: true,

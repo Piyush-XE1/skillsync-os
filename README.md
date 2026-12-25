@@ -4,7 +4,7 @@
 
 SkillSync OS brings **learning, projects, planning, habits, notes, reminders, focus, academics and career** into one unified productivity system.
 
-Built with a **premium futuristic UI**, animated Aurora backgrounds, an offline-first architecture, and a dedicated Android experience. No XP, no levels, no badges — just the aims you are working on and honest progress.
+Built with a **bright, colour-coded UI**, an offline-first architecture, and a dedicated Android experience. No XP, no levels, no badges — just the aims you are working on and honest progress.
 
 > 🎓 **Final-year B.Tech CSE major project.** The whole engineering story — architecture, decisions, metrics — lives in-app at **`/showcase`** (press `?`), with a **one-tap demo workspace** that fills the app with a realistic student persona without touching your own data.
 
@@ -36,7 +36,7 @@ Built with a **premium futuristic UI**, animated Aurora backgrounds, an offline-
 | 🧾 **System**              | Workspace diagnostics — schema version, storage, aims, record counts                                                                                     |
 | 📱 **Android App**         | Native Android experience with haptics & system navigation                                                                                               |
 | 📲 **Home Widgets**        | Thirteen real Android home screen widgets — Overview, Today, Habits, Focus, Planner, Spend, Notes, Pulse, Roadmaps, Aims, Stats, Quote and Quick actions. Habit ticks, task completions, expense logging and note/task capture all happen in place, with the app closed |
-| 🌌 **Aurora UI**           | Animated futuristic visual environment (plus Light & Atelier themes)                                                                                     |
+| 🎨 **Colour-coded UI**     | Every area has its own colour, from its page to its Home tile and Android widget                                                                         |
 | ⚡ **Offline-First**       | Everything works without internet; data never leaves the device                                                                                          |
 
 ## ⌨️ Keyboard shortcuts

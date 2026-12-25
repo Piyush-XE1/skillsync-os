@@ -238,6 +238,7 @@ export function createInitialData(): AppData {
       hasCompletedFirstLaunch: false,
       onboardingCompleted: false,
       graphicsQuality: "automatic",
+      appearance: "light",
       background: "atelier",
       accent: "#C29F62",
       haptics: true,

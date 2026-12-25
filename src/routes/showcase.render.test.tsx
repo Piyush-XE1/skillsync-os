@@ -52,7 +52,7 @@ describe("project showcase", () => {
   it("presents the project dossier with architecture and metrics", async () => {
     await render();
     const html = container.innerHTML;
-    expect(html).toContain("SkillSync OS.");
+    expect(html).toContain("SkillSync OS");
     expect(html).toContain("Final year major project");
     expect(html).toContain("Architecture");
     expect(html).toContain("Versioned schema, not migrations by hand");

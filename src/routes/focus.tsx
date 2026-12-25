@@ -193,12 +193,11 @@ function FocusPage() {
   return (
     <AppShell>
       <PageHeader
-        eyebrow="Deep Work"
-        title="Focus."
+        title="Focus"
         subtitle="One session at a time. Completed focus sessions build your focus streak."
       />
 
-      <div className="space-y-6 px-5 lg:px-2 lg:auto-grid-wide lg:items-start lg:space-y-0">
+      <div className="space-y-6 px-3 lg:px-0 lg:auto-grid-wide lg:items-start lg:space-y-0">
         {/* Timer card */}
         <section className="space-y-3">
           <Card className="relative overflow-hidden p-6 text-center">
@@ -226,8 +225,10 @@ function FocusPage() {
                       loadPhase(key);
                     }}
                     className={cn(
-                      "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors",
-                      phase === key ? "bg-white/[0.08] text-foreground" : "text-muted-foreground",
+                      "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors",
+                      phase === key
+                        ? "bg-foreground/[0.08] text-foreground"
+                        : "text-muted-foreground",
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" strokeWidth={2} />
@@ -250,7 +251,7 @@ function FocusPage() {
                     cy="130"
                     r="120"
                     fill="none"
-                    stroke="oklch(1 0 0 / 0.06)"
+                    stroke="var(--border)"
                     strokeWidth="10"
                   />
                   <circle
@@ -267,10 +268,10 @@ function FocusPage() {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-mono text-[54px] font-semibold tabular-nums leading-none tracking-tight">
+                  <span className="text-[60px] font-extrabold tabular-nums leading-none tracking-tight">
                     {formatClock(left)}
                   </span>
-                  <span className="mt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="mt-2 text-[12px] font-medium text-muted-foreground">
                     {phaseMeta[phase].label}
                   </span>
                 </div>
@@ -281,7 +282,7 @@ function FocusPage() {
                 value={task}
                 onChange={(e) => setTask(e.target.value)}
                 placeholder={isFocus ? "What are you working on?" : "Take a breather…"}
-                className="mx-auto mt-5 w-full max-w-[280px] rounded-[12px] border border-white/[0.07] bg-white/[0.03] px-3.5 py-2 text-center text-[13px] text-foreground placeholder:text-muted-foreground/60 focus:border-[var(--primary)]/40 focus:outline-none"
+                className="mx-auto mt-5 w-full max-w-[280px] rounded-[12px] border border-transparent bg-surface-2 px-3.5 py-2 text-center text-[13px] text-foreground placeholder:text-muted-foreground focus:border-[var(--primary)]/40 focus:outline-none"
               />
 
               {/* Controls */}
@@ -325,10 +326,10 @@ function FocusPage() {
                       if (phase === "focus") applySeconds(m * 60);
                     }}
                     className={cn(
-                      "rounded-full border px-3 py-1 text-[12px] font-medium transition-colors",
+                      "rounded-full border px-3 py-1 text-[13px] font-medium transition-colors",
                       settings.workMin === m
                         ? "border-[var(--primary)]/40 bg-[color-mix(in_oklab,var(--primary)_14%,transparent)] text-foreground"
-                        : "border-white/[0.08] text-muted-foreground",
+                        : "border-border text-muted-foreground",
                     )}
                   >
                     {m}m
@@ -383,26 +384,26 @@ function FocusPage() {
           <SectionHeader title="Today" />
           <div className="grid grid-cols-2 gap-3">
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Timer className="h-3.5 w-3.5" strokeWidth={2} />
                 Deep work today
               </div>
-              <div className="mt-2 text-[26px] font-semibold tracking-tight">
+              <div className="mt-2 text-[26px] font-extrabold tracking-[-0.04em]">
                 {hydrated ? `${totals.todayMinutes}m` : "—"}
               </div>
-              <div className="mt-1 text-[11.5px] text-muted-foreground">
+              <div className="mt-1 text-[12px] text-muted-foreground">
                 {totals.sessionsToday} sessions
               </div>
             </Card>
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Flame className="h-3.5 w-3.5 text-[var(--warning)]" strokeWidth={2} />
                 Focus streak
               </div>
-              <div className="mt-2 text-[26px] font-semibold tracking-tight">
+              <div className="mt-2 text-[26px] font-extrabold tracking-[-0.04em]">
                 {hydrated ? streak : "—"}
               </div>
-              <div className="mt-1 text-[11.5px] text-muted-foreground">consecutive days</div>
+              <div className="mt-1 text-[12px] text-muted-foreground">consecutive days</div>
             </Card>
           </div>
 
@@ -412,20 +413,20 @@ function FocusPage() {
               {week.map(({ date, minutes }) => (
                 <div key={date} className="flex flex-1 flex-col items-center gap-1.5">
                   <div
-                    className="w-full rounded-md bg-gradient-to-t from-[var(--primary)]/40 to-[var(--primary)]/90"
+                    className="w-full rounded-md bg-primary"
                     style={{
                       height: `${minutes > 0 ? Math.max(6, (minutes / 120) * 88) : 3}px`,
                       opacity: minutes > 0 ? 1 : 0.25,
                     }}
                     title={`${minutes}m`}
                   />
-                  <span className="text-[9.5px] text-muted-foreground">
+                  <span className="text-[11px] text-muted-foreground">
                     {new Date(date).getDate()}
                   </span>
                 </div>
               ))}
             </div>
-            <div className="mt-3 flex items-center justify-between text-[11.5px] text-muted-foreground">
+            <div className="mt-3 flex items-center justify-between text-[12px] text-muted-foreground">
               <span>Total focus time</span>
               <Chip tone="primary">{totals.totalMinutes} min all-time</Chip>
             </div>

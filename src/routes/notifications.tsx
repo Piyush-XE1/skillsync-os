@@ -66,22 +66,20 @@ function NotificationsPage() {
   return (
     <AppShell>
       <PageHeader
-        eyebrow={unread > 0 ? `${unread} unread` : "All caught up"}
-        title="Notifications."
+        eyebrow={
+          <Link to="/" className="page-back-link" aria-label="Back to dashboard">
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <span className="truncate">{unread > 0 ? `${unread} unread` : "All caught up"}</span>
+          </Link>
+        }
+        title="Notifications"
         subtitle="Everything SkillSync flagged for you, stored on this device."
         right={
           <div className="flex items-center gap-2">
             <Link
-              to="/"
-              aria-label="Back"
-              className="glass flex h-11 w-11 items-center justify-center rounded-[5px] transition-transform active:scale-95"
-            >
-              <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
-            </Link>
-            <Link
               to="/profile/notifications"
               aria-label="Notification settings"
-              className="glass flex h-11 w-11 items-center justify-center rounded-[5px] transition-transform active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-2 transition-transform active:scale-95"
             >
               <Settings2 className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
             </Link>
@@ -89,7 +87,7 @@ function NotificationsPage() {
         }
       />
 
-      <div className="space-y-6 px-5 lg:px-2 lg:auto-grid-wide lg:space-y-0 lg:items-start">
+      <div className="space-y-6 px-3 lg:px-0 lg:auto-grid-wide lg:space-y-0 lg:items-start">
         {items.length === 0 ? (
           <EmptyState
             icon={BellOff}
@@ -103,7 +101,7 @@ function NotificationsPage() {
                 type="button"
                 onClick={markAllRead}
                 disabled={unread === 0}
-                className="pressable flex flex-1 items-center justify-center gap-2 rounded-[14px] border border-border-strong py-2.5 text-[13px] font-medium disabled:opacity-40"
+                className="pressable flex flex-1 items-center justify-center gap-2 rounded-[14px] border border-transparent bg-surface py-2.5 text-[13px] font-medium disabled:opacity-40"
               >
                 <CheckCheck className="h-4 w-4" strokeWidth={1.75} />
                 Mark all read
@@ -111,7 +109,7 @@ function NotificationsPage() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="pressable flex flex-1 items-center justify-center gap-2 rounded-[14px] border border-border-strong py-2.5 text-[13px] font-medium text-danger"
+                className="pressable flex flex-1 items-center justify-center gap-2 rounded-[14px] border border-transparent bg-surface py-2.5 text-[13px] font-medium text-danger"
               >
                 <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                 Clear all
@@ -120,7 +118,7 @@ function NotificationsPage() {
 
             {groups.map((group) => (
               <section key={group.label} className="space-y-2">
-                <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                <div className="px-1 text-[12px] font-semibold text-muted-foreground">
                   {group.label}
                 </div>
                 {group.items.map((item) => {
@@ -141,7 +139,7 @@ function NotificationsPage() {
                         !item.read && "border-[color-mix(in_oklab,var(--primary)_28%,transparent)]",
                       )}
                     >
-                      <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/[0.04]">
+                      <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-foreground/[0.04]">
                         <CategoryIcon
                           name={item.icon ?? meta.icon}
                           className="h-[17px] w-[17px] text-muted-foreground"
@@ -160,21 +158,21 @@ function NotificationsPage() {
                           >
                             {item.title}
                           </div>
-                          <div className="shrink-0 text-[11px] text-muted-foreground/70">
+                          <div className="shrink-0 text-[12px] text-muted-foreground">
                             {timeLabel(item.createdAt)}
                           </div>
                         </div>
                         {item.body ? (
-                          <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
+                          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                             {item.body}
                           </p>
                         ) : null}
-                        <div className="mt-2 flex items-center gap-2 text-[11px] text-muted-foreground/70">
-                          <span className="rounded-full bg-white/[0.05] px-2 py-0.5">
+                        <div className="mt-2 flex items-center gap-2 text-[12px] text-muted-foreground">
+                          <span className="rounded-full bg-foreground/[0.05] px-2 py-0.5">
                             {meta.label}
                           </span>
                           {item.priority === "high" ? (
-                            <span className="rounded-full bg-[color-mix(in_oklab,var(--danger)_22%,transparent)] px-2 py-0.5 text-danger">
+                            <span className="rounded-full bg-[color-mix(in_oklab,var(--danger)_15%,transparent)] px-2 py-0.5 text-danger">
                               Priority
                             </span>
                           ) : null}
