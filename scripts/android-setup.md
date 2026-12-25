@@ -130,7 +130,7 @@ Uninstalling deletes it — so before anything risky, use
 | Orientation      | Portrait                                                                                 |
 | Keyboard         | `adjustResize` (pairs with the in-app keyboard-inset handling)                           |
 | System bars      | Transparent, dark content, edge-to-edge                                                  |
-| Launch screen    | Monograph Noir canvas `#08080A` + brass-and-ivory SkillSync mark                         |
+| Launch screen    | Charcoal `#111113` + the four-colour SkillSync mark                                      |
 | Permissions      | `INTERNET` (local WebView bridge), `VIBRATE` (haptics), `POST_NOTIFICATIONS` (reminders) |
 
 Icons and the splash mark are generated from `public/icon-512.png` into

@@ -12,6 +12,9 @@ All notable changes to SkillSync OS are documented here.
   text is larger.
 - The bottom bar shows Home, your first three modules and "All", which opens
   every section as a coloured tile.
+- The Android app icon, splash screen, home screen widgets, browser icon and
+  link-preview image match the new look. Widget text is larger, and the icon
+  supports Android 13 themed icons.
 
 ### Fixed
 

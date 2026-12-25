@@ -7,7 +7,7 @@
 
     <!-- The three supported home screen widgets. -->
     <string name="widget_sticky_note_label">Sticky note</string>
-    <string name="widget_sticky_note_description">A paper note you can write and edit right on your home screen.</string>
+    <string name="widget_sticky_note_description">A note you can write and edit right on your home screen.</string>
     <string name="widget_expense_logger_label">Expense logger</string>
     <string name="widget_expense_logger_description">One tap opens the complete expense entry form.</string>
     <string name="widget_habit_check_label">Habit checkmarks</string>
@@ -20,5 +20,4 @@
     <string name="widget_note_empty">Tap to write a note</string>
     <string name="widget_note_saved">Note saved</string>
     <string name="widget_habit_empty">No habits yet</string>
-    <string name="widget_habit_open">Open habits</string>
 </resources>

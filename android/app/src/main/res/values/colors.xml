@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- SkillSync brand surface: matches the app's deep matte background. -->
-    <color name="skillsyncBackground">#08080A</color>
-    <color name="colorPrimary">#08080A</color>
-    <color name="colorPrimaryDark">#08080A</color>
-    <color name="colorAccent">#C29F62</color>
+    <!-- Same soft charcoal as the app's own background (styles.css). -->
+    <color name="skillsyncBackground">#111113</color>
+    <color name="colorPrimary">#111113</color>
+    <color name="colorPrimaryDark">#111113</color>
+    <color name="colorAccent">#F4F3EF</color>
 
-    <!-- Home screen widgets reuse the app's Monograph Noir palette. -->
-    <color name="widgetBackground">#F20B0B0F</color>
-    <color name="widgetSurface">#14FFFFFF</color>
-    <color name="widgetSurfaceStrong">#1FFFFFFF</color>
-    <color name="widgetStroke">#1FFFFFFF</color>
-    <color name="widgetAccent">#C29F62</color>
-    <color name="widgetAccentSoft">#2EC29F62</color>
-    <color name="widgetText">#F5F2EA</color>
-    <color name="widgetMuted">#8FA39C94</color>
-    <color name="widgetFaint">#5CFFFFFF</color>
-    <color name="widgetSuccess">#4ADE80</color>
-    <color name="widgetDanger">#E5484D</color>
+    <!-- Home screen widgets are solid blocks of their area's colour with dark
+         ink on top. Keep these in step with the [data-area] rules in styles.css. -->
+    <color name="widgetHabits">#8EDB78</color>
+    <color name="widgetMoney">#FFD34E</color>
+    <color name="widgetNotes">#EFDFB4</color>
+    <color name="widgetInk">#151517</color>
+    <color name="widgetInkMuted">#B8151517</color>
+    <color name="widgetInkFaint">#73151517</color>
+    <color name="widgetInkSoft">#1A151517</color>
+
+    <!-- The sticky-note editor is a dark sheet, like the app's own. -->
+    <color name="widgetBackground">#1B1B1E</color>
+    <color name="widgetSurface">#27272B</color>
+    <color name="widgetText">#F4F3EF</color>
+    <color name="widgetMuted">#A6A5A1</color>
 </resources>

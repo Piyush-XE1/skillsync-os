@@ -303,7 +303,7 @@ function WidgetsPage() {
 
 /* ------------------------------- previews ------------------------------- */
 
-/** In-spirit previews of the native RemoteViews layouts. */
+/** Previews of the native layouts in android/app/src/main/res/layout. */
 function WidgetPreview({
   type,
   snapshot,
@@ -313,15 +313,15 @@ function WidgetPreview({
 }) {
   if (type === "sticky_note") {
     return (
-      <div className="pointer-events-none select-none rounded-2xl border border-[#d8cbb2] bg-[#f1e8d6] p-3 shadow-[0_6px_18px_rgba(0,0,0,0.28)]">
-        <div className="mx-auto h-1 w-10 rounded-full bg-[#d9c9a8]" />
-        <div className="mt-2 flex items-center justify-between border-b border-[#d8cbb2]/70 pb-1.5">
-          <span className="text-[8px] font-semibold text-[#6f6250]">Note</span>
-          <span className="text-[8px] text-[#8d7f69]">Edit ✎</span>
+      <div
+        data-area="notes"
+        className="block-solid pointer-events-none select-none rounded-3xl px-4 pb-6 pt-3.5"
+      >
+        <div className="flex items-center justify-between">
+          <span className="text-[15px] font-bold">Note</span>
+          <span className="text-[13px] font-medium text-muted-foreground">Edit</span>
         </div>
-        <p className="mt-2 font-serif text-[12px] italic leading-snug text-[#3b342c]">
-          Tap the note to write something worth remembering.
-        </p>
+        <p className="mt-1.5 text-[15px] leading-snug">Tap to write a note</p>
       </div>
     );
   }
@@ -329,12 +329,15 @@ function WidgetPreview({
   if (type === "expense_logger") {
     return (
       <div className="pointer-events-none flex select-none items-center gap-3">
-        <div className="flex h-14 w-14 flex-col items-center justify-center rounded-2xl border border-[#C29F62]/40 bg-[#101014] shadow-[0_6px_18px_rgba(0,0,0,0.3)]">
-          <span className="font-editorial text-[24px] leading-none text-[#C29F62]">+</span>
-          <span className="mt-0.5 text-[7px] text-[#a5a09a]">Spend</span>
+        <div
+          data-area="expenses"
+          className="block-solid flex h-[60px] w-[60px] shrink-0 flex-col items-center justify-center rounded-[18px]"
+        >
+          <span className="text-[28px] font-medium leading-none">+</span>
+          <span className="text-[12px] font-semibold leading-none">Spend</span>
         </div>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          One tap opens every expense field — title, amount, date, description, tags and type.
+        <p className="text-[12px] leading-relaxed text-muted-foreground">
+          One tap opens every expense field: title, amount, date, description, tags and type.
         </p>
       </div>
     );
@@ -344,38 +347,47 @@ function WidgetPreview({
   const done = snapshot?.today.habitsDone ?? 0;
   const total = snapshot?.today.habitsTotal ?? 0;
   return (
-    <div className="pointer-events-none select-none rounded-2xl border border-border bg-black/45 p-2.5">
-      <div className="flex items-center justify-between">
-        <span className="text-[8px] text-primary">Today</span>
-        <span className="text-[8px] text-muted-foreground">
-          {done} of {total}
+    <div data-area="habits" className="block-solid pointer-events-none select-none rounded-3xl p-3">
+      <div className="flex items-center justify-between px-0.5 text-[15px] font-bold">
+        <span>Habits</span>
+        <span>
+          {done} / {total}
         </span>
       </div>
-      <div className="mt-2 space-y-1">
-        {(habits.length
-          ? habits.slice(0, 3)
-          : [{ id: "x", title: "No habits yet", done: false }]
-        ).map((entry) => (
-          <div
-            key={entry.id}
-            className="flex items-center gap-2 rounded-md bg-foreground/[0.035] px-2 py-1"
-          >
-            <span
-              className={
-                "flex h-3.5 w-3.5 items-center justify-center rounded-md border text-[8px] " +
-                (entry.done
-                  ? "border-[#4ADE80] bg-[#4ADE80]/20 text-[#4ADE80]"
-                  : "border-border text-transparent")
-              }
-            >
-              ✓
-            </span>
-            <span className="min-w-0 flex-1 truncate text-[9.5px] text-foreground/90">
-              {entry.title}
-            </span>
-          </div>
-        ))}
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
+        <div
+          className="h-full rounded-full bg-primary"
+          style={{ width: `${total > 0 ? Math.round((done / total) * 100) : 0}%` }}
+        />
       </div>
+      {habits.length === 0 ? (
+        <p className="mt-2.5 text-[13px] text-muted-foreground">No habits yet</p>
+      ) : (
+        <div className="mt-2.5 space-y-[5px]">
+          {habits.slice(0, 3).map((entry) => (
+            <div key={entry.id} className="flex items-center gap-2 rounded-xl bg-surface-2 p-[7px]">
+              <span
+                className={
+                  "flex h-5 w-5 shrink-0 items-center justify-center rounded-[7px] " +
+                  (entry.done
+                    ? "bg-primary text-primary-foreground"
+                    : "border-2 border-foreground/45")
+                }
+              >
+                {entry.done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}
+              </span>
+              <span
+                className={
+                  "min-w-0 flex-1 truncate text-[13px] " +
+                  (entry.done ? "text-muted-foreground line-through" : "")
+                }
+              >
+                {entry.title}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

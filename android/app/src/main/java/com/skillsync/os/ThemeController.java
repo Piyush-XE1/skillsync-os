@@ -25,7 +25,7 @@ final class ThemeController {
     private static final String KEY_THEME = "theme";
     private static final String KEY_BACKGROUND = "background";
 
-    private static final int DARK_BG = 0xFF070B19;
+    private static final int DARK_BG = 0xFF111113;
     private static final int LIGHT_BG = 0xFFFBFAF8;
 
     private ThemeController() {}

@@ -1,42 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Today's habits as completion blocks. Rows are added by WidgetRender. -->
+<!-- Today's habits on a solid green block. Rows are added by WidgetRender;
+     tapping anywhere else opens the habits page. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_bg"
+    android:background="@drawable/widget_habit_bg"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="12dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="sans-serif-medium"
-            android:text="TODAY"
-            android:textColor="@color/widgetAccent"
-            android:textSize="9sp"
-            android:letterSpacing="0.14" />
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:maxLines="1"
+            android:text="Habits"
+            android:textColor="@color/widgetInk"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widget_meta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/widgetMuted"
-            android:textSize="9sp" />
+            android:fontFamily="sans-serif"
+            android:textColor="@color/widgetInk"
+            android:textSize="15sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <ProgressBar
         android:id="@+id/widget_progress"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="4dp"
-        android:layout_marginTop="7dp"
+        android:layout_height="6dp"
+        android:layout_marginTop="8dp"
         android:max="100"
         android:progressDrawable="@drawable/widget_progress" />
 
@@ -44,8 +52,8 @@
         android:id="@+id/widget_habit_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="10dp"
         android:layout_weight="1"
-        android:layout_marginTop="8dp"
         android:orientation="vertical" />
 
     <TextView
@@ -54,16 +62,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:text="@string/widget_habit_empty"
-        android:textColor="@color/widgetMuted"
-        android:textSize="10sp"
+        android:textColor="@color/widgetInkMuted"
+        android:textSize="13sp"
         android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/widget_cta"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="@string/widget_habit_open"
-        android:textColor="@color/widgetAccent"
-        android:textSize="9sp" />
 </LinearLayout>
