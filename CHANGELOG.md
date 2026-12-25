@@ -4,6 +4,8 @@ All notable changes to SkillSync OS are documented here.
 
 ## [Unreleased]
 
+## [5.0.0] — 2026-12-25
+
 ### Changed
 
 - **New look across the whole app: bright, never black.** Pages are lightly
