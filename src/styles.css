@@ -118,6 +118,8 @@
   --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 
+  --scrim: color-mix(in oklab, var(--ink) 55%, transparent);
+
   color-scheme: light;
 }
 
@@ -193,6 +195,37 @@
   --deep: #0c6f82;
 }
 
+/* --- Dark theme: deep blue, never black. Bright areas become the accents, and
+   solid blocks and the brand block stay exactly as they are. --- */
+:root:where([data-theme="dark"]) {
+  --foreground: #f0f1ff;
+  --surface: #22255a;
+  --surface-elevated: #272a63;
+  --card: #22255a;
+  --popover: #272a63;
+  --muted-foreground: #b9bde6;
+  --success: #86dc8c;
+  --warning: #ffd23f;
+  --danger: #ff9ea2;
+  --info: #8cc7ff;
+  --border: #363a78;
+  --border-strong: #666bb0;
+  --input: #666bb0;
+  --scrim: rgb(8 9 30 / 0.72);
+  color-scheme: dark;
+}
+:root:where([data-theme="dark"]),
+:where([data-theme="dark"]) [data-area] {
+  --background: color-mix(in oklab, var(--area) 5%, #12143a);
+  --surface-2: color-mix(in oklab, var(--area) 11%, #22255a);
+  --primary: var(--area);
+  --primary-glow: color-mix(in oklab, var(--area) 82%, white);
+  --primary-foreground: var(--ink);
+  --secondary: var(--area);
+  --secondary-foreground: var(--ink);
+  --ring: var(--area);
+}
+
 /* A solid block of the area's colour. Contents flip to ink through the same
    tokens, so any component can sit inside one. */
 .block-solid {
@@ -214,6 +247,12 @@
   --border: color-mix(in oklab, var(--ink) 16%, var(--area));
   --border-strong: color-mix(in oklab, var(--ink) 30%, var(--area));
   --ring: var(--ink);
+  --info: var(--ink);
+  --background: color-mix(in oklab, var(--area) 24%, white);
+  --surface-elevated: #ffffff;
+  --muted: var(--surface-2);
+  --accent: var(--surface-2);
+  color-scheme: light;
 }
 
 /* The brand's own block: cobalt with white type. Launch screen and Home. */
@@ -238,6 +277,14 @@
   color: var(--ink);
   --foreground: var(--ink);
   --muted-foreground: #565981;
+}
+
+[data-theme="dark"] .home-sheet {
+  --primary-foreground: var(--ink);
+  background: #1b1e4e;
+  color: #f0f1ff;
+  --foreground: #f0f1ff;
+  --muted-foreground: #b9bde6;
 }
 
 /* Until the app has drawn, the page carries the splash screen's colour. */

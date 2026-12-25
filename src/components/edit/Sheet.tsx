@@ -24,9 +24,9 @@ function OverlayPortal({ children }: { children: ReactNode }) {
 const OVERLAY_EXIT_MS = 200;
 
 const BACKDROP_ENTER =
-  "absolute inset-0 bg-[color-mix(in_oklab,var(--ink)_55%,transparent)] animate-in fade-in duration-200 motion-reduce:animate-none";
+  "absolute inset-0 bg-[var(--scrim)] animate-in fade-in duration-200 motion-reduce:animate-none";
 const BACKDROP_EXIT =
-  "absolute inset-0 bg-[color-mix(in_oklab,var(--ink)_55%,transparent)] opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
+  "absolute inset-0 bg-[var(--scrim)] opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
 
 /**
  * Responsive edit surface:

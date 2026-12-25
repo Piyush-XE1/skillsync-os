@@ -145,7 +145,7 @@ alarm in `WidgetScheduler` keeps "today" honest. Full detail:
 
 ## 9. Design system
 
-One light theme, with one colour per area of the app. For each
+A light theme and an optional deep-blue dark one, with one colour per area of the app. For each
 `[data-area="…"]`, `styles.css` sets a bright `--area` (solid blocks, page tint)
 and a deep `--deep` (text, icons and buttons on white; `--primary` is always
 `var(--deep)`). Components using semantic tokens (`var(--primary)`,
@@ -157,6 +157,14 @@ on themselves.
 `block-solid` fills a surface with its area colour, `block-brand` with the brand
 cobalt; both restate the text tokens, so children need no special casing. To add
 an area, add one `[data-area]` rule; an unknown area gets the brand's pair.
+
+**Themes:** `preferences.appearance` is `light` (default), `dark` or `system`;
+`ThemeManager` resolves it to `data-theme` on `<html>`, and the init script does
+the same before first paint. Dark swaps the page tokens and makes `--primary` the
+bright `--area`; solid and brand blocks do not change, so inside them restate any
+page token you use. "Match phone" asks Android (`getSystemTheme`), since the
+WebView always reports light. Text on `--primary` must use
+`text-primary-foreground`, never plain white.
 
 **Start-up** is one continuous picture: the native splash (`splash_mark.xml`),
 the window behind the WebView (`splash.xml`), `html.booting` and

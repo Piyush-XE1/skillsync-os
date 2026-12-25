@@ -17,6 +17,7 @@ import {
   Rocket,
   HardDrive,
   Lock,
+  Moon,
   AlertTriangle,
   Save,
   SlidersHorizontal,
@@ -47,6 +48,8 @@ import { SOUND_CUES, previewSound, sound, soundSupported, type SoundCue } from "
 import { focusTotals } from "@/lib/focus";
 import { DEFAULT_GOAL_ICON } from "@/lib/semantic-icons";
 import type { GraphicsQuality } from "@/lib/schema";
+import type { Appearance } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 import { useUiStore } from "@/store/useUiStore";
 
 export const Route = createFileRoute("/profile/")({
@@ -75,6 +78,12 @@ const PREVIEW_CUES: SoundCue[] = [
   "streak",
   "chime",
   "error",
+];
+
+const THEME_OPTIONS: { id: Appearance; label: string }[] = [
+  { id: "light", label: "Light" },
+  { id: "dark", label: "Dark" },
+  { id: "system", label: "Match phone" },
 ];
 
 const GRAPHICS_OPTIONS: { id: GraphicsQuality; label: string; description: string }[] = [
@@ -565,6 +574,36 @@ function ProfilePage() {
                 />
               </Link>
 
+              <div>
+                <SettingRow icon={Moon} label="Theme" />
+                <div
+                  role="radiogroup"
+                  aria-label="Theme"
+                  className="mx-3 mb-3 flex rounded-2xl bg-surface-2 p-1"
+                >
+                  {THEME_OPTIONS.map((option) => {
+                    const active = preferences.appearance === option.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => {
+                          haptics.selection();
+                          updatePreferences({ appearance: option.id });
+                        }}
+                        className={cn(
+                          "focus-ring min-h-11 flex-1 rounded-xl px-2 text-[14px] font-semibold transition-colors",
+                          active ? "bg-primary text-primary-foreground" : "text-muted-foreground",
+                        )}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => setOpenHaptics(true)}
@@ -919,7 +958,7 @@ function ProfilePage() {
         open={openGraphics}
         onClose={() => setOpenGraphics(false)}
         title="Motion & performance"
-        description="Monograph Noir is SkillSync's single visual identity. Choose only how much motion the device should render."
+        description="Choose how much motion and detail the app shows."
       >
         <div className="space-y-2">
           {GRAPHICS_OPTIONS.map((option) => {
@@ -1081,7 +1120,7 @@ function ProfilePage() {
             </button>
             <button
               onClick={() => setResetStep(2)}
-              className="flex-1 rounded-xl bg-[var(--danger)] py-2.5 text-[13.5px] font-medium text-white active:scale-[0.97]"
+              className="flex-1 rounded-xl bg-[var(--danger)] py-2.5 text-[13.5px] font-medium text-surface active:scale-[0.97]"
             >
               Yes, continue
             </button>
@@ -1130,7 +1169,7 @@ function ProfilePage() {
             </button>
             <button
               onClick={submitResetPhrase}
-              className="flex-1 rounded-xl bg-[var(--danger)] py-2.5 text-[13.5px] font-medium text-white active:scale-[0.97]"
+              className="flex-1 rounded-xl bg-[var(--danger)] py-2.5 text-[13.5px] font-medium text-surface active:scale-[0.97]"
             >
               Confirm
             </button>

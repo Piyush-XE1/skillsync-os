@@ -134,7 +134,7 @@ export function PhaseNode({ pct, position, color, className }: PhaseNodeProps) {
         <span className="flex h-full w-full items-center justify-center rounded-full bg-card">
           <span
             className="text-[13px] font-bold tabular-nums"
-            style={{ color: `color-mix(in oklab, ${color} 75%, var(--ink))` }}
+            style={{ color: `color-mix(in oklab, ${color} 75%, var(--foreground))` }}
           >
             {position}
           </span>

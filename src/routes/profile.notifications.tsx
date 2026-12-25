@@ -344,7 +344,7 @@ function NotificationSettingsPage() {
                     "Friday",
                     "Saturday",
                   ].map((day, i) => (
-                    <option key={day} value={i} className="bg-[#111]">
+                    <option key={day} value={i} className="bg-surface">
                       {day}
                     </option>
                   ))}

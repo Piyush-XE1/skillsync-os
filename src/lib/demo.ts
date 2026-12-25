@@ -841,6 +841,7 @@ export function createDemoData(now: Date = new Date()): AppData {
       hasCompletedFirstLaunch: true,
       onboardingCompleted: true,
       graphicsQuality: "automatic",
+      appearance: "light",
       background: "atelier",
       accent: "#C29F62",
       haptics: true,

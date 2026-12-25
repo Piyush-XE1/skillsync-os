@@ -504,6 +504,7 @@ export function migrateWithReport(input: unknown): { data: AppData; lost: string
     if (!["automatic", "high-fidelity", "battery-saver"].includes(prefs.graphicsQuality)) {
       prefs.graphicsQuality = "automatic";
     }
+    if (!["light", "dark", "system"].includes(prefs.appearance)) prefs.appearance = "light";
   }
 
   // Widget layout: repair whatever was persisted (unknown ids, duplicates,

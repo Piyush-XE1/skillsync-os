@@ -172,7 +172,7 @@ function NotificationsPage() {
                             {meta.label}
                           </span>
                           {item.priority === "high" ? (
-                            <span className="rounded-full bg-[color-mix(in_oklab,var(--danger)_22%,transparent)] px-2 py-0.5 text-danger">
+                            <span className="rounded-full bg-[color-mix(in_oklab,var(--danger)_15%,transparent)] px-2 py-0.5 text-danger">
                               Priority
                             </span>
                           ) : null}

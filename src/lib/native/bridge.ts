@@ -135,6 +135,19 @@ export async function nativeCapabilities(refresh = false): Promise<NativeCapabil
   }
 }
 
+/** The phone's own dark mode, or null outside the Android app. */
+export async function nativeSystemDark(): Promise<boolean | null> {
+  const bridge = nativeBridge() as unknown as {
+    getSystemTheme?: () => Promise<{ dark?: boolean }>;
+  } | null;
+  if (!bridge?.getSystemTheme) return null;
+  try {
+    return (await bridge.getSystemTheme()).dark === true;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Mirrors the SkillSync theme onto the Android system bars (bar colours +
  * icon contrast). No-op in the browser — the PWA relies on <meta theme-color>.

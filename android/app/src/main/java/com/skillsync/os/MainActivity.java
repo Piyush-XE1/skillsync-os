@@ -117,6 +117,12 @@ public class MainActivity extends BridgeActivity {
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         ThemeController.reapply(this);
+        if (getBridge() != null) {
+            getBridge().eval(
+                    "window.dispatchEvent(new CustomEvent('skillsync:system-theme',{detail:"
+                            + ThemeController.isSystemDark(this) + "}))",
+                    null);
+        }
     }
 
     // public, not protected: BridgeActivity already widens onResume() to public,

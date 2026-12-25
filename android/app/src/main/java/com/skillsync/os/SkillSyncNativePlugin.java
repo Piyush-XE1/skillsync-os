@@ -287,7 +287,7 @@ public class SkillSyncNativePlugin extends Plugin {
 
     /**
      * Sets the Android bar icons ("light" means dark icons on a light page) and
-     * the colour behind the page. Android's own dark mode is never consulted.
+     * the colour behind the page. The web app decides; see getSystemTheme.
      */
     @PluginMethod
     public void setTheme(PluginCall call) {
@@ -298,6 +298,12 @@ public class SkillSyncNativePlugin extends Plugin {
             activity.runOnUiThread(() -> ThemeController.apply(activity, theme, background));
         }
         call.resolve(ok(true));
+    }
+
+    /** The phone's dark mode, for people who chose "Match phone". */
+    @PluginMethod
+    public void getSystemTheme(PluginCall call) {
+        call.resolve(new JSObject().put("dark", ThemeController.isSystemDark(getContext())));
     }
 
     /* ----------------------------- files ----------------------------- */

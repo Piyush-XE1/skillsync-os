@@ -1,6 +1,8 @@
 package com.skillsync.os;
 
 import android.app.Activity;
+import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Build;
 import android.view.View;
@@ -8,6 +10,7 @@ import android.view.Window;
 import android.webkit.WebView;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
@@ -71,8 +74,16 @@ final class ThemeController {
         WindowInsetsControllerCompat controller =
                 WindowCompat.getInsetsController(window, decor);
         controller.setAppearanceLightStatusBars(lightPage);
-        // Every page is light at the bottom; only the launch screen is not.
-        controller.setAppearanceLightNavigationBars(!launching);
+        // The bottom bar always lies over the page, also while Home's header is up.
+        controller.setAppearanceLightNavigationBars(
+                !launching && ColorUtils.calculateLuminance(color) > 0.5);
+    }
+
+    /** The phone's own dark mode; only "Match phone" ever acts on it. */
+    static boolean isSystemDark(Context context) {
+        int night = context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return night == Configuration.UI_MODE_NIGHT_YES;
     }
 
     /**
