@@ -24,7 +24,7 @@ import { toast } from "sonner";
 import { Card, Chip, ProgressBar } from "@/components/ui/primitives";
 import { EmptyState } from "@/components/common/EmptyState";
 import { SemanticIcon } from "@/components/common/SemanticIcon";
-import { WidgetFrame, type WidgetProps } from "./WidgetFrame";
+import { WidgetFrame, WidgetLink, type WidgetProps } from "./WidgetFrame";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 import { roadmapPct, topicPct } from "@/lib/progress";
 import { todayISO } from "@/lib/date";
@@ -38,6 +38,7 @@ import { fireConfetti } from "@/lib/confetti";
 import { haptics } from "@/lib/haptics";
 import { sound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
+import { areaForPath } from "@/lib/areas";
 import type { AppData, Roadmap, Topic } from "@/lib/schema";
 
 /**
@@ -73,44 +74,33 @@ export function ContinueLearningWidget({ size, ...chrome }: WidgetProps) {
   const done = roadmaps.length > 0 && !next;
 
   return (
-    <WidgetFrame
-      size={size}
-      glow
-      className="border-white/[0.08]"
-      bodyClassName="flex flex-col"
-      {...chrome}
-    >
-      <div className="pointer-events-none absolute inset-0 gradient-mesh opacity-60" aria-hidden />
-      <div
-        className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[var(--primary)]/20 blur-3xl"
-        aria-hidden
-      />
+    <WidgetFrame size={size} area="learn" solid bodyClassName="flex flex-col" {...chrome}>
       <div className="relative flex flex-1 items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          <div className="text-[12px] font-medium text-muted-foreground">
             {done ? "All clear" : "Continue learning"}
           </div>
           {next ? (
             <>
-              <div className="mt-1.5 truncate text-[18px] font-semibold tracking-tight">
+              <div className="mt-1.5 truncate text-[22px] font-extrabold leading-tight tracking-[-0.03em]">
                 {next.topic.title}
               </div>
-              <div className="mt-0.5 text-[12px] text-muted-foreground">
+              <div className="mt-0.5 text-[13px] text-muted-foreground">
                 {next.roadmapTitle} · {next.pct}% done
               </div>
             </>
           ) : (
             <>
-              <div className="mt-1.5 text-[18px] font-semibold tracking-tight">
+              <div className="mt-1.5 text-[22px] font-extrabold leading-tight tracking-[-0.03em]">
                 Every topic is complete.
               </div>
-              <div className="mt-0.5 text-[12.5px] text-muted-foreground">
+              <div className="mt-0.5 text-[13px] text-muted-foreground">
                 Time for a new roadmap — or ship the thing you've been learning for.
               </div>
             </>
           )}
         </div>
-        <span className="glass flex h-12 w-12 shrink-0 items-center justify-center rounded-full">
+        <span className="flex h-12 w-12 bg-surface-2 shrink-0 items-center justify-center rounded-full">
           {done ? (
             <Trophy className="h-5 w-5 text-[var(--warning)]" strokeWidth={1.75} />
           ) : (
@@ -134,7 +124,7 @@ export function ContinueLearningWidget({ size, ...chrome }: WidgetProps) {
             className="gradient-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-[var(--shadow-glow)] transition-transform hover:brightness-110 active:scale-95"
             aria-label={`Open ${next.topic.title}`}
           >
-            <ChevronRight className="h-4.5 w-4.5 text-white" strokeWidth={2.25} />
+            <ChevronRight className="h-5 w-5" strokeWidth={2.25} />
           </Link>
         </div>
       ) : (
@@ -142,7 +132,7 @@ export function ContinueLearningWidget({ size, ...chrome }: WidgetProps) {
           <Link
             to="/learn"
             onClick={() => sound.select()}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3.5 py-2 text-[12.5px] font-medium transition-colors hover:bg-white/[0.08]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-surface-2 px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-foreground/[0.08]"
           >
             Browse roadmaps <ChevronRight className="h-3.5 w-3.5" />
           </Link>
@@ -188,15 +178,9 @@ export function TodayWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Today"
-      icon={<CalendarClock className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/planner"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Planner <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="planner"
+      icon={<CalendarClock className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/planner" label="Open planner" />}
       {...chrome}
     >
       {!hydrated || (todays.length === 0 && overdue.length === 0) ? (
@@ -227,7 +211,7 @@ export function TodayWidget({ size, ...chrome }: WidgetProps) {
                 type="button"
                 onClick={() => complete(t.id)}
                 aria-label={`Mark ${t.title} done`}
-                className="pressable group/check flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-[var(--primary)] hover:bg-[var(--primary)]/15"
+                className="pressable group/check flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:border-[var(--primary)] hover:bg-[var(--primary)]/15"
               >
                 <Check
                   className="h-3.5 w-3.5 text-transparent transition-colors group-hover/check:text-[var(--primary-glow)]"
@@ -283,15 +267,9 @@ export function HabitsWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Operation Rebirth"
-      icon={<Sparkles className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/habits"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Habits <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="habits"
+      icon={<Sparkles className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/habits" label="Open habits" />}
       {...chrome}
     >
       {!hydrated || habits.length === 0 ? (
@@ -308,10 +286,10 @@ export function HabitsWidget({ size, ...chrome }: WidgetProps) {
                 onClick={() => toggle(h.id)}
                 aria-pressed={done}
                 className={cn(
-                  "pressable flex items-center gap-2 rounded-full border px-3 py-2 text-[12.5px] font-medium transition-all active:scale-95",
+                  "pressable flex items-center gap-2 rounded-full border px-3 py-2 text-[13px] font-medium transition-all active:scale-95",
                   done
                     ? "border-[color-mix(in_oklab,var(--primary)_45%,transparent)] bg-[color-mix(in_oklab,var(--primary)_16%,transparent)] text-foreground shadow-[0_10px_26px_-18px_var(--glow)]"
-                    : "border-white/[0.08] bg-white/[0.03] text-muted-foreground",
+                    : "border-border bg-foreground/[0.03] text-muted-foreground",
                 )}
               >
                 <SemanticIcon
@@ -321,7 +299,7 @@ export function HabitsWidget({ size, ...chrome }: WidgetProps) {
                 />
                 {h.title}
                 {streak.current > 0 ? (
-                  <span className="flex items-center gap-0.5 text-[10.5px] text-[var(--warning)]">
+                  <span className="flex items-center gap-0.5 text-[12px] text-[var(--warning)]">
                     <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden>
                       <path d="M12 2c1.5 3.2.4 5-1 6.6C9.4 10.4 8 12 8 14.5A4.5 4.5 0 0 0 12.5 19 4.5 4.5 0 0 0 17 14.5c0-3.6-2.4-5.4-3.4-8.2-.6 1.4-1.2 2.2-2 3 .2-2.6.6-5 .4-7.3Z" />
                     </svg>
@@ -360,29 +338,20 @@ export function WeekReviewWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Week in review"
-      icon={<CalendarRange className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/review"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Full report <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="review"
+      icon={<CalendarRange className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/review" label="Open the full report" />}
       {...chrome}
     >
       <div className="flex items-start gap-4">
         <div className="glass flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl">
-          <SemanticIcon value={review.gradeIcon} className="h-5 w-5 text-primary" />
-          <span className="mt-1 text-[15px] font-semibold leading-none tracking-tight">
-            {hydrated ? review.grade : "—"}
-          </span>
+          <SemanticIcon value={review.gradeIcon} className="h-6 w-6 text-primary" />
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-[13.5px] font-medium leading-snug tracking-tight">
             {hydrated ? review.headline : "Loading…"}
           </div>
-          <div className="mt-1 text-[11.5px] text-muted-foreground">
+          <div className="mt-1 text-[12px] text-muted-foreground">
             Effort score {hydrated ? Math.round(review.score) : "—"} · {review.dayCount} days
           </div>
           <div className="mt-3 flex h-10 items-end gap-1.5" aria-hidden>
@@ -391,11 +360,11 @@ export function WeekReviewWidget({ size, ...chrome }: WidgetProps) {
                 <div
                   className={cn(
                     "w-full rounded-t-[4px] transition-[height] duration-700 ease-[var(--ease-out-soft)]",
-                    d.score > 0 ? "gradient-primary" : "bg-white/[0.07]",
+                    d.score > 0 ? "gradient-primary" : "bg-foreground/[0.07]",
                   )}
                   style={{ height: `${Math.max(6, (d.score / maxScore) * 100)}%` }}
                 />
-                <span className="text-[9px] uppercase text-muted-foreground/70">{d.label}</span>
+                <span className="text-[11px] text-muted-foreground/70">{d.label}</span>
               </div>
             ))}
           </div>
@@ -411,11 +380,7 @@ export function QuoteWidget({ size, ...chrome }: WidgetProps) {
   const today = todayISO();
   const quote = useMemo(() => dailyQuote(today), [today]);
   return (
-    <WidgetFrame size={size} glow {...chrome} className="p-5">
-      <div
-        className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[var(--secondary)]/18 blur-3xl"
-        aria-hidden
-      />
+    <WidgetFrame size={size} {...chrome} className="p-5">
       <div className="relative flex items-start gap-3">
         <QuoteIcon
           className="h-4 w-4 shrink-0 rotate-180 text-[var(--primary)]"
@@ -424,7 +389,7 @@ export function QuoteWidget({ size, ...chrome }: WidgetProps) {
         />
         <div>
           <p className="text-[13.5px] font-medium leading-relaxed tracking-tight">{quote.text}</p>
-          <p className="mt-1.5 text-[11.5px] text-muted-foreground">— {quote.author}</p>
+          <p className="mt-1.5 text-[12px] text-muted-foreground">— {quote.author}</p>
         </div>
       </div>
     </WidgetFrame>
@@ -461,20 +426,13 @@ export function GoalsWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Aims"
-      icon={<Target className="h-3.5 w-3.5" strokeWidth={2} />}
-      className="border-[color-mix(in_oklab,var(--primary)_38%,transparent)] shadow-[var(--shadow-glow)]"
-      action={
-        <Link
-          to="/goals"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Manage <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="goals"
+      icon={<Target className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/goals" label="Open aims" />}
       {...chrome}
     >
       {!hydrated ? (
-        <div className="text-[12.5px] text-muted-foreground">Loading…</div>
+        <div className="text-[13px] text-muted-foreground">Loading…</div>
       ) : goals.length === 0 ? (
         <div>
           <p className="max-w-[46ch] text-[13px] leading-relaxed text-muted-foreground">
@@ -487,7 +445,7 @@ export function GoalsWidget({ size, ...chrome }: WidgetProps) {
                 key={preset.title}
                 type="button"
                 onClick={() => add(preset)}
-                className="pressable flex items-center gap-1.5 rounded-full border border-[color-mix(in_oklab,var(--primary)_35%,transparent)] bg-[color-mix(in_oklab,var(--primary)_10%,transparent)] px-3 py-1.5 text-[12.5px] font-medium transition-colors hover:border-[var(--primary)]"
+                className="pressable flex items-center gap-1.5 rounded-full border border-[color-mix(in_oklab,var(--primary)_35%,transparent)] bg-[color-mix(in_oklab,var(--primary)_10%,transparent)] px-3 py-1.5 text-[13px] font-medium transition-colors hover:border-[var(--primary)]"
               >
                 <SemanticIcon value={preset.icon} className="h-3.5 w-3.5" />
                 <Plus className="h-3 w-3" strokeWidth={2.5} />
@@ -519,7 +477,7 @@ export function GoalsWidget({ size, ...chrome }: WidgetProps) {
                 .filter((g) => g.note)
                 .slice(0, 3)
                 .map((goal) => (
-                  <li key={`${goal.id}-note`} className="text-[11.5px] text-muted-foreground">
+                  <li key={`${goal.id}-note`} className="text-[12px] text-muted-foreground">
                     <SemanticIcon
                       value={goal.emoji}
                       fallback={DEFAULT_GOAL_ICON}
@@ -532,15 +490,13 @@ export function GoalsWidget({ size, ...chrome }: WidgetProps) {
           ) : null}
           {quick.length > 0 ? (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
-                Add
-              </span>
+              <span className="text-[12px] text-muted-foreground/70">Add</span>
               {quick.map((preset) => (
                 <button
                   key={preset.title}
                   type="button"
                   onClick={() => add(preset)}
-                  className="pressable flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 text-[11.5px] text-muted-foreground transition-colors hover:border-[color-mix(in_oklab,var(--primary)_40%,transparent)] hover:text-foreground"
+                  className="pressable flex items-center gap-1 rounded-full border border-transparent bg-surface-2 px-2.5 py-1 text-[12px] text-muted-foreground transition-colors hover:border-[color-mix(in_oklab,var(--primary)_40%,transparent)] hover:text-foreground"
                 >
                   <SemanticIcon value={preset.icon} className="h-3 w-3" />
                   {preset.title}
@@ -576,7 +532,7 @@ export function QuickAccessWidget({ size, ...chrome }: WidgetProps) {
   }, [modules]);
 
   return (
-    <WidgetFrame size={size} title="Quick access" {...chrome}>
+    <WidgetFrame size={size} title="Go to" {...chrome}>
       <div
         className={cn(
           "grid gap-2.5",
@@ -591,12 +547,11 @@ export function QuickAccessWidget({ size, ...chrome }: WidgetProps) {
               haptics.selection();
               sound.select();
             }}
-            className="card-surface pressable flex flex-col items-center gap-2 p-3"
+            data-area={areaForPath(to)}
+            className="block-solid pressable flex min-w-0 flex-col justify-between gap-5 rounded-2xl p-3"
           >
-            <span className="icon-tile h-9 w-9">
-              <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
-            </span>
-            <span className="text-[10.5px] font-medium text-muted-foreground">{label}</span>
+            <Icon className="h-5 w-5" strokeWidth={2} />
+            <span className="truncate text-[12px] font-bold">{label}</span>
           </Link>
         ))}
       </div>
@@ -614,15 +569,9 @@ export function RoadmapsWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Learning progress"
-      icon={<BookOpen className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/learn"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          See all <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="learn"
+      icon={<BookOpen className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/learn" label="Open roadmaps" />}
       {...chrome}
     >
       {!hydrated || roadmaps.length === 0 ? (
@@ -647,7 +596,7 @@ export function RoadmapsWidget({ size, ...chrome }: WidgetProps) {
                     />
                     <span className="truncate text-[13px] font-medium">{r.title}</span>
                   </span>
-                  <span className="shrink-0 text-[12px] text-muted-foreground tabular-nums">
+                  <span className="shrink-0 text-[13px] text-muted-foreground tabular-nums">
                     {pct}%
                   </span>
                 </div>
@@ -674,15 +623,9 @@ export function ProjectsWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Projects"
-      icon={<FolderKanban className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/projects"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          See all <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="projects"
+      icon={<FolderKanban className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/projects" label="Open projects" />}
       {...chrome}
     >
       {!hydrated || active.length === 0 ? (
@@ -713,12 +656,12 @@ export function ProjectsWidget({ size, ...chrome }: WidgetProps) {
                 <Chip tone={p.status === "active" ? "primary" : "success"}>
                   {p.status === "active" ? "In progress" : "Planning"}
                 </Chip>
-                <span className="text-[11px] text-muted-foreground tabular-nums">
+                <span className="text-[12px] text-muted-foreground tabular-nums">
                   {p.progress}%
                 </span>
               </div>
               <div className="truncate text-[14px] font-semibold tracking-tight">{p.title}</div>
-              <div className="line-clamp-2 text-[11.5px] text-muted-foreground">
+              <div className="line-clamp-2 text-[12px] text-muted-foreground">
                 {p.description || "No description"}
               </div>
               <ProgressBar value={p.progress} tone="gradient" />
@@ -743,22 +686,16 @@ export function NotesWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Recent notes"
-      icon={<StickyNote className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/notes"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Open <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="notes"
+      icon={<StickyNote className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/notes" label="Open notes" />}
       {...chrome}
     >
       {!hydrated || recent.length === 0 ? (
         <EmptyState icon={StickyNote} title="No notes yet" hint="Capture ideas as you learn." />
       ) : (
         <Card className="p-0" elevated={false}>
-          <div className="divide-y divide-white/[0.05]">
+          <div className="divide-y divide-foreground/[0.05]">
             {recent.map((n) => (
               <Link
                 key={n.id}
@@ -771,7 +708,7 @@ export function NotesWidget({ size, ...chrome }: WidgetProps) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[13.5px] font-medium">{n.title}</div>
-                  <div className="truncate text-[11.5px] text-muted-foreground">
+                  <div className="truncate text-[12px] text-muted-foreground">
                     {n.body || "Empty"}
                   </div>
                 </div>

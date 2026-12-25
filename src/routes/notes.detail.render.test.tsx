@@ -62,7 +62,7 @@ describe("the notebook reader", () => {
     await act(async () => task?.click());
     expect(useAppStore.getState().notes[0].body).toContain("- [x] Test restore");
 
-    expect(document.body.textContent).toContain("ON THIS PAGE");
+    expect(document.body.textContent).toContain("On this page");
     expect(document.body.textContent).toContain("Export .md");
     expect(document.body.textContent).toContain("Duplicate");
     expect(document.body.textContent).toContain("1 min read");

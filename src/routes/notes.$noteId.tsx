@@ -133,11 +133,11 @@ function NoteDetail() {
         <Link
           to="/notes/$noteId/edit"
           params={{ noteId: note.id }}
-          className="focus-ring gradient-primary ml-auto inline-flex h-11 items-center justify-center gap-2 rounded-[6px] border border-primary px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-primary-foreground"
+          className="focus-ring gradient-primary ml-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-primary px-4 text-[12px] font-semibold text-primary-foreground"
         >
           <Edit3 className="h-4 w-4" />
           Edit
-          <kbd className="hidden border-l border-white/20 pl-2 text-[9px] opacity-70 sm:inline">
+          <kbd className="hidden border-l border-border pl-2 text-[11px] opacity-70 sm:inline">
             E
           </kbd>
         </Link>
@@ -156,7 +156,7 @@ function NoteDetail() {
       <div className="note-reader-shell">
         <header className="note-reader-title-block">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="section-kicker">{note.notebook.toLocaleUpperCase()}</span>
+            <span className="section-kicker">{note.notebook}</span>
             {note.pinned && (
               <span className="note-reader-state">
                 <Pin className="h-3 w-3" /> Pinned
@@ -242,7 +242,7 @@ function NoteDetail() {
           <aside className="note-reader-aside" aria-label="Note navigation and connections">
             {headings.length > 0 && (
               <nav className="note-outline" aria-label="On this page">
-                <p className="section-kicker">ON THIS PAGE</p>
+                <p className="section-kicker">On this page</p>
                 <ol>
                   {headings.map((heading) => (
                     <li
@@ -259,7 +259,7 @@ function NoteDetail() {
             {(connected.length > 0 || backlinks.length > 0) && (
               <section className="note-connections" aria-labelledby="connected-notes-heading">
                 <p id="connected-notes-heading" className="section-kicker">
-                  CONNECTED NOTES
+                  Connected notes
                 </p>
                 <div>
                   {[
@@ -302,7 +302,7 @@ function NoteDetail() {
           </div>
         }
       >
-        <p className="text-[12px] leading-relaxed text-muted-foreground">
+        <p className="text-[13px] leading-relaxed text-muted-foreground">
           “{note.title || "Untitled note"}” and its Markdown content will be removed.
         </p>
       </BottomSheet>

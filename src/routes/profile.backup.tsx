@@ -19,10 +19,10 @@ function BackupPage() {
           <button
             type="button"
             onClick={() => navigate({ to: "/profile" })}
-            className="focus-ring -ml-2 inline-flex min-h-10 items-center gap-2 px-2 text-muted-foreground transition-colors hover:text-foreground"
+            className="page-back-link"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Profile / System
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Profile
           </button>
         }
       />

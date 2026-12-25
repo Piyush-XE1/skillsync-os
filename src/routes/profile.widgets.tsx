@@ -130,25 +130,25 @@ function WidgetsPage() {
 
   return (
     <AppShell>
-      <header className="mb-4 flex items-center gap-3 px-5 pt-1 lg:px-2">
+      <header className="mb-4 flex items-center gap-3 px-3 pt-2 lg:px-0">
         <Link
           to="/profile"
-          className="glass flex h-11 w-11 items-center justify-center rounded-[5px] active:scale-95"
+          className="glass flex h-11 w-11 items-center justify-center rounded-md active:scale-95"
           aria-label="Back"
         >
           <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
         </Link>
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <div className="text-[11px] text-muted-foreground">
             Android · {HOME_WIDGETS.length} launcher widgets
           </div>
-          <h1 className="font-editorial truncate text-[26px] font-normal leading-tight tracking-[-0.03em]">
+          <h1 className="font-editorial truncate text-[26px] font-extrabold leading-tight tracking-[-0.04em]">
             Home screen
           </h1>
         </div>
       </header>
 
-      <div className="space-y-4 px-5 pb-24 lg:px-2">
+      <div className="space-y-4 px-3 pb-24 lg:px-0">
         <div className="rounded-[18px] border border-[color-mix(in_oklab,var(--primary)_24%,transparent)] bg-[color-mix(in_oklab,var(--primary)_6%,var(--surface))] px-4 py-3.5">
           <p className="text-[12.5px] leading-relaxed text-muted-foreground">
             These are real Android launcher widgets — they sit next to your other apps, not inside
@@ -164,7 +164,7 @@ function WidgetsPage() {
 
         {!native ? (
           <Card className="flex items-start gap-3 p-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/[0.04]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-foreground/[0.04]">
               <Smartphone className="h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.75} />
             </span>
             <div className="min-w-0 flex-1">
@@ -194,7 +194,7 @@ function WidgetsPage() {
                 type="button"
                 onClick={handleSync}
                 disabled={syncing}
-                className="pressable flex h-10 items-center gap-2 rounded-full border border-border-strong bg-white/[0.03] px-3.5 text-[12px] font-medium disabled:opacity-50"
+                className="pressable flex h-10 items-center gap-2 rounded-full border border-transparent bg-surface-2 bg-foreground/[0.03] px-3.5 text-[12px] font-medium disabled:opacity-50"
               >
                 <RefreshCw
                   className={"h-3.5 w-3.5 " + (syncing ? "animate-spin" : "")}
@@ -215,7 +215,7 @@ function WidgetsPage() {
               return (
                 <Card key={widget.type} className="flex flex-col gap-3 p-4">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/[0.04]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-foreground/[0.04]">
                       <Icon className="h-[18px] w-[18px] text-primary" strokeWidth={1.75} />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -313,13 +313,11 @@ function WidgetPreview({
 }) {
   if (type === "sticky_note") {
     return (
-      <div className="pointer-events-none select-none rounded-[8px] border border-[#d8cbb2] bg-[#f1e8d6] p-3 shadow-[0_6px_18px_rgba(0,0,0,0.28)]">
+      <div className="pointer-events-none select-none rounded-2xl border border-[#d8cbb2] bg-[#f1e8d6] p-3 shadow-[0_6px_18px_rgba(0,0,0,0.28)]">
         <div className="mx-auto h-1 w-10 rounded-full bg-[#d9c9a8]" />
         <div className="mt-2 flex items-center justify-between border-b border-[#d8cbb2]/70 pb-1.5">
-          <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[#6f6250]">
-            Note
-          </span>
-          <span className="text-[8px] uppercase tracking-[0.1em] text-[#8d7f69]">Edit ✎</span>
+          <span className="text-[8px] font-semibold text-[#6f6250]">Note</span>
+          <span className="text-[8px] text-[#8d7f69]">Edit ✎</span>
         </div>
         <p className="mt-2 font-serif text-[12px] italic leading-snug text-[#3b342c]">
           Tap the note to write something worth remembering.
@@ -331,11 +329,9 @@ function WidgetPreview({
   if (type === "expense_logger") {
     return (
       <div className="pointer-events-none flex select-none items-center gap-3">
-        <div className="flex h-14 w-14 flex-col items-center justify-center rounded-[10px] border border-[#C29F62]/40 bg-[#101014] shadow-[0_6px_18px_rgba(0,0,0,0.3)]">
+        <div className="flex h-14 w-14 flex-col items-center justify-center rounded-2xl border border-[#C29F62]/40 bg-[#101014] shadow-[0_6px_18px_rgba(0,0,0,0.3)]">
           <span className="font-editorial text-[24px] leading-none text-[#C29F62]">+</span>
-          <span className="mt-0.5 text-[7px] uppercase tracking-[0.14em] text-[#a5a09a]">
-            Spend
-          </span>
+          <span className="mt-0.5 text-[7px] text-[#a5a09a]">Spend</span>
         </div>
         <p className="text-[11px] leading-relaxed text-muted-foreground">
           One tap opens every expense field — title, amount, date, description, tags and type.
@@ -348,9 +344,9 @@ function WidgetPreview({
   const done = snapshot?.today.habitsDone ?? 0;
   const total = snapshot?.today.habitsTotal ?? 0;
   return (
-    <div className="pointer-events-none select-none rounded-[10px] border border-white/[0.08] bg-black/45 p-2.5">
+    <div className="pointer-events-none select-none rounded-2xl border border-border bg-black/45 p-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-[8px] uppercase tracking-[0.16em] text-primary">Today</span>
+        <span className="text-[8px] text-primary">Today</span>
         <span className="text-[8px] text-muted-foreground">
           {done} of {total}
         </span>
@@ -362,14 +358,14 @@ function WidgetPreview({
         ).map((entry) => (
           <div
             key={entry.id}
-            className="flex items-center gap-2 rounded-md bg-white/[0.035] px-2 py-1"
+            className="flex items-center gap-2 rounded-md bg-foreground/[0.035] px-2 py-1"
           >
             <span
               className={
-                "flex h-3.5 w-3.5 items-center justify-center rounded-[3px] border text-[8px] " +
+                "flex h-3.5 w-3.5 items-center justify-center rounded-md border text-[8px] " +
                 (entry.done
                   ? "border-[#4ADE80] bg-[#4ADE80]/20 text-[#4ADE80]"
-                  : "border-white/20 text-transparent")
+                  : "border-border text-transparent")
               }
             >
               ✓

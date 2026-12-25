@@ -118,9 +118,7 @@ export function SemanticIconPicker({
 
   return (
     <fieldset className={cn("space-y-2", className)}>
-      <legend className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </legend>
+      <legend className="text-[12px] font-semibold text-muted-foreground">{label}</legend>
       <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-9" role="radiogroup" aria-label={label}>
         {SEMANTIC_ICON_OPTIONS.map((option) => {
           const selected = option.key === active;

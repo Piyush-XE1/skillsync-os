@@ -99,12 +99,12 @@ export function DataSafetyNotice() {
       role="alert"
       className="fixed inset-x-0 top-0 z-[90] flex justify-center px-3 pt-[max(env(safe-area-inset-top),8px)]"
     >
-      <div className="w-full max-w-lg rounded-xl border border-border-strong bg-surface p-4 shadow-[var(--shadow-float)]">
+      <div className="w-full max-w-lg rounded-xl border border-transparent bg-surface-2 bg-surface p-4 shadow-[var(--shadow-float)]">
         <div className="flex items-start gap-3">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning)]" />
           <div className="min-w-0 flex-1">
             <p className="text-[13.5px] font-medium text-foreground">{copy.title}</p>
-            <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{copy.body}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{copy.body}</p>
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export function DataSafetyNotice() {
                 <Link
                   to="/profile/backup"
                   onClick={() => setHidden(current)}
-                  className="focus-ring inline-flex h-11 items-center rounded-lg border border-border-strong px-3 text-[12px] font-medium text-foreground"
+                  className="focus-ring inline-flex h-11 items-center rounded-lg border border-transparent bg-surface-2 px-3 text-[13px] font-medium text-foreground"
                 >
                   Open backups
                 </Link>

@@ -782,8 +782,8 @@ export function DragHandle({
       {...props}
       className={cn(
         "flex h-8 w-6 shrink-0 touch-none cursor-grab items-center justify-center rounded-lg text-muted-foreground/45 transition-colors",
-        "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.06] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
-        active && "cursor-grabbing bg-white/[0.08] text-foreground",
+        "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[0.06] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
+        active && "cursor-grabbing bg-foreground/[0.08] text-foreground",
         className,
       )}
     >

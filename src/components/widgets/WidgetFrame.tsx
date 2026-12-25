@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Maximize2, Minimize2, X } from "lucide-react";
+import { Link, type LinkProps } from "@tanstack/react-router";
+import { ArrowUpRight, Maximize2, Minimize2, X } from "lucide-react";
 import { Card } from "@/components/ui/primitives";
 import { DragHandle, type HandleProps } from "@/components/common/DragSortList";
 import { WIDGET_SPAN_CLASS, type WidgetSize } from "@/lib/widgets";
@@ -37,8 +38,10 @@ export type WidgetFrameProps = {
   };
   onHide?: () => void;
   onResize?: () => void;
-  /** Optional brass registration line at the card edge. */
-  glow?: boolean;
+  /** Section whose colour this widget uses. */
+  area?: string;
+  /** Fill the whole tile with that colour. */
+  solid?: boolean;
 };
 
 export function WidgetFrame({
@@ -57,7 +60,8 @@ export function WidgetFrame({
   rowProps,
   onHide,
   onResize,
-  glow = false,
+  area,
+  solid = false,
 }: WidgetFrameProps) {
   const wide = size !== "tile";
   return (
@@ -75,11 +79,12 @@ export function WidgetFrame({
       )}
     >
       <Card
+        data-area={area}
         className={cn(
           "group/widget relative flex h-full flex-col overflow-hidden p-4",
           "transition-[border-color,transform] duration-300 ease-[var(--ease-out-soft)]",
           "motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px",
-          "[@media(hover:hover)_and_(pointer:fine)]:hover:border-[color-mix(in_oklab,var(--primary)_34%,var(--border))]",
+          solid && "block-solid",
           dragging &&
             "border-[color-mix(in_oklab,var(--primary)_45%,transparent)] shadow-[0_30px_60px_-26px_oklch(0_0_0/0.95)] ring-1 ring-[color-mix(in_oklab,var(--primary)_35%,transparent)]",
           customizing &&
@@ -88,24 +93,13 @@ export function WidgetFrame({
           className,
         )}
       >
-        {glow ? (
-          <div
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute right-0 top-0 h-px w-16 bg-primary transition-opacity duration-300",
-              dragging ? "opacity-100" : "opacity-55",
-            )}
-          />
-        ) : null}
-
         {title || customizing ? (
           <div className="relative mb-3 flex items-center gap-2">
-            {icon ? <span className="shrink-0 text-muted-foreground">{icon}</span> : null}
+            {icon && (wide || (!action && !customizing)) ? (
+              <span className="shrink-0 text-primary">{icon}</span>
+            ) : null}
             {title ? (
-              <h3 className="font-numerical min-w-0 flex-1 truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                <span className="mr-2 text-primary" aria-hidden="true">
-                  •
-                </span>
+              <h3 className="min-w-0 flex-1 truncate text-[14px] font-bold tracking-[-0.01em] text-foreground">
                 {title}
               </h3>
             ) : (
@@ -127,7 +121,7 @@ export function WidgetFrame({
                       wide ? `Make ${title ?? "widget"} smaller` : `Make ${title ?? "widget"} wider`
                     }
                     title={wide ? "Smaller" : "Wider"}
-                    className="pressable flex h-7 w-7 items-center justify-center border border-border bg-surface-2 text-muted-foreground transition-colors hover:text-foreground"
+                    className="pressable flex h-7 w-7 items-center justify-center rounded-md bg-surface-2 text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {wide ? (
                       <Minimize2 className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -146,7 +140,7 @@ export function WidgetFrame({
                     }}
                     aria-label={`Remove ${title ?? "widget"} from the dashboard`}
                     title="Remove"
-                    className="pressable flex h-7 w-7 items-center justify-center border border-border bg-surface-2 text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
+                    className="pressable flex h-7 w-7 items-center justify-center rounded-md bg-surface-2 text-muted-foreground transition-colors hover:border-danger/40 hover:text-danger"
                   >
                     <X className="h-3.5 w-3.5" strokeWidth={1.75} />
                   </button>
@@ -160,6 +154,19 @@ export function WidgetFrame({
         <div className={cn("relative min-w-0 flex-1", bodyClassName)}>{children}</div>
       </Card>
     </div>
+  );
+}
+
+/** The corner arrow that opens a widget's section. */
+export function WidgetLink({ to, label }: { to: LinkProps["to"]; label: string }) {
+  return (
+    <Link
+      to={to}
+      aria-label={label}
+      className="focus-ring relative -mr-1 -mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-surface-2 text-foreground transition-colors after:absolute after:-inset-1.5 hover:bg-border"
+    >
+      <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
+    </Link>
   );
 }
 
@@ -177,13 +184,17 @@ export function StatValue({
 }) {
   return (
     <div className={cn("min-w-0", className)}>
-      <div className="flex items-baseline gap-1.5">
-        <span className="font-numerical truncate text-[30px] font-medium leading-none tracking-[-0.055em] text-foreground">
+      <div className="flex min-w-0 items-baseline gap-1.5">
+        <span className="truncate text-[40px] font-extrabold leading-none tracking-[-0.05em] text-foreground">
           {value}
         </span>
-        {unit ? <span className="font-editorial text-[14px] text-primary">{unit}</span> : null}
+        {unit ? (
+          <span className="text-[14px] font-semibold text-muted-foreground">{unit}</span>
+        ) : null}
       </div>
-      {footnote ? <div className="mt-2.5 text-[11px] text-muted-foreground">{footnote}</div> : null}
+      {footnote ? (
+        <div className="mt-2 text-[13px] font-medium text-muted-foreground">{footnote}</div>
+      ) : null}
     </div>
   );
 }

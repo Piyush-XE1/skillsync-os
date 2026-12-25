@@ -3,12 +3,12 @@ import { useAppStore } from "@/store/useAppStore";
 import { nativeSetTheme } from "@/lib/native/bridge";
 import { shouldUseBatterySaver } from "@/lib/graphics-quality";
 
-/** Monograph Noir is the only application appearance. */
+/** The app has one dark appearance; colour comes from the current area. */
 export type ThemeMode = "dark";
 export type ResolvedTheme = ThemeMode;
 
 const APPEARANCE_KEY = "skillsync:data:v1";
-const THEME_COLOR = "#08080A";
+const THEME_COLOR = "#111113";
 
 /**
  * Runs before first paint. It applies the fixed palette synchronously and reads

@@ -7,6 +7,7 @@ import { useSoundPreferences } from "@/hooks/use-sound";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { useDemoRecovery } from "@/hooks/use-demo-recovery";
 import { DemoBanner } from "./DemoBanner";
+import { SkillSyncLogo } from "@/components/brand/SkillSyncLogo";
 
 /**
  * Responsive application shell.
@@ -27,8 +28,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <DemoBanner />
       <SideNav />
       <div className="flex min-w-0 flex-1 flex-col">
-        <main className="animate-float-in flex-1 pb-32 pt-[max(env(safe-area-inset-top),24px)] lg:pb-16 lg:pt-8">
-          <div className="editorial-frame mx-auto w-full max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg lg:px-4 xl:max-w-screen-xl xl:px-8 2xl:max-w-screen-2xl">
+        <main className="animate-float-in flex-1 pb-32 pt-[max(env(safe-area-inset-top),12px)] lg:pb-16 lg:pt-8">
+          <div className="mx-auto w-full max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg lg:px-6 xl:max-w-screen-xl">
             {children}
           </div>
         </main>
@@ -81,18 +82,9 @@ function ScrollProgress() {
 
 export function AppFooter() {
   return (
-    <footer className="mt-16 px-6 pb-4 text-center">
-      <div className="mx-auto mb-5 h-px w-12 bg-primary/60" />
-      <div className="text-foreground/90">
-        <span className="text-[14px] font-semibold tracking-[-0.02em]">Skill</span>
-        <span className="font-editorial text-[18px] italic text-primary-glow">Sync</span>
-        <span className="font-numerical ml-1 text-[8px] uppercase tracking-[0.15em] text-muted-foreground">
-          OS / by Piyush
-        </span>
-      </div>
-      <div className="font-numerical mt-1.5 text-[8px] uppercase tracking-[0.18em] text-muted-foreground">
-        Made for the long game
-      </div>
+    <footer className="mt-14 flex flex-col items-center gap-2 px-6 pb-4 text-center text-[13px] text-muted-foreground">
+      <SkillSyncLogo size={28} />
+      <span>SkillSync OS, by Piyush</span>
     </footer>
   );
 }
@@ -114,30 +106,22 @@ export function PageHeader({
   hero?: ReactNode;
 }) {
   return (
-    <header
-      className={cn(
-        "page-masthead mb-8 px-5 pb-7 pt-2 sm:px-6 lg:mb-10 lg:px-2 lg:pb-9 lg:pt-4",
-        sticky && "sticky top-0 z-50 bg-background/95 py-5 lg:static lg:bg-transparent",
-      )}
-    >
-      <div className="flex items-start justify-between gap-4 sm:gap-8">
-        <div className="min-w-0 flex-1">
-          {eyebrow ? (
-            <div className="editorial-kicker mb-4 flex items-center gap-3">
-              <span aria-hidden className="h-px w-6 bg-primary sm:w-9" />
-              <span className="min-w-0">{eyebrow}</span>
-            </div>
-          ) : null}
-          <h1 className="editorial-page-title text-foreground">{title}</h1>
-          {subtitle ? (
-            <p className="mt-4 max-w-[62ch] text-fluid-body leading-[1.7] text-muted-foreground">
-              {subtitle}
-            </p>
-          ) : null}
+    <header className={cn("mb-6 px-3 lg:mb-8 lg:px-0", sticky && "sticky top-2 z-50 lg:static")}>
+      <div className="block-solid rounded-[28px] p-5 lg:p-8">
+        {eyebrow ? <div className="editorial-kicker mb-3">{eyebrow}</div> : null}
+        <div className="flex items-end justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <h1 className="editorial-page-title">{title}</h1>
+            {subtitle ? (
+              <p className="mt-3 max-w-[52ch] text-[14px] font-medium leading-relaxed text-muted-foreground lg:text-[15px]">
+                {subtitle}
+              </p>
+            ) : null}
+          </div>
+          {right ? <div className="shrink-0 self-start">{right}</div> : null}
         </div>
-        {right ? <div className="shrink-0 pt-0.5 sm:pt-1">{right}</div> : null}
+        {hero ? <div className="mt-6">{hero}</div> : null}
       </div>
-      {hero ? <div className="mt-6">{hero}</div> : null}
     </header>
   );
 }

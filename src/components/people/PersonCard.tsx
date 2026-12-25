@@ -33,13 +33,11 @@ export function PersonCard({
     <Card className="p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="font-editorial truncate text-[21px] font-normal leading-tight tracking-[-0.03em] text-foreground">
+          <h3 className="font-editorial truncate text-[21px] leading-tight tracking-[-0.03em] text-foreground">
             {person.name}
           </h3>
           {meta.length > 0 ? (
-            <p className="font-numerical mt-1.5 text-[9px] uppercase tracking-[0.09em] text-primary">
-              {meta.join(" · ")}
-            </p>
+            <p className="font-numerical mt-1.5 text-[11px] text-primary">{meta.join(" · ")}</p>
           ) : null}
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -68,7 +66,7 @@ export function PersonCard({
           {person.tags.map((tag) => (
             <span
               key={tag}
-              className="font-numerical rounded-[4px] border border-primary/30 bg-[color-mix(in_oklab,var(--primary)_8%,var(--surface))] px-2 py-1 text-[8.5px] uppercase tracking-[0.07em] text-primary-glow"
+              className="font-numerical rounded-md border border-primary/30 bg-[color-mix(in_oklab,var(--primary)_8%,var(--surface))] px-2 py-1 text-[11px] text-primary-glow"
             >
               {tag}
             </span>
@@ -77,27 +75,23 @@ export function PersonCard({
       ) : null}
 
       {learned ? (
-        <div className="mt-4 border-l-2 border-primary bg-[color-mix(in_oklab,var(--primary)_6%,var(--surface))] px-3 py-2.5">
-          <div className="font-numerical text-[8.5px] uppercase tracking-[0.12em] text-muted-foreground">
-            What I learned
-          </div>
+        <div className="mt-4 rounded-xl bg-surface-2 px-4 py-3">
+          <div className="font-numerical text-[11px] text-muted-foreground">What I learned</div>
           <p className="font-editorial mt-1 text-[15px] leading-snug text-foreground">{learned}</p>
         </div>
       ) : null}
 
       {details.length > 0 ? (
         <details className="group mt-4 border-t border-border pt-3">
-          <summary className="font-numerical flex cursor-pointer list-none items-center justify-between text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+          <summary className="font-numerical flex cursor-pointer list-none items-center justify-between text-[11px] text-muted-foreground">
             <span>More from this encounter</span>
             <span className="transition-transform group-open:rotate-90">›</span>
           </summary>
           <dl className="mt-3 space-y-3">
             {details.map((field) => (
               <div key={field.key}>
-                <dt className="font-numerical text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
-                  {field.label}
-                </dt>
-                <dd className="mt-1 whitespace-pre-wrap text-[12.5px] leading-relaxed text-foreground/85">
+                <dt className="font-numerical text-[11px] text-muted-foreground">{field.label}</dt>
+                <dd className="mt-1 whitespace-pre-wrap text-[13px] leading-relaxed text-foreground/85">
                   {field.value}
                 </dd>
               </div>

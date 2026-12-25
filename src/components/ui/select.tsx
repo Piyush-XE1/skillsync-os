@@ -137,7 +137,7 @@ export function SelectTrigger({
       disabled={disabled}
       onClick={() => setOpen(!open)}
       className={cn(
-        "flex h-10 min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 text-[13px] text-foreground outline-none transition-colors focus:border-[color-mix(in_oklab,var(--primary)_45%,transparent)] disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 min-w-0 items-center justify-between gap-2 rounded-xl border border-transparent bg-surface-2 px-3 text-[13px] text-foreground outline-none transition-colors focus:border-[color-mix(in_oklab,var(--primary)_45%,transparent)] disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
     >
@@ -179,7 +179,7 @@ export function SelectContent({
     <div
       role="listbox"
       className={cn(
-        "absolute left-0 right-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-white/[0.08] bg-[oklch(0.17_0.01_270/0.97)] p-1 shadow-xl backdrop-blur-xl",
+        "absolute left-0 right-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-border bg-[oklch(0.17_0.01_270/0.97)] p-1 shadow-xl backdrop-blur-xl",
         className,
       )}
     >
@@ -214,7 +214,7 @@ export function SelectItem({
       disabled={disabled}
       onClick={() => setValue(value)}
       className={cn(
-        "flex w-full items-center rounded-lg px-2.5 py-2 text-left text-[13px] text-foreground transition-colors hover:bg-white/[0.06] disabled:pointer-events-none disabled:opacity-50",
+        "flex w-full items-center rounded-lg px-2.5 py-2 text-left text-[13px] text-foreground transition-colors hover:bg-foreground/[0.06] disabled:pointer-events-none disabled:opacity-50",
         selected === value && "text-[color-mix(in_oklab,var(--primary-glow)_88%,white)]",
         className,
       )}

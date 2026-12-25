@@ -166,12 +166,11 @@ function LearnPage() {
   return (
     <AppShell>
       <PageHeader
-        eyebrow="Roadmaps"
-        title="Learn."
+        title="Learn"
         subtitle="Curated paths built for depth, not noise."
         right={<PrimaryAction label="New Roadmap" onClick={() => setFabOpen(true)} />}
       />
-      <div className="auto-grid px-5 pb-28 lg:px-2">
+      <div className="auto-grid px-3 pb-28 lg:px-0">
         {!hydrated ? <div className="text-muted-foreground">Loading…</div> : null}
         {hydrated &&
           roadmaps.map((r) => {
@@ -191,20 +190,14 @@ function LearnPage() {
                 className="block h-full w-full cursor-pointer text-left"
                 aria-label={`Open ${r.title} roadmap`}
               >
-                <Card className="relative h-full overflow-hidden border-white/[0.08] p-5">
-                  <div
-                    className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-30 blur-3xl"
-                    style={{
-                      background: `radial-gradient(circle, ${r.color}, transparent 70%)`,
-                    }}
-                  />
+                <Card className="relative h-full overflow-hidden p-5">
                   <div className="relative">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <div
                           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
                           style={{
-                            background: `linear-gradient(135deg, ${r.color}, #2563eb)`,
+                            background: r.color,
                             boxShadow: `0 10px 30px -10px ${r.color}80`,
                           }}
                         >
@@ -212,7 +205,7 @@ function LearnPage() {
                         </div>
                         <div>
                           <div className="text-[16px] font-semibold tracking-tight">{r.title}</div>
-                          <div className="text-[12px] text-muted-foreground">
+                          <div className="text-[13px] text-muted-foreground">
                             {r.subtitle || `${r.phases.length} phases`}
                           </div>
                         </div>
@@ -220,8 +213,8 @@ function LearnPage() {
                       <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
                     </div>
 
-                    <div className="mt-4 rounded-xl border border-white/[0.05] bg-white/[0.015] p-3">
-                      <div className="flex items-center justify-between text-[12px] text-muted-foreground">
+                    <div className="mt-4 rounded-xl border border-transparent bg-surface-2 p-3">
+                      <div className="flex items-center justify-between text-[13px] text-muted-foreground">
                         <span>Course</span>
                         <span className="text-foreground/80">{hydrated ? `${pct}%` : "— %"}</span>
                       </div>
@@ -295,7 +288,7 @@ function LearnPage() {
       {/* Create roadmap */}
       <BottomSheet open={createOpen} onClose={() => setCreateOpen(false)} title="Create roadmap">
         <div className="space-y-3">
-          <label className="block text-[12px] text-muted-foreground">Title</label>
+          <label className="block text-[13px] text-muted-foreground">Title</label>
           <TextField
             autoFocus
             value={title}
@@ -323,7 +316,7 @@ function LearnPage() {
           <button
             type="button"
             onClick={resetImport}
-            className="flex-1 rounded-xl border border-white/[0.08] py-2.5 text-[13.5px] font-medium active:scale-[0.97]"
+            className="flex-1 rounded-xl border border-border py-2.5 text-[13.5px] font-medium active:scale-[0.97]"
           >
             Cancel
           </button>
@@ -332,7 +325,7 @@ function LearnPage() {
           </ActionButton>
         </div>
         {pending && pending.length > 1 ? (
-          <p className="mt-3 text-center text-[11px] text-muted-foreground">
+          <p className="mt-3 text-center text-[12px] text-muted-foreground">
             Roadmap {pendingIdx + 1} of {pending.length}
           </p>
         ) : null}
@@ -348,7 +341,7 @@ function LearnPage() {
           <div className="space-y-4">
             <div className="flex items-start gap-2.5 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-3">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-              <p className="text-[12.5px] leading-relaxed text-amber-100/90">
+              <p className="text-[13px] leading-relaxed text-amber-100/90">
                 A roadmap titled <span className="font-semibold">"{duplicate.title}"</span> already
                 exists. Choose how to import.
               </p>
@@ -364,7 +357,7 @@ function LearnPage() {
               <button
                 type="button"
                 onClick={resetImport}
-                className="w-full rounded-xl border border-white/[0.08] py-2.5 text-[13.5px] font-medium active:scale-[0.97]"
+                className="w-full rounded-xl border border-border py-2.5 text-[13.5px] font-medium active:scale-[0.97]"
               >
                 Cancel
               </button>
@@ -378,14 +371,14 @@ function LearnPage() {
         <div className="space-y-5">
           <section className="space-y-2">
             <h4 className="text-[13px] font-semibold tracking-tight">Supported file format</h4>
-            <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               Only JSON (<code className="text-foreground/80">.json</code>) files are supported.
             </p>
           </section>
 
           <section className="space-y-2">
             <h4 className="text-[13px] font-semibold tracking-tight">What gets imported</h4>
-            <ul className="space-y-1.5 text-[12.5px] text-muted-foreground">
+            <ul className="space-y-1.5 text-[13px] text-muted-foreground">
               {["Roadmap", "Phases", "Topics", "Subtopics", "Checklist items (optional)"].map(
                 (item) => (
                   <li key={item} className="flex items-center gap-2">
@@ -401,13 +394,13 @@ function LearnPage() {
             <h4 className="text-[13px] font-semibold tracking-tight">
               What SkillSync creates automatically
             </h4>
-            <ul className="space-y-1 text-[12.5px] text-muted-foreground">
+            <ul className="space-y-1 text-[13px] text-muted-foreground">
               <li>• Notes (blank)</li>
               <li>• Resources (blank)</li>
               <li>• Progress &amp; status</li>
               <li>• IDs &amp; internal metadata</li>
             </ul>
-            <p className="text-[11.5px] text-muted-foreground/80">
+            <p className="text-[12px] text-muted-foreground/80">
               These are managed by SkillSync and should not be in the import file.
             </p>
           </section>
@@ -416,10 +409,10 @@ function LearnPage() {
             <h4 className="text-[13px] font-semibold tracking-tight">
               Official SkillSync JSON schema
             </h4>
-            <pre className="max-h-[280px] overflow-auto rounded-xl border border-white/[0.08] bg-black/40 p-3 text-[11px] leading-relaxed text-foreground/80">
+            <pre className="max-h-[280px] overflow-auto rounded-xl border border-border bg-black/40 p-3 text-[12px] leading-relaxed text-foreground/80">
               <code>{SCHEMA_EXAMPLE}</code>
             </pre>
-            <p className="text-[11.5px] text-muted-foreground/80">
+            <p className="text-[12px] text-muted-foreground/80">
               Unknown fields are ignored. Missing optional fields are fine.
             </p>
           </section>
@@ -454,14 +447,14 @@ function FabRow({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-left transition-all active:scale-[0.98]"
+      className="flex w-full items-center gap-3 rounded-2xl border border-transparent bg-surface-2 p-3.5 text-left transition-all active:scale-[0.98]"
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl gradient-primary text-white">
         {icon}
       </div>
       <div className="min-w-0 flex-1">
         <div className="text-[14px] font-semibold tracking-tight">{title}</div>
-        <div className="truncate text-[12px] text-muted-foreground">{desc}</div>
+        <div className="truncate text-[13px] text-muted-foreground">{desc}</div>
       </div>
       <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
     </button>
@@ -475,7 +468,7 @@ function ImportPreview({ item }: { item: RoadmapImportItem }) {
       <div>
         <div className="text-[16px] font-semibold tracking-tight">{item.title}</div>
         {item.description ? (
-          <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
+          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
             {item.description}
           </p>
         ) : null}
@@ -490,7 +483,7 @@ function ImportPreview({ item }: { item: RoadmapImportItem }) {
         />
       </div>
       {c.checklists > 0 ? (
-        <p className="text-[11.5px] text-muted-foreground">
+        <p className="text-[12px] text-muted-foreground">
           Includes {c.checklists} checklist item{c.checklists === 1 ? "" : "s"}.
         </p>
       ) : null}
@@ -500,8 +493,8 @@ function ImportPreview({ item }: { item: RoadmapImportItem }) {
 
 function StatTile({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+    <div className="rounded-xl border border-transparent bg-surface-2 p-3">
+      <div className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
         {icon}
         {label}
       </div>

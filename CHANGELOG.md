@@ -4,6 +4,15 @@ All notable changes to SkillSync OS are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **New look across the whole app.** Each area has its own colour (focus,
+  habits, money, code…), used for its dashboard tile, page header and buttons.
+  One typeface replaces three, small capitals and gold accents are gone, and
+  text is larger.
+- The bottom bar shows Home, your first three modules and "All", which opens
+  every section as a coloured tile.
+
 ### Fixed
 
 - One damaged record no longer discards its whole module. Valid records are

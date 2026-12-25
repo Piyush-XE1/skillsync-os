@@ -100,7 +100,7 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
     <>
       <Card className="backup-destination-card space-y-5 p-5" elevated>
         <div className="flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.025] text-foreground">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-transparent bg-surface-2 text-foreground">
             {connected ? (
               <Cloud className="h-5 w-5" strokeWidth={1.65} />
             ) : (
@@ -108,8 +108,7 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
             )}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="section-kicker">02 / CLOUD</p>
-            <h2 className="mt-1 font-display text-xl leading-tight">
+            <h2 className="flex min-h-11 items-center text-xl font-bold leading-tight tracking-[-0.025em]">
               Backup sync with Google Drive
             </h2>
           </div>
@@ -127,21 +126,18 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
           )}
         </div>
 
-        <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+        <p className="text-[13px] leading-relaxed text-muted-foreground">
           Keep an encrypted, restorable copy in a dedicated SkillSync Backups folder in your Google
           Drive.
         </p>
 
         {connected ? (
           <>
-            <div className="flex items-start gap-2.5 border-y border-white/[0.07] py-3">
-              <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300"
-                strokeWidth={1.8}
-              />
+            <div className="flex items-start gap-2.5 border-y border-border py-3">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" strokeWidth={1.8} />
               <div className="min-w-0 flex-1">
-                <p className="text-[12px] font-medium text-foreground">Google Drive connected</p>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted-foreground">
+                <p className="text-[13px] font-medium text-foreground">Google Drive connected</p>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
                   {status?.lastSyncAt
                     ? `Last synced ${formatRelative(status.lastSyncAt)}`
                     : "Ready for the first sync"}
@@ -178,8 +174,8 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
 
             <div className="flex items-start gap-3 pt-1">
               <div className="min-w-0 flex-1">
-                <p className="text-[12px] font-medium">Keep new backups synced</p>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted-foreground">
+                <p className="text-[13px] font-medium">Keep new backups synced</p>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
                   Upload an encrypted Drive copy whenever SkillSync creates a new backup.
                 </p>
               </div>
@@ -194,10 +190,10 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
               />
             </div>
 
-            <div className="flex items-start gap-3 border-t border-white/[0.07] pt-3">
+            <div className="flex items-start gap-3 border-t border-border pt-3">
               <div className="min-w-0 flex-1">
-                <p className="text-[12px] font-medium">Backup password</p>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted-foreground">
+                <p className="text-[13px] font-medium">Backup password</p>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
                   {hasPassword
                     ? "Set on this device. You need it to restore on another one."
                     : "Required before anything is uploaded."}
@@ -217,7 +213,7 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
           </>
         ) : (
           <>
-            <div className="border-y border-white/[0.07] py-3 text-[11.5px] leading-relaxed text-muted-foreground">
+            <div className="border-y border-border py-3 text-[12px] leading-relaxed text-muted-foreground">
               Sign in through Google. SkillSync requests access only to files it creates and never
               receives your Google password.
             </div>
@@ -236,7 +232,7 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
         )}
 
         {cloud.error && (
-          <p role="alert" className="text-[11px] leading-relaxed text-[var(--danger)]">
+          <p role="alert" className="text-[12px] leading-relaxed text-[var(--danger)]">
             {cloud.error}
           </p>
         )}
@@ -286,13 +282,13 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
       >
         <div className="space-y-3 pb-2">
           {cloudBusy && (
-            <div className="flex min-h-12 items-center gap-2 text-[12.5px] text-muted-foreground">
+            <div className="flex min-h-12 items-center gap-2 text-[13px] text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" /> Loading your Drive backups…
             </div>
           )}
 
           {!cloudBusy && items.length === 0 && (
-            <div className="border border-white/[0.07] px-3 py-4 text-[12px] leading-relaxed text-muted-foreground">
+            <div className="border border-border px-3 py-4 text-[13px] leading-relaxed text-muted-foreground">
               No SkillSync backups are in Google Drive yet. Close this panel and choose Sync now.
             </div>
           )}
@@ -300,11 +296,11 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex flex-wrap items-center gap-2.5 border-b border-white/[0.07] py-3 last:border-0"
+              className="flex flex-wrap items-center gap-2.5 border-b border-border py-3 last:border-0"
             >
               <div className="min-w-0 flex-1 basis-40">
-                <p className="truncate text-[12.5px] font-medium">{item.name}</p>
-                <p className="mt-0.5 text-[10.5px] text-muted-foreground">
+                <p className="truncate text-[13px] font-medium">{item.name}</p>
+                <p className="mt-0.5 text-[12px] text-muted-foreground">
                   {item.updatedAt ? formatRelative(item.updatedAt) : "Unknown date"} ·{" "}
                   {formatBytes(item.sizeBytes)}
                 </p>
@@ -400,13 +396,13 @@ function BackupPasswordSheet({
           />
         </div>
         {(tooShort || mismatch) && (
-          <p role="alert" className="text-[11px] text-[var(--danger)]">
+          <p role="alert" className="text-[12px] text-[var(--danger)]">
             {tooShort
               ? `Use at least ${MIN_PASSWORD} characters.`
               : "The two passwords do not match."}
           </p>
         )}
-        <p className="text-[11.5px] leading-relaxed text-muted-foreground">
+        <p className="text-[12px] leading-relaxed text-muted-foreground">
           Write it down. Without it these backups cannot be opened, and nobody can reset it.
           {changing && " Copies already in Drive still need the old password."}
         </p>
@@ -512,26 +508,26 @@ function GoogleSetupSheet({
             autoComplete="off"
             spellCheck={false}
           />
-          <p className="text-[10.5px] leading-relaxed text-muted-foreground">
+          <p className="text-[12px] leading-relaxed text-muted-foreground">
             Stored only on this device. No client secret is required.
           </p>
         </div>
 
-        <div className="flex items-start gap-3 border-y border-white/[0.07] py-3">
+        <div className="flex items-start gap-3 border-y border-border py-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-medium">Keep new backups synced</p>
-            <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] font-medium">Keep new backups synced</p>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
               Send new encrypted copies to Drive after they are created.
             </p>
           </div>
           <Toggle on={keepSynced} onChange={setKeepSynced} label="Keep new backups synced" />
         </div>
 
-        <details className="group border border-white/[0.07] px-3 py-2.5">
-          <summary className="focus-ring flex min-h-11 cursor-pointer items-center text-[12px] font-medium">
+        <details className="group border border-border px-3 py-2.5">
+          <summary className="focus-ring flex min-h-11 cursor-pointer items-center text-[13px] font-medium">
             Where do I get a client ID?
           </summary>
-          <ol className="mt-3 space-y-2 pl-4 text-[11px] leading-relaxed text-muted-foreground">
+          <ol className="mt-3 space-y-2 pl-4 text-[12px] leading-relaxed text-muted-foreground">
             <li>1. In Google Cloud Console, enable the Google Drive API.</li>
             <li>2. Create a Web application OAuth client with the drive.file scope.</li>
             <li>3. Add this app's exact origin under Authorized JavaScript origins.</li>

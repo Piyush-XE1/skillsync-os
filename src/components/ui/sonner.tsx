@@ -15,9 +15,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
           title: "group-[.toast]:text-[14px] group-[.toast]:font-medium",
           description: "group-[.toast]:text-muted-foreground group-[.toast]:text-[13px]",
           actionButton:
-            "group-[.toast]:gradient-primary group-[.toast]:text-primary-foreground group-[.toast]:rounded-[10px]",
+            "group-[.toast]:gradient-primary group-[.toast]:text-primary-foreground group-[.toast]:rounded-2xl",
           cancelButton:
-            "group-[.toast]:bg-white/[0.06] group-[.toast]:text-muted-foreground group-[.toast]:rounded-[10px]",
+            "group-[.toast]:bg-foreground/[0.06] group-[.toast]:text-muted-foreground group-[.toast]:rounded-2xl",
           success: "group-[.toaster]:text-success",
           error: "group-[.toaster]:text-danger",
         },

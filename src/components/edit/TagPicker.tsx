@@ -52,7 +52,7 @@ export function TagPicker({
                 aria-pressed={on}
                 onClick={() => toggle(tag)}
                 className={cn(
-                  "font-numerical min-h-9 rounded-[4px] border px-2.5 py-1.5 text-[9px] uppercase tracking-[0.06em] transition-colors",
+                  "font-numerical min-h-9 rounded-md border px-2.5 py-1.5 text-[11px] transition-colors",
                   on
                     ? "border-primary bg-[color-mix(in_oklab,var(--primary)_10%,var(--surface))] text-primary-glow"
                     : "border-border bg-background text-muted-foreground hover:border-border-strong",

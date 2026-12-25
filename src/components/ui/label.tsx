@@ -11,7 +11,7 @@ export function Label({
   ...props
 }: React.LabelHTMLAttributes<HTMLLabelElement> & { children?: ReactNode }) {
   return (
-    <label className={cn("block text-[12.5px] font-medium text-foreground", className)} {...props}>
+    <label className={cn("block text-[13px] font-medium text-foreground", className)} {...props}>
       {children}
     </label>
   );

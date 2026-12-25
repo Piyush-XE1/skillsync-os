@@ -67,21 +67,21 @@ function HabitsPage() {
         eyebrow={
           <Link to="/" className="page-back-link" aria-label="Back to dashboard">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">Operation Rebirth / daily practice</span>
+            <span className="truncate">Home</span>
           </Link>
         }
-        title="Habits."
+        title="Habits"
         subtitle="Tap a habit to view its record. Use the check control to mark today."
         right={<PrimaryAction label="Add Habit" onClick={() => setOpen(true)} />}
       />
 
       {hydrated && freezeCandidate ? (
-        <Card className="mx-5 mb-4 flex items-center gap-3 border-[color-mix(in_oklab,var(--primary)_28%,transparent)] p-4 lg:mx-2">
+        <Card className="mx-3 mb-4 flex items-center gap-3 border-[color-mix(in_oklab,var(--primary)_28%,transparent)] p-4 lg:mx-0">
           <div className="min-w-0 flex-1">
-            <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--primary-glow)]">
+            <div className="text-[13px] font-semibold text-[var(--primary-glow)]">
               Emergency freeze
             </div>
-            <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+            <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
               Protect {freezeCandidate.habitTitle}&apos;s streak for yesterday. One use every 14
               days.
             </p>
@@ -97,14 +97,14 @@ function HabitsPage() {
                 sound.error();
               }
             }}
-            className="shrink-0 rounded-full border border-[color-mix(in_oklab,var(--primary)_40%,transparent)] bg-[color-mix(in_oklab,var(--primary)_12%,var(--surface))] px-3.5 py-2 text-[12px] font-semibold text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--primary)_18%,var(--surface))] active:scale-95"
+            className="shrink-0 rounded-full border border-[color-mix(in_oklab,var(--primary)_40%,transparent)] bg-[color-mix(in_oklab,var(--primary)_12%,var(--surface))] px-3.5 py-2 text-[13px] font-semibold text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--primary)_18%,var(--surface))] active:scale-95"
           >
             Use freeze
           </button>
         </Card>
       ) : null}
 
-      <div className="auto-grid px-5 lg:px-2">
+      <div className="auto-grid px-3 lg:px-0">
         {hydrated && habits.length === 0 ? (
           <EmptyState
             title="No habits yet"
@@ -169,7 +169,7 @@ function HabitsPage() {
                       "flex h-11 w-11 items-center justify-center rounded-2xl text-[18px] transition-all active:scale-95",
                       doneToday
                         ? "gradient-primary shadow-[var(--shadow-glow)]"
-                        : "bg-white/[0.04]",
+                        : "bg-foreground/[0.04]",
                     )}
                   >
                     <SemanticIcon
@@ -183,7 +183,7 @@ function HabitsPage() {
                       <div className="truncate text-[14.5px] font-semibold tracking-tight">
                         {h.title}
                       </div>
-                      <div className="mt-0.5 flex items-center gap-1 text-[11.5px] text-muted-foreground">
+                      <div className="mt-0.5 flex items-center gap-1 text-[12px] text-muted-foreground">
                         <Flame className="h-3 w-3" /> {streak} day streak
                       </div>
                     </div>
@@ -199,11 +199,11 @@ function HabitsPage() {
                       <div
                         key={iso}
                         className={cn(
-                          "flex h-8 flex-1 items-center justify-center rounded-lg border text-[10px] font-medium",
+                          "flex h-8 flex-1 items-center justify-center rounded-lg border text-[12px] font-medium",
                           done
                             ? "border-transparent gradient-primary text-white"
-                            : "border-white/[0.06] bg-white/[0.02] text-muted-foreground",
-                          isToday && !done ? "border-white/20" : "",
+                            : "border-border bg-foreground/[0.02] text-muted-foreground",
+                          isToday && !done ? "border-border" : "",
                         )}
                       >
                         {new Date(iso).getDate()}

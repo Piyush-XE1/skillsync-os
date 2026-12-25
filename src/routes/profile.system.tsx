@@ -29,8 +29,8 @@ export const Route = createFileRoute("/profile/system")({
 function Row({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="flex items-center justify-between py-2 first:pt-0 last:pb-0">
-      <span className="text-[12.5px] text-muted-foreground">{label}</span>
-      <span className="font-mono text-[12.5px] font-medium text-foreground">{value}</span>
+      <span className="text-[13px] text-muted-foreground">{label}</span>
+      <span className="text-[13px] font-semibold tabular-nums text-foreground">{value}</span>
     </div>
   );
 }
@@ -44,34 +44,32 @@ function SystemPage() {
 
   return (
     <AppShell>
-      <header className="mb-5 flex items-center gap-3 px-5 pt-1 lg:px-2">
+      <header className="mb-5 flex items-center gap-3 px-3 pt-2 lg:px-0">
         <Link
           to="/profile"
-          className="glass flex h-11 w-11 items-center justify-center rounded-[5px] active:scale-95"
+          className="glass flex h-11 w-11 items-center justify-center rounded-md active:scale-95"
           aria-label="Back"
         >
           <ArrowLeft className="h-[17px] w-[17px] text-muted-foreground" strokeWidth={1.75} />
         </Link>
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-            Developer mode
-          </div>
-          <h1 className="font-editorial text-[26px] font-normal leading-tight tracking-[-0.03em]">
-            System.
+          <div className="text-[12px] font-medium text-muted-foreground">Developer mode</div>
+          <h1 className="font-editorial text-[26px] font-extrabold leading-tight tracking-[-0.04em]">
+            System
           </h1>
         </div>
       </header>
 
-      <div className="space-y-6 px-5 lg:px-2 lg:auto-grid-wide lg:items-start lg:space-y-0">
+      <div className="space-y-6 px-3 lg:px-0 lg:auto-grid-wide lg:items-start lg:space-y-0">
         <section className="space-y-3">
           <SectionHeader title="Runtime" />
-          <Card className="divide-y divide-white/[0.05] p-4">
+          <Card className="divide-y divide-foreground/[0.05] p-4">
             <Row label="App version" value={`v${snapshot.appVersion}`} />
             <Row label="Schema version" value={`v${snapshot.schemaVersion}`} />
             <Row label="Local storage used" value={formatBytes(snapshot.storageBytes)} />
             <Row label="Network" value={online ? "online" : "offline-first"} />
             <div className="flex items-center justify-between py-2">
-              <span className="text-[12.5px] text-muted-foreground">Data residency</span>
+              <span className="text-[13px] text-muted-foreground">Data residency</span>
               <Chip tone="success">
                 <ShieldCheck className="h-3 w-3" strokeWidth={2} /> On-device only
               </Chip>
@@ -79,7 +77,7 @@ function SystemPage() {
           </Card>
 
           <SectionHeader title="Totals" className="pt-3" />
-          <Card className="divide-y divide-white/[0.05] p-4">
+          <Card className="divide-y divide-foreground/[0.05] p-4">
             <Row label="Best habit streak" value={snapshot.totals.bestHabitStreak} />
             <Row
               label="CGPA"
@@ -91,7 +89,7 @@ function SystemPage() {
 
         <section className="space-y-3">
           <SectionHeader title="Records" />
-          <Card className="divide-y divide-white/[0.05] p-4">
+          <Card className="divide-y divide-foreground/[0.05] p-4">
             <Row label="Roadmaps" value={snapshot.records.roadmaps} />
             <Row
               label="Topics"
@@ -143,7 +141,7 @@ function SystemPage() {
               <Card key={title} className="p-4">
                 <Icon className="h-4.5 w-4.5 text-[var(--primary)]" strokeWidth={1.75} />
                 <div className="mt-2.5 text-[13px] font-semibold">{title}</div>
-                <div className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">
+                <div className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
                   {desc}
                 </div>
               </Card>

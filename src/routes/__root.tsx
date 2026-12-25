@@ -3,11 +3,13 @@ import {
   Link,
   createRootRoute,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, type ReactNode } from "react";
 
+import { areaForPath } from "@/lib/areas";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
@@ -24,11 +26,11 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <div className="editorial-kicker mb-3">Error / 404</div>
+        <div className="editorial-kicker mb-3">Page not found</div>
         <h1 className="font-editorial text-[clamp(4.5rem,18vw,8rem)] font-medium leading-none tracking-[-0.06em] text-primary-glow">
           404
         </h1>
-        <h2 className="font-editorial mt-4 text-[26px] font-normal tracking-[-0.03em] text-foreground">
+        <h2 className="font-editorial mt-4 text-[26px] font-extrabold tracking-[-0.04em] text-foreground">
           Page not found
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -37,7 +39,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-[5px] border border-primary bg-primary px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground transition-colors hover:bg-primary-glow"
+            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-md border border-primary bg-primary px-4 text-[12px] font-semibold text-primary-foreground transition-colors hover:bg-primary-glow"
           >
             Go home
           </Link>
@@ -63,7 +65,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <div className="editorial-kicker mb-3">System notice</div>
-        <h1 className="font-editorial text-[30px] font-normal tracking-[-0.035em] text-foreground">
+        <h1 className="font-editorial text-[30px] font-extrabold tracking-[-0.04em] text-foreground">
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -75,13 +77,13 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
               router.invalidate();
               reset();
             }}
-            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-[5px] border border-primary bg-primary px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground transition-colors hover:bg-primary-glow"
+            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-md border border-primary bg-primary px-4 text-[12px] font-semibold text-primary-foreground transition-colors hover:bg-primary-glow"
           >
             Try again
           </button>
           <a
             href="/"
-            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-[5px] border border-border-strong bg-background px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground transition-colors hover:bg-surface-2"
+            className="font-numerical pressable inline-flex h-10 items-center justify-center rounded-md border border-transparent bg-surface-2 bg-background px-4 text-[12px] font-semibold text-foreground transition-colors hover:bg-surface-2"
           >
             Go home
           </a>
@@ -103,7 +105,7 @@ export const Route = createRootRoute({
         content:
           "width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, interactive-widget=resizes-content",
       },
-      { name: "theme-color", content: "#08080A" },
+      { name: "theme-color", content: "#111113" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
@@ -165,6 +167,12 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  const area = useRouterState({ select: (state) => areaForPath(state.location.pathname) });
+  // On <html> rather than a wrapper, so sheets portalled to <body> match too.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.area = area;
+  }, [area]);
+
   return (
     <>
       <ThemeManager />

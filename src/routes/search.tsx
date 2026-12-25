@@ -16,12 +16,12 @@ import {
   Wallet,
   Braces,
   Briefcase,
-  Circle,
   Target,
   CalendarHeart,
 } from "lucide-react";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 import { searchAll, type SearchResult } from "@/lib/search";
+import { areaForPath } from "@/lib/areas";
 import { cn } from "@/lib/utils";
 import { haptics } from "@/lib/haptics";
 import { sound } from "@/lib/sound";
@@ -46,6 +46,18 @@ const KIND_META: Record<SearchResult["kind"], { label: string; icon: typeof Layo
   coding: { label: "Problem", icon: Braces },
   job: { label: "Application", icon: Briefcase },
   page: { label: "Page", icon: LayoutDashboard },
+};
+
+/** Which area colour each kind of record is shown in. */
+const KIND_AREA: Record<Exclude<SearchResult["kind"], "page">, string> = {
+  roadmap: "learn",
+  topic: "learn",
+  project: "projects",
+  note: "notes",
+  planner: "planner",
+  habit: "habits",
+  coding: "coding",
+  job: "career",
 };
 
 function resultHref(r: SearchResult): {
@@ -138,7 +150,7 @@ function SearchPage() {
             placeholder="Search roadmaps, topics, notes, projects, habits…"
             className="min-w-0 flex-1 bg-transparent text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
           />
-          <span className="hidden shrink-0 rounded-md border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:block">
+          <span className="hidden shrink-0 rounded-md border border-transparent bg-surface-2 px-1.5 py-0.5 text-[12px] font-medium text-muted-foreground sm:block">
             ESC
           </span>
         </div>
@@ -148,7 +160,7 @@ function SearchPage() {
           {hydrated && results.length === 0 ? (
             <div className="px-4 py-12 text-center">
               <div className="text-[14px] font-medium">No results for “{query}”</div>
-              <p className="mt-1 text-[12.5px] text-muted-foreground">
+              <p className="mt-1 text-[13px] text-muted-foreground">
                 Try a topic, project, note title — or press / from anywhere.
               </p>
             </div>
@@ -168,11 +180,16 @@ function SearchPage() {
                   onMouseEnter={() => setActive(i)}
                   className={cn(
                     "flex items-center gap-3 rounded-[14px] px-3.5 py-2.5 transition-colors",
-                    active === i ? "bg-white/[0.07]" : "hover:bg-white/[0.04]",
+                    active === i ? "bg-foreground/[0.07]" : "hover:bg-foreground/[0.04]",
                   )}
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-white/[0.04]">
-                    <Icon className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
+                  <span
+                    data-area={
+                      result.kind === "page" ? areaForPath(result.to) : KIND_AREA[result.kind]
+                    }
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-surface-2 text-primary"
+                  >
+                    <Icon className="h-4 w-4" strokeWidth={1.75} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div
@@ -183,7 +200,7 @@ function SearchPage() {
                     >
                       {result.title}
                     </div>
-                    <div className="truncate text-[11.5px] text-muted-foreground">
+                    <div className="truncate text-[12px] text-muted-foreground">
                       {meta.label}
                       {result.kind !== "page" ? ` · ${result.subtitle}` : ""}
                     </div>
@@ -191,12 +208,10 @@ function SearchPage() {
                   {done ? (
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-success" strokeWidth={2} />
                   ) : result.kind === "roadmap" ? (
-                    <span className="shrink-0 text-[11.5px] text-muted-foreground">
+                    <span className="shrink-0 text-[12px] text-muted-foreground">
                       {result.pct}%
                     </span>
-                  ) : (
-                    <Circle className="h-3 w-3 shrink-0 text-muted-foreground/40" strokeWidth={2} />
-                  )}
+                  ) : null}
                 </Link>
               );
             })
@@ -205,27 +220,24 @@ function SearchPage() {
       </div>
 
       {/* Hint footer */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-6 hidden items-center justify-center gap-4 text-[11px] text-muted-foreground lg:flex">
+      <div className="pointer-events-none fixed inset-x-0 bottom-6 hidden items-center justify-center gap-4 text-[12px] text-muted-foreground lg:flex">
         <span>
-          <kbd className="rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5">↑↓</kbd>{" "}
+          <kbd className="rounded border border-transparent bg-surface-2 px-1.5 py-0.5">↑↓</kbd>{" "}
           navigate
         </span>
         <span>
-          <kbd className="rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5">↵</kbd>{" "}
-          open
+          <kbd className="rounded border border-transparent bg-surface-2 px-1.5 py-0.5">↵</kbd> open
         </span>
         <span>
-          <kbd className="rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5">/</kbd>{" "}
-          from anywhere
+          <kbd className="rounded border border-transparent bg-surface-2 px-1.5 py-0.5">/</kbd> from
+          anywhere
         </span>
       </div>
 
       {/* Quick launch grid when empty */}
       {query.trim() === "" && hydrated ? (
         <div className="mx-auto mt-8 w-full max-w-screen-sm px-5 lg:max-w-screen-md">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            Go to
-          </div>
+          <div className="text-[12px] font-semibold text-muted-foreground">Go to</div>
           <div className="mt-3 grid grid-cols-4 gap-2.5">
             {[
               { icon: Timer, label: "Focus", to: "/focus" },
@@ -243,10 +255,10 @@ function SearchPage() {
                 to={to as never}
                 className="card-surface flex flex-col items-center gap-2 p-3 transition-all active:scale-[0.96]"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.04]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground/[0.04]">
                   <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
                 </span>
-                <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
+                <span className="text-[12px] font-medium text-muted-foreground">{label}</span>
               </Link>
             ))}
           </div>

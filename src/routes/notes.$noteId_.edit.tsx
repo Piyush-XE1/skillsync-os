@@ -393,7 +393,7 @@ function NoteEditor() {
               aria-describedby="note-editor-context"
             />
             <p id="note-editor-context" className="section-kicker">
-              {normalizeNotebook(draft.notebook).toLocaleUpperCase()} / MARKDOWN NOTE
+              {normalizeNotebook(draft.notebook)} · Markdown note
             </p>
           </div>
 
@@ -528,7 +528,7 @@ function NoteEditor() {
 
             {headings.length > 0 && (
               <nav className="note-editor-outline" aria-label="Document outline">
-                <p className="section-kicker">OUTLINE</p>
+                <p className="section-kicker">Outline</p>
                 <ol>
                   {headings.map((heading) => (
                     <li key={heading.id} style={{ paddingLeft: `${(heading.level - 1) * 0.6}rem` }}>
@@ -639,7 +639,7 @@ function NoteEditor() {
           </div>
         }
       >
-        <p className="text-[12px] leading-relaxed text-muted-foreground">
+        <p className="text-[13px] leading-relaxed text-muted-foreground">
           Export a Markdown copy first if you may want this writing later.
         </p>
       </BottomSheet>

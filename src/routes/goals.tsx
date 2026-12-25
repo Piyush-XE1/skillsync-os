@@ -112,25 +112,23 @@ function GoalsPage() {
         eyebrow={
           <Link to="/" className="page-back-link" aria-label="Back to dashboard">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">Direction / active aims</span>
+            <span className="truncate">Home</span>
           </Link>
         }
-        title="Your aims."
+        title="Your aims"
         subtitle="No points, no levels, no badges. Just what you are working on."
         right={<PrimaryAction label="New Aim" onClick={() => openNew()} />}
       />
 
-      <div className="space-y-5 px-5 lg:px-2">
+      <div className="space-y-5 px-3 lg:px-0">
         {/* Quick add */}
         <Card className="p-4">
           <div className="mb-3 flex items-center gap-2">
             <Target className="h-3.5 w-3.5 text-[var(--primary-glow)]" strokeWidth={2} />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Quick add
-            </span>
+            <span className="text-[12px] font-semibold text-muted-foreground">Quick add</span>
           </div>
           {remaining.length === 0 ? (
-            <p className="text-[12.5px] text-muted-foreground">
+            <p className="text-[13px] text-muted-foreground">
               Every suggested aim is already on your list. Add your own with “New Aim”.
             </p>
           ) : (
@@ -141,7 +139,7 @@ function GoalsPage() {
                   type="button"
                   onClick={() => quickAdd(preset)}
                   onDoubleClick={(e) => e.preventDefault()}
-                  className="pressable flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-[12.5px] text-muted-foreground transition-colors hover:border-[color-mix(in_oklab,var(--primary)_45%,transparent)] hover:text-foreground"
+                  className="pressable flex items-center gap-1.5 rounded-full border border-transparent bg-surface-2 px-3 py-1.5 text-[13px] text-muted-foreground transition-colors hover:border-[color-mix(in_oklab,var(--primary)_45%,transparent)] hover:text-foreground"
                 >
                   <SemanticIcon value={preset.icon} className="h-3.5 w-3.5" />
                   {preset.title}
@@ -307,7 +305,7 @@ function GoalRow({
             {goal.title}
           </span>
           {goal.note ? (
-            <span className="mt-0.5 block truncate text-[12px] text-muted-foreground">
+            <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
               {goal.note}
             </span>
           ) : null}

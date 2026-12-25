@@ -65,7 +65,7 @@ export function OnboardingFocusSheet() {
               key={number}
               className={cn(
                 "h-1 flex-1 rounded-full transition-colors",
-                number <= step ? "bg-[var(--primary)]" : "bg-white/[0.08]",
+                number <= step ? "bg-[var(--primary)]" : "bg-foreground/[0.08]",
               )}
             />
           ))}
@@ -117,7 +117,7 @@ export function OnboardingFocusSheet() {
                     "w-full rounded-[18px] border p-3.5 text-left transition-colors active:scale-[0.99]",
                     active
                       ? "border-[color-mix(in_oklab,var(--primary)_55%,transparent)] bg-[color-mix(in_oklab,var(--primary)_10%,var(--surface))]"
-                      : "border-border bg-white/[0.02]",
+                      : "border-border bg-foreground/[0.02]",
                   )}
                 >
                   <span className="flex items-start gap-3">
@@ -126,7 +126,7 @@ export function OnboardingFocusSheet() {
                         "flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px]",
                         active
                           ? "bg-[var(--primary)]/15 text-[var(--primary-glow)]"
-                          : "bg-white/[0.04] text-muted-foreground",
+                          : "bg-foreground/[0.04] text-muted-foreground",
                       )}
                     >
                       {option.id === "full-power" ? (
@@ -144,10 +144,10 @@ export function OnboardingFocusSheet() {
                           <Check className="h-4 w-4 shrink-0 text-[var(--primary)]" />
                         ) : null}
                       </span>
-                      <span className="mt-1 block text-[11.5px] leading-relaxed text-muted-foreground">
+                      <span className="mt-1 block text-[12px] leading-relaxed text-muted-foreground">
                         {option.description}
                       </span>
-                      <span className="mt-1.5 block text-[10.5px] font-medium text-[var(--primary-glow)]">
+                      <span className="mt-1.5 block text-[12px] font-medium text-[var(--primary-glow)]">
                         {count} modules in your primary workspace
                       </span>
                     </span>
@@ -161,22 +161,20 @@ export function OnboardingFocusSheet() {
         {step === 3 ? (
           <div className="space-y-4">
             <div className="rounded-[20px] border border-border bg-surface/80 p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Starting with
-              </div>
+              <div className="text-[12px] font-semibold text-muted-foreground">Starting with</div>
               <div className="mt-1 text-[17px] font-semibold tracking-tight">{track.title}</div>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {enabledModules.map((module) => (
                   <span
                     key={module.key}
-                    className="rounded-full border border-border bg-white/[0.03] px-2.5 py-1 text-[11px] text-muted-foreground"
+                    className="rounded-full border border-transparent bg-surface-2 px-2.5 py-1 text-[12px] text-muted-foreground"
                   >
                     {module.navLabel}
                   </span>
                 ))}
               </div>
             </div>
-            <p className="text-[12px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               All modules remain free and can be toggled on/off at any time in Profile → Modules.
             </p>
             <button
@@ -194,18 +192,18 @@ export function OnboardingFocusSheet() {
             type="button"
             disabled={step === 1}
             onClick={() => setStep((current) => Math.max(1, current - 1))}
-            className="pressable inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground disabled:invisible"
+            className="pressable inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground disabled:invisible"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back
           </button>
-          <span className="text-[10.5px] text-muted-foreground/75">
+          <span className="text-[12px] text-muted-foreground/75">
             Saved locally · no account needed
           </span>
           {step === 2 ? (
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="pressable inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold text-foreground"
+              className="pressable inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-foreground"
             >
               Review <ArrowRight className="h-3.5 w-3.5" />
             </button>

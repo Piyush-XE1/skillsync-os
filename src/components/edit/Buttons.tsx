@@ -7,10 +7,10 @@ type Variant = "primary" | "ghost" | "outline" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "gradient-primary border border-primary text-primary-foreground hover:bg-primary/90",
-  ghost: "border border-transparent bg-surface-2 text-foreground hover:border-border",
-  outline: "border border-border-strong text-foreground hover:bg-surface-2",
-  danger: "border border-danger/25 bg-danger/10 text-danger hover:bg-danger/15",
+  primary: "gradient-primary border border-transparent hover:bg-primary-glow",
+  ghost: "border border-transparent bg-surface-2 text-foreground hover:bg-border",
+  outline: "border border-transparent bg-surface-2 text-foreground hover:bg-border",
+  danger: "border border-transparent bg-surface-2 text-danger hover:bg-danger/15",
 };
 
 export function IconButton({
@@ -25,9 +25,9 @@ export function IconButton({
   size?: Size;
 }) {
   const sizes: Record<Size, string> = {
-    sm: "h-10 w-10 rounded-[4px]",
-    md: "h-11 w-11 rounded-[6px]",
-    lg: "h-12 w-12 rounded-[6px]",
+    sm: "h-10 w-10 rounded-md",
+    md: "h-11 w-11 rounded-xl",
+    lg: "h-12 w-12 rounded-xl",
   };
   return (
     <button
@@ -65,9 +65,9 @@ export function ActionButton({
   size?: Size;
 }) {
   const sizes: Record<Size, string> = {
-    sm: "h-9 px-3.5 text-[10px] rounded-[4px]",
-    md: "h-11 px-4 text-[11px] rounded-[6px]",
-    lg: "h-12 px-5 text-[12px] rounded-[6px]",
+    sm: "h-9 px-3.5 text-[14px] rounded-xl",
+    md: "h-11 px-4 text-[14px] rounded-xl",
+    lg: "h-12 px-5 text-[14px] rounded-xl",
   };
   return (
     <button
@@ -80,7 +80,7 @@ export function ActionButton({
         props.onClick?.(e);
       }}
       className={cn(
-        "font-numerical pressable inline-flex items-center justify-center gap-2 font-semibold uppercase tracking-[0.08em]",
+        "pressable inline-flex items-center justify-center gap-2 font-bold ",
         sizes[size],
         VARIANTS[variant],
         className,
@@ -92,7 +92,7 @@ export function ActionButton({
   );
 }
 
-/** Floating action button — flat brass control in the shared visual system. */
+/** Floating action button — flat control in the area colour. */
 export function Fab({
   className,
   children,
@@ -108,7 +108,7 @@ export function Fab({
         props.onClick?.(e);
       }}
       className={cn(
-        "pressable inline-flex h-12 w-12 items-center justify-center rounded-[6px] border border-primary gradient-primary text-primary-foreground active:scale-95",
+        "pressable inline-flex h-12 w-12 items-center justify-center rounded-2xl gradient-primary active:scale-95",
         className,
       )}
       {...props}

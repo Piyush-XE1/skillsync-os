@@ -145,10 +145,16 @@ alarm in `WidgetScheduler` keeps "today" honest. Full detail:
 
 ## 9. Design system
 
-Three themes (Aurora, Light, Atelier) share one token set in `styles.css`.
-Components consume semantic tokens only (`var(--primary)`, `card-surface`,
-`gradient-primary`…), so adding a theme is a token exercise, not a component
-rewrite.
+One dark theme, with one colour per area of the app. `styles.css` sets `--area`
+for each `[data-area="…"]`, and `--primary` is always `var(--area)`, so any
+component using semantic tokens (`var(--primary)`, `card-surface`,
+`gradient-primary`…) takes the colour of whatever area it sits in. The root
+route sets `data-area` from the URL (`areaForPath` in `src/lib/areas.ts`);
+dashboard tiles, navigation items and search results set it on themselves.
+
+`block-solid` fills a surface with its area colour and flips the text tokens to
+ink inside it, so children need no special casing. To add an area, add one
+`[data-area]` rule; an unknown area falls back to ivory.
 
 ## 10. Interaction layer — widgets, drag-sort & sound
 

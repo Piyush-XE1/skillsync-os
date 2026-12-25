@@ -103,10 +103,10 @@ function ReviewPage() {
         eyebrow={
           <Link to="/profile" className="page-back-link" aria-label="Back to profile">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">Week in Review / Field Report</span>
+            <span className="truncate">Week in Review</span>
           </Link>
         }
-        title={`${weekLabel(review.start, review.end)}.`}
+        title={`${weekLabel(review.start, review.end)}`}
         subtitle="Your growth, reviewed and measured without turning it into a game."
         right={
           <Button variant="outline" onClick={celebrate} aria-label="Celebrate this week">
@@ -116,11 +116,9 @@ function ReviewPage() {
         }
       />
 
-      <div className="space-y-5 px-5 lg:px-2 lg:auto-grid-wide lg:space-y-0 lg:items-start">
+      <div className="space-y-5 px-3 lg:px-0 lg:auto-grid-wide lg:space-y-0 lg:items-start">
         {/* HERO */}
         <Card className="relative overflow-hidden p-5 lg:col-span-full">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--primary)]/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-[var(--secondary)]/10 blur-3xl" />
           <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-5">
               <div className="relative flex h-24 w-24 items-center justify-center">
@@ -130,7 +128,7 @@ function ReviewPage() {
                     cy="48"
                     r="40"
                     fill="none"
-                    stroke="oklch(1 0 0 / 0.07)"
+                    stroke="color-mix(in oklab, var(--foreground) 10%, transparent)"
                     strokeWidth={9}
                   />
                   <circle
@@ -153,29 +151,27 @@ function ReviewPage() {
                   </defs>
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-[26px] font-semibold leading-none tracking-tight">
+                  <span className="text-[26px] font-extrabold leading-none tracking-[-0.04em]">
                     {hydrated ? review.score : "—"}
                   </span>
-                  <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                    pts
-                  </span>
+                  <span className="mt-0.5 text-[12px] font-medium text-muted-foreground">pts</span>
                 </div>
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                   <Trophy className="h-3.5 w-3.5 text-[var(--warning)]" strokeWidth={1.75} />
                   <SemanticIcon value={review.gradeIcon} className="h-3.5 w-3.5" />
                   {review.grade}
                 </div>
-                <div className="mt-1.5 text-fluid-title font-semibold leading-[1.1] tracking-[-0.025em]">
+                <div className="mt-1.5 text-[20px] font-bold leading-[1.2] lg:text-[28px] tracking-[-0.025em]">
                   {review.headline}
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <CalendarRange className="h-3.5 w-3.5 text-[var(--warning)]" strokeWidth={2} />
                     {activeDays} active day{activeDays === 1 ? "" : "s"}
                   </span>
-                  <span className="text-white/10">·</span>
+                  <span className="text-foreground/10">·</span>
                   <span className="flex items-center gap-1.5">
                     <Target className="h-3.5 w-3.5 text-[var(--primary-glow)]" strokeWidth={2} />
                     {data.goals.length} aim{data.goals.length === 1 ? "" : "s"} in focus
@@ -216,23 +212,23 @@ function ReviewPage() {
                       className={cn(
                         "w-full rounded-lg transition-all duration-300",
                         d.score === 0
-                          ? "bg-white/[0.05]"
+                          ? "bg-foreground/[0.05]"
                           : best
                             ? "gradient-primary shadow-[var(--shadow-glow)]"
-                            : "bg-gradient-to-t from-[var(--primary)]/30 to-[var(--primary)]/80",
+                            : "bg-primary",
                       )}
                       style={{ height: `${h}px` }}
                     >
-                      <div className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-lg border border-border bg-[var(--popover)] px-2 py-1 text-[10.5px] font-medium opacity-0 shadow-[var(--shadow-float)] transition-opacity group-hover:opacity-100">
+                      <div className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-lg border border-border bg-[var(--popover)] px-2 py-1 text-[12px] font-medium opacity-0 shadow-[var(--shadow-float)] transition-opacity group-hover:opacity-100">
                         {d.score} pts
                       </div>
                     </div>
-                    <span className="text-[10px] font-medium text-muted-foreground">{d.label}</span>
+                    <span className="text-[12px] font-medium text-muted-foreground">{d.label}</span>
                   </div>
                 );
               })}
             </div>
-            <div className="mt-3 flex items-center justify-between text-[11.5px] text-muted-foreground">
+            <div className="mt-3 flex items-center justify-between text-[12px] text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <CalendarRange className="h-3.5 w-3.5" strokeWidth={2} />
                 {review.days.filter((d) => d.score > 0).length} active day
@@ -261,7 +257,7 @@ function ReviewPage() {
                     <SemanticIcon value={m.icon} className="h-4 w-4 text-primary" />
                     <span
                       className={cn(
-                        "flex items-center gap-1 text-[11.5px] font-medium",
+                        "flex items-center gap-1 text-[12px] font-medium",
                         up ? "text-success" : down ? "text-danger" : "text-muted-foreground",
                       )}
                     >
@@ -273,10 +269,10 @@ function ReviewPage() {
                       {up ? `+${m.delta}` : down ? `${m.delta}` : "0"}
                     </span>
                   </div>
-                  <div className="mt-2 text-[22px] font-semibold leading-none tracking-tight tabular-nums">
+                  <div className="mt-2 text-[22px] font-extrabold leading-none tracking-[-0.04em] tabular-nums">
                     {hydrated ? m.value : "—"}
                   </div>
-                  <div className="mt-1 text-[11.5px] text-muted-foreground">{m.label}</div>
+                  <div className="mt-1 text-[12px] text-muted-foreground">{m.label}</div>
                   <div className="mt-2.5">
                     <ProgressBar
                       value={Math.min(100, m.value > 0 ? m.value * 8 : 0)}
@@ -294,7 +290,7 @@ function ReviewPage() {
           <SectionHeader title="Highlights" />
           <Card className="p-5">
             {review.highlights.length === 0 ? (
-              <p className="text-[12.5px] text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 No wins yet this week — the first one is one small action away.
               </p>
             ) : (
@@ -315,7 +311,7 @@ function ReviewPage() {
         <section className="space-y-3">
           <SectionHeader title="What to focus on" />
           <Card className="p-5">
-            <div className="mb-3 flex items-center gap-2 text-[12px] text-muted-foreground">
+            <div className="mb-3 flex items-center gap-2 text-[13px] text-muted-foreground">
               <Lightbulb className="h-3.5 w-3.5" strokeWidth={2} />
               Small nudges, big compounding.
             </div>
@@ -337,7 +333,7 @@ function ReviewPage() {
           <SectionHeader title="Week at a glance" />
           <div className="grid gap-3 sm:grid-cols-2">
             <Card className="p-4">
-              <div className="mb-1 flex items-center justify-between text-[11.5px] text-muted-foreground">
+              <div className="mb-1 flex items-center justify-between text-[12px] text-muted-foreground">
                 <span>Effort</span>
                 <span>{effortSeries.reduce((s, d) => s + d.value, 0)} pts</span>
               </div>
@@ -346,7 +342,7 @@ function ReviewPage() {
               </div>
             </Card>
             <Card className="p-4">
-              <div className="mb-1 flex items-center justify-between text-[11.5px] text-muted-foreground">
+              <div className="mb-1 flex items-center justify-between text-[12px] text-muted-foreground">
                 <span>Deep work</span>
                 <span>{focusSeries.reduce((s, d) => s + d.value, 0)} min</span>
               </div>
@@ -355,7 +351,7 @@ function ReviewPage() {
               </div>
             </Card>
             <Card className="p-4 sm:col-span-2">
-              <div className="mb-2 flex items-center justify-between text-[11.5px] text-muted-foreground">
+              <div className="mb-2 flex items-center justify-between text-[12px] text-muted-foreground">
                 <span>Problems solved</span>
                 <span>{solvedSeries.reduce((s, d) => s + d.value, 0)} this week</span>
               </div>
@@ -380,8 +376,8 @@ function ReviewPage() {
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-center">
-      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+    <div className="rounded-xl border border-transparent bg-surface-2 px-3 py-2 text-center">
+      <div className="text-[12px] text-muted-foreground">{label}</div>
       <div className="mt-0.5 text-[15px] font-semibold tracking-tight">{value}</div>
     </div>
   );

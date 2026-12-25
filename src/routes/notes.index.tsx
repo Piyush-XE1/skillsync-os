@@ -175,7 +175,7 @@ function NotesIndex() {
 
           {notebooks.length > 0 && (
             <div className="note-sidebar-section">
-              <p className="section-kicker">NOTEBOOKS</p>
+              <p className="section-kicker">Notebooks</p>
               <div className="note-collection-row">
                 {notebooks.map((item) => (
                   <button
@@ -190,7 +190,7 @@ function NotesIndex() {
                   >
                     <BookOpen className="h-3.5 w-3.5" />
                     <span className="truncate">{item.name}</span>
-                    <span className="font-numerical ml-auto text-[10px]">{item.count}</span>
+                    <span className="font-numerical ml-auto text-[12px]">{item.count}</span>
                   </button>
                 ))}
               </div>
@@ -199,7 +199,7 @@ function NotesIndex() {
 
           {tags.length > 0 && (
             <div className="note-sidebar-section">
-              <p className="section-kicker">TAGS</p>
+              <p className="section-kicker">Tags</p>
               <div className="note-tag-cloud">
                 {tags.slice(0, 12).map((item) => {
                   const key = item.label.toLocaleLowerCase();
@@ -282,7 +282,7 @@ function NotesIndex() {
           </div>
 
           <div className="mb-3 flex min-h-7 flex-wrap items-center gap-2" aria-live="polite">
-            <p className="font-numerical text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+            <p className="font-numerical text-[12px] text-muted-foreground">
               {visible.length} {visible.length === 1 ? "note" : "notes"}
               {query ? ` matching “${query}”` : ""}
             </p>
@@ -351,14 +351,14 @@ function NotesIndex() {
                 )}
                 onClick={() => setTemplate(item)}
               >
-                <span className="font-display text-[15px]">{item.name}</span>
+                <span className="font-bold tracking-[-0.025em] text-[15px]">{item.name}</span>
                 <span>{item.description}</span>
               </button>
             ))}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="new-note-notebook" className="text-[12px] font-medium">
+            <label htmlFor="new-note-notebook" className="text-[13px] font-medium">
               Notebook
             </label>
             <Input
@@ -403,7 +403,7 @@ function CollectionButton({
     >
       <Icon className="h-4 w-4" strokeWidth={1.75} />
       <span>{label}</span>
-      <span className="font-numerical ml-auto text-[10px]">{count}</span>
+      <span className="font-numerical ml-auto text-[12px]">{count}</span>
     </button>
   );
 }
@@ -463,12 +463,12 @@ function NoteCard({
         aria-label={`Open ${note.title || "Untitled note"}`}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="font-numerical text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="font-numerical text-[11px] text-muted-foreground">
             {String(index + 1).padStart(2, "0")} / {note.notebook}
           </span>
           {note.pinned && <Pin className="h-3.5 w-3.5 text-[var(--primary)]" aria-label="Pinned" />}
         </div>
-        <h2 className="mt-4 font-display text-[clamp(1.15rem,2vw,1.5rem)] leading-[1.08]">
+        <h2 className="mt-4 font-bold tracking-[-0.025em] text-[clamp(1.15rem,2vw,1.5rem)] leading-[1.08]">
           <Highlight text={note.title || "Untitled note"} query={query} />
         </h2>
         <p className="note-card-excerpt">

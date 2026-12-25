@@ -29,9 +29,8 @@ function appReady(): Promise<void> {
 }
 
 /**
- * A restrained first-light sequence for Monograph Noir. It preserves the
- * existing readiness, replay, battery-saver, and first-launch semantics while
- * replacing the former cinematic glow treatment with typography and hairlines.
+ * First-launch sequence: the mark, the name, one line. Keeps the readiness,
+ * replay, battery-saver and first-launch semantics.
  */
 export function AppLaunchScreen() {
   const hydrated = useHydrated();
@@ -140,9 +139,7 @@ export function AppLaunchScreen() {
       >
         <div className="ssx-fast-mark flex flex-col items-center">
           <SkillSyncLogo size={48} />
-          <div className="font-editorial mt-4 text-[18px] tracking-[-0.01em] text-foreground">
-            SkillSync <span className="text-primary">OS</span>
-          </div>
+          <div className="mt-4 text-[20px] font-extrabold tracking-[-0.03em]">SkillSync</div>
         </div>
         <style>{`
           @keyframes ssx-fast-mark {
@@ -166,47 +163,25 @@ export function AppLaunchScreen() {
         transition: `opacity ${reduced ? REDUCED_EXIT_MS : FULL_EXIT_MS}ms ease-out`,
       }}
     >
-      <div className="monograph-grain absolute inset-0" />
-      <div className="relative mx-auto flex h-full w-full max-w-5xl flex-col">
-        <header className="ssx-launch-meta flex items-center justify-between gap-4 border-b border-border pb-4">
-          <span className="editorial-kicker">SkillSync OS</span>
-          <span className="font-numerical text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-            The Personal Monograph · Vol. I
-          </span>
-        </header>
-
-        <main className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <div className="ssx-launch-mark">
-            <SkillSyncLogo size={132} />
-          </div>
-          <h1 className="ssx-launch-title font-editorial mt-8 text-[clamp(2.5rem,8vw,5.5rem)] font-normal leading-none tracking-[-0.045em]">
-            SkillSync OS
-          </h1>
-          <div className="ssx-launch-rule mt-7 h-px w-36 bg-primary" />
-          <p className="ssx-launch-copy font-editorial mt-6 text-[clamp(1.25rem,3vw,2rem)] text-foreground/85">
-            Less visual noise. More meaning.
-          </p>
-          <p className="ssx-launch-copy mt-3 text-[9px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-            Local-first · Private by design
-          </p>
-        </main>
-
-        <footer className="ssx-launch-meta flex items-center justify-between border-t border-border pt-4 text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-          <span>Identity · Perspective · Practice</span>
-          <span className="font-numerical">#08080A / #C29F62</span>
-        </footer>
+      <div className="flex h-full flex-col items-center justify-center text-center">
+        <div className="ssx-launch-mark">
+          <SkillSyncLogo size={132} />
+        </div>
+        <h1 className="ssx-launch-title mt-9 text-[clamp(2.75rem,9vw,5rem)] font-extrabold leading-none tracking-[-0.05em]">
+          SkillSync
+        </h1>
+        <p className="ssx-launch-copy mt-4 text-[17px] font-medium text-muted-foreground">
+          Everything you are working on, in one place.
+        </p>
       </div>
 
       <style>{`
         @keyframes ssx-launch-fade { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
-        @keyframes ssx-launch-rule { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
-        .ssx-launch-meta { animation: ssx-launch-fade 360ms ease-out 80ms both; }
         .ssx-launch-mark { animation: ssx-launch-fade 420ms ease-out 220ms both; }
         .ssx-launch-title { animation: ssx-launch-fade 480ms ease-out 470ms both; }
-        .ssx-launch-rule { transform-origin: center; animation: ssx-launch-rule 500ms ease-out 760ms both; }
         .ssx-launch-copy { animation: ssx-launch-fade 420ms ease-out 980ms both; }
         @media (prefers-reduced-motion: reduce) {
-          .ssx-launch-meta, .ssx-launch-mark, .ssx-launch-title, .ssx-launch-rule, .ssx-launch-copy { animation: none; }
+          .ssx-launch-mark, .ssx-launch-title, .ssx-launch-copy { animation: none; }
         }
       `}</style>
     </div>

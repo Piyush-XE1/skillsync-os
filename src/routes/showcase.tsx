@@ -234,7 +234,7 @@ function ShowcasePage() {
     <AppShell>
       <PageHeader
         eyebrow="Final year major project · B.Tech CSE"
-        title="SkillSync OS."
+        title="SkillSync OS"
         subtitle="An offline-first personal growth operating system — one workspace for aims, study, habits, placements and reflection. This page is the project dossier: what it does, how it is built, and how to try it."
         right={
           <a
@@ -242,7 +242,7 @@ function ShowcasePage() {
             target="_blank"
             rel="noreferrer"
             aria-label="Repository on GitHub"
-            className="glass pressable flex h-10 items-center gap-2 rounded-full px-3.5 text-[11.5px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="glass pressable flex h-10 items-center gap-2 rounded-full px-3.5 text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <Github className="h-4 w-4" strokeWidth={1.8} />
             <span className="hidden sm:inline">Source</span>
@@ -250,17 +250,9 @@ function ShowcasePage() {
         }
       />
 
-      <div className="space-y-6 px-5 pb-24 lg:px-2">
+      <div className="space-y-6 px-3 pb-24 lg:px-0">
         {/* ---------------- Hero ---------------- */}
         <section className="aurora-panel sheen animate-rise relative overflow-hidden p-5 lg:p-7">
-          <div
-            aria-hidden
-            className="animate-drift pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full opacity-55 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(circle, color-mix(in oklab, var(--primary) 65%, transparent), transparent 70%)",
-            }}
-          />
           <div className="relative flex flex-wrap items-center gap-2">
             <Chip tone="primary">
               <Sparkles className="h-3 w-3" strokeWidth={2.2} />
@@ -293,13 +285,13 @@ function ShowcasePage() {
                 className="stat-tile animate-rise px-3.5 py-3"
                 style={riseStyle(i)}
               >
-                <div className="text-[24px] font-semibold leading-none tracking-tight">
+                <div className="text-[24px] font-extrabold leading-none tracking-[-0.04em]">
                   <CountUp value={stat.value} duration={1100} />
                 </div>
-                <div className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                <div className="mt-1.5 text-[12px] font-semibold text-muted-foreground">
                   {stat.label}
                 </div>
-                <div className="mt-0.5 text-[11px] text-muted-foreground/75">{stat.hint}</div>
+                <div className="mt-0.5 text-[12px] text-muted-foreground/75">{stat.hint}</div>
               </div>
             ))}
           </div>
@@ -334,7 +326,7 @@ function ShowcasePage() {
             </Link>
           </div>
 
-          <p className="relative mt-3 max-w-xl text-[11.5px] leading-relaxed text-muted-foreground">
+          <p className="relative mt-3 max-w-xl text-[12px] leading-relaxed text-muted-foreground">
             Demo mode drops in a fully populated persona — six semesters of CGPA, 148 solved
             problems, a placement pipeline, 120 days of habit history — and puts your real workspace
             back, byte for byte, the moment you exit.
@@ -349,7 +341,7 @@ function ShowcasePage() {
               {STACK.map((tech) => (
                 <span
                   key={tech}
-                  className="pressable rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[12px] font-medium text-foreground/85"
+                  className="pressable rounded-full border border-transparent bg-surface-2 px-3 py-1.5 text-[13px] font-medium text-foreground/85"
                 >
                   {tech}
                 </span>
@@ -372,7 +364,7 @@ function ShowcasePage() {
                     <span className="block text-[14px] font-semibold tracking-tight">
                       {feature.title}
                     </span>
-                    <span className="mt-1 block text-[12.5px] leading-relaxed text-muted-foreground">
+                    <span className="mt-1 block text-[13px] leading-relaxed text-muted-foreground">
                       {feature.body}
                     </span>
                   </span>
@@ -395,14 +387,14 @@ function ShowcasePage() {
                 <div key={layer.title} className="relative">
                   <Card className="glow-hover flex flex-col gap-1.5 p-4 lg:flex-row lg:items-center lg:gap-5">
                     <div className="flex items-center gap-3 lg:w-64 lg:shrink-0">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.09] bg-white/[0.04] text-[11px] font-semibold text-muted-foreground">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-transparent bg-surface-2 text-[12px] font-semibold text-muted-foreground">
                         {i + 1}
                       </span>
                       <div className="min-w-0">
                         <div className="text-[13.5px] font-semibold tracking-tight">
                           {layer.title}
                         </div>
-                        <div className="truncate text-[11.5px] text-muted-foreground">
+                        <div className="truncate text-[12px] text-muted-foreground">
                           {layer.detail}
                         </div>
                       </div>
@@ -411,7 +403,7 @@ function ShowcasePage() {
                       {layer.items.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-white/[0.07] bg-white/[0.025] px-2.5 py-1 text-[11px] text-muted-foreground"
+                          className="rounded-full border border-transparent bg-surface-2 px-2.5 py-1 text-[12px] text-muted-foreground"
                         >
                           {item}
                         </span>
@@ -443,7 +435,7 @@ function ShowcasePage() {
                     </span>
                     <span className="text-[13.5px] font-semibold tracking-tight">{item.title}</span>
                   </div>
-                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                  <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground">
                     {item.body}
                   </p>
                 </Card>
@@ -460,11 +452,11 @@ function ShowcasePage() {
                 <Keyboard className="h-4 w-4 text-muted-foreground" strokeWidth={1.8} />
                 Keyboard-first
               </div>
-              <div className="mt-3 divide-y divide-white/[0.05]">
+              <div className="mt-3 divide-y divide-foreground/[0.05]">
                 {SHORTCUTS.map(([key, label]) => (
                   <div key={key} className="flex items-center justify-between py-2">
-                    <span className="text-[12.5px] text-muted-foreground">{label}</span>
-                    <kbd className="rounded border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium">
+                    <span className="text-[13px] text-muted-foreground">{label}</span>
+                    <kbd className="rounded border border-transparent bg-surface-2 px-2 py-0.5 text-[12px] font-medium">
                       {key}
                     </kbd>
                   </div>
@@ -477,7 +469,7 @@ function ShowcasePage() {
                 <BrainCircuit className="h-4 w-4 text-muted-foreground" strokeWidth={1.8} />
                 Try it in one tap
               </div>
-              <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground">
                 The demo persona is generated deterministically from a fixed seed — same numbers
                 every time, which makes it safe for screenshots and for showing in a viva. Your own
                 data is snapshotted first and restored on exit.
@@ -487,7 +479,7 @@ function ShowcasePage() {
                   <button
                     type="button"
                     onClick={endDemo}
-                    className="pressable glass inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[12.5px] font-medium"
+                    className="pressable glass inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium"
                   >
                     <RotateCcw className="h-3.5 w-3.5" strokeWidth={2} />
                     Exit demo
@@ -496,7 +488,7 @@ function ShowcasePage() {
                   <button
                     type="button"
                     onClick={startDemo}
-                    className="pressable gradient-primary inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[12.5px] font-semibold text-white shadow-[var(--shadow-glow)]"
+                    className="pressable gradient-primary inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold text-white shadow-[var(--shadow-glow)]"
                   >
                     <Play className="h-3.5 w-3.5" strokeWidth={2.2} />
                     Load demo workspace
@@ -504,7 +496,7 @@ function ShowcasePage() {
                 )}
                 <Link
                   to="/profile"
-                  className="pressable glass inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[12.5px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  className="pressable glass inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Backup &amp; data
                 </Link>
@@ -516,11 +508,11 @@ function ShowcasePage() {
         {/* ---------------- Footer ---------------- */}
         <Reveal>
           <footer className="pt-2 text-center">
-            <p className="text-[12.5px] text-muted-foreground">
+            <p className="text-[13px] text-muted-foreground">
               SkillSync OS · built with React, TypeScript and a lot of late nights by{" "}
               <span className="font-medium text-foreground/85">Piyush</span>
             </p>
-            <p className="mt-1 text-[11.5px] text-muted-foreground/70">
+            <p className="mt-1 text-[12px] text-muted-foreground/70">
               Offline-first · schema v12 · no analytics, no tracking, no server
             </p>
           </footer>
@@ -533,12 +525,10 @@ function ShowcasePage() {
 function SectionTitle({ eyebrow, title, hint }: { eyebrow: string; title: string; hint?: string }) {
   return (
     <div className="px-1">
-      <div className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-        {eyebrow}
-      </div>
+      <div className="text-[12px] font-semibold text-muted-foreground">{eyebrow}</div>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 className="text-fluid-heading font-semibold tracking-[-0.02em]">{title}</h2>
-        {hint ? <span className="text-[11.5px] text-muted-foreground/75">{hint}</span> : null}
+        {hint ? <span className="text-[12px] text-muted-foreground/75">{hint}</span> : null}
       </div>
     </div>
   );

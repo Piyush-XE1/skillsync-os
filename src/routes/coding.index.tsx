@@ -173,41 +173,41 @@ function CodingPage() {
         eyebrow={
           <Link to="/profile" className="page-back-link" aria-label="Back to profile">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">DSA practice / solved log</span>
+            <span className="truncate">Profile</span>
           </Link>
         }
-        title="Code."
+        title="Code"
         subtitle="A running record of problems solved, patterns learned, and consistency built."
         right={<PrimaryAction label="Log Problem" onClick={() => setAddOpen(true)} />}
       />
 
-      <div className="space-y-5 px-5 pb-24 lg:auto-grid-wide lg:space-y-0 lg:px-2 lg:items-start">
+      <div className="space-y-5 px-3 pb-24 lg:auto-grid-wide lg:space-y-0 lg:px-0 lg:items-start">
         {/* Stat row */}
         <Reveal>
           <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Code2 className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Solved</span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-tight">
+                <span className="text-[30px] font-extrabold tracking-[-0.04em]">
                   {hydrated ? stats.total : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">problems</span>
               </div>
-              <div className="mt-2 text-[11.5px] text-muted-foreground">
+              <div className="mt-2 text-[12px] text-muted-foreground">
                 {stats.today} today · {stats.thisWeek} this week
               </div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Flame className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Streak</span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-tight">
+                <span className="text-[30px] font-extrabold tracking-[-0.04em]">
                   {hydrated ? stats.currentStreak : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">days</span>
@@ -219,7 +219,8 @@ function CodingPage() {
                     <div
                       key={i}
                       className={
-                        "h-1.5 flex-1 rounded-full " + (on ? "gradient-primary" : "bg-white/[0.06]")
+                        "h-1.5 flex-1 rounded-full " +
+                        (on ? "gradient-primary" : "bg-foreground/[0.06]")
                       }
                     />
                   );
@@ -228,31 +229,31 @@ function CodingPage() {
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Trophy className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>Best streak</span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-tight">
+                <span className="text-[30px] font-extrabold tracking-[-0.04em]">
                   {hydrated ? stats.bestStreak : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">days</span>
               </div>
-              <div className="mt-2 text-[11.5px] text-muted-foreground">Never miss a day</div>
+              <div className="mt-2 text-[12px] text-muted-foreground">Never miss a day</div>
             </Card>
 
             <Card className="p-4">
-              <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                 <Braces className="h-3.5 w-3.5" strokeWidth={2} />
                 <span>This month</span>
               </div>
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-semibold tracking-tight">
+                <span className="text-[30px] font-extrabold tracking-[-0.04em]">
                   {hydrated ? stats.thisMonth : "—"}
                 </span>
                 <span className="text-[13px] text-muted-foreground">solved</span>
               </div>
-              <div className="mt-2 text-[11.5px] text-muted-foreground">
+              <div className="mt-2 text-[12px] text-muted-foreground">
                 {stats.totalComplexity} with complexity notes
               </div>
             </Card>
@@ -267,7 +268,7 @@ function CodingPage() {
               <Chip tone="info">{stats.thisWeek} this week</Chip>
             </div>
             <Heatmap cells={heatCells} weeks={14} />
-            <div className="mt-3 flex items-center justify-end gap-1.5 text-[10.5px] text-muted-foreground">
+            <div className="mt-3 flex items-center justify-end gap-1.5 text-[12px] text-muted-foreground">
               <span>Less</span>
               {[0, 1, 2, 3, 4].map((l) => (
                 <span key={l} data-level={l} className="heat-cell h-2.5 w-2.5" />
@@ -290,7 +291,7 @@ function CodingPage() {
                     <div key={d} className="space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="text-[13px] font-medium">{DIFFICULTY_META[d].label}</span>
-                        <span className="text-[12px] text-muted-foreground">
+                        <span className="text-[13px] text-muted-foreground">
                           {count} · {pct}%
                         </span>
                       </div>
@@ -311,7 +312,7 @@ function CodingPage() {
                   return (
                     <div
                       key={p}
-                      className="flex items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.02] px-3 py-1.5 text-[12px]"
+                      className="flex items-center gap-2 rounded-full border border-transparent bg-surface-2 px-3 py-1.5 text-[13px]"
                     >
                       <span
                         className="h-2 w-2 rounded-full"
@@ -370,7 +371,7 @@ function CodingPage() {
                         <div className="truncate text-[13.5px] font-semibold tracking-tight">
                           {p.title}
                         </div>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11.5px] text-muted-foreground">
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <CalendarClock className="h-3 w-3" />
                             {formatFriendly(dateISO(new Date(p.solvedAt)))}
@@ -390,7 +391,7 @@ function CodingPage() {
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="pressable flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.04] text-muted-foreground hover:text-foreground"
+                            className="pressable flex h-9 w-9 items-center justify-center rounded-full bg-foreground/[0.04] text-muted-foreground hover:text-foreground"
                             aria-label="Open problem"
                           >
                             <ChevronRight className="h-4 w-4" />
@@ -403,7 +404,7 @@ function CodingPage() {
                             setEditTags(p.tags);
                             setEditing(p);
                           }}
-                          className="pressable flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.04] text-muted-foreground hover:text-foreground"
+                          className="pressable flex h-9 w-9 items-center justify-center rounded-full bg-foreground/[0.04] text-muted-foreground hover:text-foreground"
                           aria-label="Edit"
                         >
                           <Pencil className="h-4 w-4" />
@@ -422,7 +423,7 @@ function CodingPage() {
       <BottomSheet open={addOpen} onClose={() => setAddOpen(false)} title="Log a solved problem">
         <div className="space-y-3.5">
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Problem title</label>
+            <label className="text-[13px] text-muted-foreground">Problem title</label>
             <TextField
               autoFocus
               value={title}
@@ -432,7 +433,7 @@ function CodingPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Platform</label>
+            <label className="text-[13px] text-muted-foreground">Platform</label>
             <div className="grid grid-cols-3 gap-2">
               {(Object.keys(PLATFORM_META) as CodingPlatform[]).map((p) => (
                 <button
@@ -442,10 +443,10 @@ function CodingPage() {
                     setPlatform(p);
                   }}
                   className={cn(
-                    "rounded-xl border px-2 py-2.5 text-[12px] font-medium transition-colors",
+                    "rounded-xl border px-2 py-2.5 text-[13px] font-medium transition-colors",
                     platform === p
                       ? "border-primary/40 bg-primary/15 text-foreground"
-                      : "border-white/[0.06] bg-white/[0.02] text-muted-foreground",
+                      : "border-border bg-foreground/[0.02] text-muted-foreground",
                   )}
                 >
                   {PLATFORM_META[p].label}
@@ -455,7 +456,7 @@ function CodingPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Difficulty</label>
+            <label className="text-[13px] text-muted-foreground">Difficulty</label>
             <div className="grid grid-cols-3 gap-2">
               {(["easy", "medium", "hard"] as CodingDifficulty[]).map((d) => (
                 <button
@@ -465,10 +466,10 @@ function CodingPage() {
                     setDifficulty(d);
                   }}
                   className={cn(
-                    "rounded-xl border px-2 py-2.5 text-[12px] font-medium capitalize transition-colors",
+                    "rounded-xl border px-2 py-2.5 text-[13px] font-medium capitalize transition-colors",
                     difficulty === d
                       ? "border-primary/40 bg-primary/15 text-foreground"
-                      : "border-white/[0.06] bg-white/[0.02] text-muted-foreground",
+                      : "border-border bg-foreground/[0.02] text-muted-foreground",
                   )}
                 >
                   {DIFFICULTY_META[d].label}
@@ -478,7 +479,7 @@ function CodingPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Problem link (optional)</label>
+            <label className="text-[13px] text-muted-foreground">Problem link (optional)</label>
             <TextField
               value={url}
               onChange={(e) => setUrl(e.target.value)}
@@ -487,12 +488,12 @@ function CodingPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Tags</label>
+            <label className="text-[13px] text-muted-foreground">Tags</label>
             <TagPicker value={tags} onChange={setTags} />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Big-O complexity (optional)</label>
+            <label className="text-[13px] text-muted-foreground">Big-O complexity (optional)</label>
             <TextField
               value={timeComplexity}
               onChange={(e) => setTimeComplexity(e.target.value)}
@@ -501,7 +502,7 @@ function CodingPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Approach notes (optional)</label>
+            <label className="text-[13px] text-muted-foreground">Approach notes (optional)</label>
             <TextArea
               rows={3}
               value={notes}
@@ -534,18 +535,18 @@ function CodingPage() {
       >
         <div className="space-y-3.5">
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Title</label>
+            <label className="text-[13px] text-muted-foreground">Title</label>
             <TextField
               value={form.title ?? ""}
               onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Tags</label>
+            <label className="text-[13px] text-muted-foreground">Tags</label>
             <TagPicker value={editTags} onChange={setEditTags} />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Big-O complexity</label>
+            <label className="text-[13px] text-muted-foreground">Big-O complexity</label>
             <TextField
               value={form.timeComplexity ?? ""}
               onChange={(e) => setForm((f) => ({ ...f, timeComplexity: e.target.value }))}
@@ -553,7 +554,7 @@ function CodingPage() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] text-muted-foreground">Notes</label>
+            <label className="text-[13px] text-muted-foreground">Notes</label>
             <TextArea
               rows={3}
               value={form.notes ?? ""}
@@ -601,10 +602,10 @@ function TagPicker({ value, onChange }: { value: string[]; onChange: (tags: stri
               type="button"
               onClick={() => onChange(on ? value.filter((t) => t !== tag) : [...value, tag])}
               className={cn(
-                "rounded-full border px-2.5 py-1 text-[11.5px] transition-colors",
+                "rounded-full border px-2.5 py-1 text-[12px] transition-colors",
                 on
                   ? "border-primary/40 bg-primary/15 text-foreground"
-                  : "border-white/[0.07] bg-white/[0.02] text-muted-foreground",
+                  : "border-border bg-foreground/[0.02] text-muted-foreground",
               )}
             >
               {tag}

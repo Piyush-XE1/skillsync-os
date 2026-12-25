@@ -17,7 +17,7 @@ export const NO_AUTOFILL_PROPS = {
 } as const;
 
 const FIELD_BASE =
-  "w-full rounded-[5px] border border-border-strong bg-background px-4 text-[14px] text-foreground caret-primary placeholder:text-muted-foreground/65 outline-none transition-[background-color,border-color] duration-200 ease-[var(--ease-out-soft)] hover:border-[color-mix(in_oklab,var(--foreground)_24%,var(--border))] focus:border-[color-mix(in_oklab,var(--primary)_72%,var(--border))] focus:bg-card";
+  "w-full min-w-0 rounded-xl border border-transparent bg-surface-2 px-3.5 text-[15px] text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary disabled:cursor-not-allowed disabled:opacity-50";
 
 /**
  * autoFocus only gets honoured on precise-pointer (desktop-class) devices.

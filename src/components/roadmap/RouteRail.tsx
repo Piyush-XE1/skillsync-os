@@ -31,15 +31,15 @@ export function RoutePathPreview({
     // A journey that hasn't been charted yet — a single un-done waypoint.
     return (
       <div className="flex h-6 items-center">
-        <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white/[0.08] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)]" />
-        <span className="ml-2 text-[10.5px] text-muted-foreground">Not started</span>
+        <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-foreground/[0.08] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)]" />
+        <span className="ml-2 text-[12px] text-muted-foreground">Not started</span>
       </div>
     );
   }
   return (
     <div className="relative flex h-6 items-center">
       {/* dotted route line */}
-      <div className="absolute left-1 right-1 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-white/[0.08]" />
+      <div className="absolute left-1 right-1 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-foreground/[0.08]" />
       {shown.map((phase, i) => {
         const done = phase.done ?? (phase.pct ?? 0) >= 100;
         const inFlight = !done && (phase.pct ?? 0) > 0;
@@ -50,7 +50,7 @@ export function RoutePathPreview({
               style={
                 done
                   ? {
-                      background: `linear-gradient(135deg, ${color}, var(--secondary))`,
+                      background: color,
                       boxShadow: `0 2px 8px -2px ${color}`,
                     }
                   : inFlight
@@ -71,7 +71,7 @@ export function RoutePathPreview({
         );
       })}
       {hidden > 0 ? (
-        <span className="relative z-10 flex shrink-0 items-center gap-0.5 pl-2 text-[10px] font-medium text-muted-foreground">
+        <span className="relative z-10 flex shrink-0 items-center gap-0.5 pl-2 text-[12px] font-medium text-muted-foreground">
           <MoreHorizontal className="h-3 w-3" />
           {hidden}
         </span>
@@ -108,7 +108,7 @@ export function PhaseNode({ pct, position, color, className }: PhaseNodeProps) {
           className,
         )}
         style={{
-          background: `linear-gradient(135deg, ${color}, var(--secondary))`,
+          background: color,
           boxShadow: `0 8px 22px -8px ${color}cc`,
         }}
       >
@@ -127,7 +127,7 @@ export function PhaseNode({ pct, position, color, className }: PhaseNodeProps) {
           className,
         )}
         style={{
-          background: `linear-gradient(135deg, ${color}, var(--secondary))`,
+          background: color,
           boxShadow: `0 0 0 5px color-mix(in oklab, ${color} 18%, transparent)`,
         }}
       >
@@ -146,7 +146,7 @@ export function PhaseNode({ pct, position, color, className }: PhaseNodeProps) {
   return (
     <span
       className={cn(
-        "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-card",
+        "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card",
         className,
       )}
     >
@@ -164,15 +164,13 @@ export function RouteStart({ color }: { color: string }) {
       <span
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
         style={{
-          background: `linear-gradient(135deg, ${color}, var(--secondary))`,
+          background: color,
           boxShadow: `0 8px 22px -8px ${color}cc`,
         }}
       >
         <Rocket className="h-[18px] w-[18px] text-white" strokeWidth={2} />
       </span>
-      <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-        Start
-      </span>
+      <span className="text-[13px] font-semibold text-muted-foreground">Start</span>
     </div>
   );
 }
@@ -192,9 +190,7 @@ export function RouteFinish({
       <span
         className={cn(
           "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-          done
-            ? "bg-[linear-gradient(135deg,var(--primary),var(--secondary))]"
-            : "border border-dashed border-white/[0.16] bg-card",
+          done ? "bg-primary" : "border border-dashed border-border bg-card",
         )}
         style={
           done
@@ -206,9 +202,7 @@ export function RouteFinish({
           className={cn("h-[18px] w-[18px]", done ? "text-white" : "text-muted-foreground/70")}
         />
       </span>
-      <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-        {label}
-      </span>
+      <span className="text-[13px] font-semibold text-muted-foreground">{label}</span>
     </div>
   );
 }

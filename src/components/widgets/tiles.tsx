@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Chip, ProgressBar } from "@/components/ui/primitives";
 import { Sparkline, getAxisLabel } from "@/components/common/Charts";
-import { StatValue, WidgetFrame, type WidgetProps } from "./WidgetFrame";
+import { StatValue, WidgetFrame, WidgetLink, type WidgetProps } from "./WidgetFrame";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 import { focusTotals } from "@/lib/focus";
 import { dataForEnabledModules } from "@/lib/modules";
@@ -50,32 +50,19 @@ export function FocusTodayWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Focus today"
-      icon={<Timer className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/focus"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Open <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="focus"
+      solid
+      icon={<Timer className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/focus" label="Open focus" />}
       {...chrome}
     >
       <StatValue
         value={hydrated ? totals.todayMinutes : "—"}
         unit="min"
-        footnote={
-          hydrated ? (
-            <Chip tone="primary">
-              <Timer className="h-3 w-3" /> {totals.sessionsToday} sessions
-            </Chip>
-          ) : (
-            "Loading…"
-          )
-        }
+        footnote={hydrated ? `${totals.sessionsToday} sessions` : "Loading…"}
       />
       {size !== "tile" && hydrated ? (
-        <div className="mt-3 text-[11.5px] text-muted-foreground">
+        <div className="mt-3 text-[12px] text-muted-foreground">
           {totals.totalMinutes} minutes of deep work logged all-time.
         </div>
       ) : null}
@@ -99,15 +86,10 @@ export function HabitsTodayWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Habits today"
-      icon={<CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/habits"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Open <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="habits"
+      solid
+      icon={<CheckCircle2 className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/habits" label="Open habits" />}
       {...chrome}
     >
       <StatValue value={hydrated ? `${done}/${habits.length}` : "—"} unit="done" />
@@ -115,7 +97,7 @@ export function HabitsTodayWidget({ size, ...chrome }: WidgetProps) {
         <ProgressBar value={hydrated ? pct : 0} tone="gradient" />
       </div>
       {size !== "tile" && hydrated ? (
-        <div className="mt-2.5 text-[11px] text-muted-foreground">
+        <div className="mt-2.5 text-[12px] text-muted-foreground">
           {done === habits.length && habits.length > 0
             ? "Clean sweep — every habit logged."
             : `${habits.length - done} left to go today.`}
@@ -148,16 +130,17 @@ export function MomentumWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Momentum"
-      icon={<Activity className="h-3.5 w-3.5" strokeWidth={2} />}
+      area="review"
+      icon={<Activity className="h-4 w-4" strokeWidth={2.25} />}
       {...chrome}
     >
       <div className="flex items-center justify-between gap-2">
         <StatValue value={hydrated ? total : "—"} unit="pts" />
       </div>
       <div className={cn("mt-2", size === "tile" ? "h-9" : "h-14")}>
-        <Sparkline data={week} color="var(--primary-glow)" />
+        <Sparkline data={week} color="var(--primary)" />
       </div>
-      <div className="mt-1.5 text-[10.5px] text-muted-foreground">effort · last 7 days</div>
+      <div className="mt-1.5 text-[12px] text-muted-foreground">Effort, last 7 days</div>
     </WidgetFrame>
   );
 }
@@ -177,14 +160,15 @@ export function DeepWorkWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Deep work"
-      icon={<Timer className="h-3.5 w-3.5" strokeWidth={2} />}
+      area="focus"
+      icon={<Timer className="h-4 w-4" strokeWidth={2.25} />}
       {...chrome}
     >
       <StatValue value={hydrated ? total : "—"} unit="min" />
       <div className={cn("mt-2", size === "tile" ? "h-9" : "h-14")}>
-        <Sparkline data={week} color="var(--secondary)" />
+        <Sparkline data={week} color="var(--primary)" />
       </div>
-      <div className="mt-1.5 text-[10.5px] text-muted-foreground">focus minutes · 7 days</div>
+      <div className="mt-1.5 text-[12px] text-muted-foreground">Focus minutes, 7 days</div>
     </WidgetFrame>
   );
 }
@@ -213,22 +197,17 @@ export function SolvedWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="DSA this week"
-      icon={<Braces className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/coding"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Open <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="coding"
+      solid
+      icon={<Braces className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/coding" label="Open coding" />}
       {...chrome}
     >
       <StatValue value={hydrated ? total : "—"} unit="solved" />
       <div className={cn("mt-2", size === "tile" ? "h-9" : "h-14")}>
-        <Sparkline data={week} color="var(--warning)" />
+        <Sparkline data={week} color="var(--primary)" />
       </div>
-      <div className="mt-1.5 text-[10.5px] text-muted-foreground">problems per day</div>
+      <div className="mt-1.5 text-[12px] text-muted-foreground">Problems per day</div>
     </WidgetFrame>
   );
 }
@@ -256,23 +235,18 @@ export function ExpensesWidget({ size, ...chrome }: WidgetProps) {
   return (
     <WidgetFrame
       size={size}
-      title="Money this month"
-      icon={<Wallet className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/expenses"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Open <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      title="This month"
+      area="expenses"
+      solid
+      icon={<Wallet className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/expenses" label="Open expenses" />}
       {...chrome}
     >
       <StatValue
         value={hydrated ? money(month.balance) : "—"}
         footnote={
           hydrated ? (
-            <span className={month.balance >= 0 ? "text-emerald-300" : "text-[var(--danger)]"}>
+            <span className={month.balance >= 0 ? "text-success" : "text-[var(--danger)]"}>
               {month.balance >= 0 ? "Net positive" : "Net negative"} · {month.count} entries
             </span>
           ) : (
@@ -282,9 +256,9 @@ export function ExpensesWidget({ size, ...chrome }: WidgetProps) {
       />
       {hydrated && total > 0 ? (
         <div className="mt-3">
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/[0.07]">
+          <div className="flex h-2 w-full overflow-hidden rounded-full bg-foreground/[0.07]">
             <div
-              className="h-full rounded-l-full bg-emerald-400/80 transition-[width] duration-700 ease-[var(--ease-out-soft)]"
+              className="h-full rounded-l-full bg-success/80 transition-[width] duration-700 ease-[var(--ease-out-soft)]"
               style={{ width: `${creditShare}%` }}
             />
             <div
@@ -292,8 +266,8 @@ export function ExpensesWidget({ size, ...chrome }: WidgetProps) {
               style={{ width: `${100 - creditShare}%` }}
             />
           </div>
-          <div className="mt-2 flex justify-between text-[10.5px] text-muted-foreground">
-            <span className="text-emerald-300">+{money(month.credit)}</span>
+          <div className="mt-2 flex justify-between text-[12px] text-muted-foreground">
+            <span className="text-success">+{money(month.credit)}</span>
             <span className="text-[var(--danger)]">−{money(month.debit)}</span>
           </div>
         </div>
@@ -317,15 +291,10 @@ export function CgpaWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="CGPA"
-      icon={<GraduationCap className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/cgpa"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Open <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="cgpa"
+      solid
+      icon={<GraduationCap className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/cgpa" label="Open CGPA" />}
       {...chrome}
     >
       <StatValue
@@ -366,15 +335,10 @@ export function CareerWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Pipeline"
-      icon={<Briefcase className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/career"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Open <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="career"
+      solid
+      icon={<Briefcase className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/career" label="Open career" />}
       {...chrome}
     >
       <StatValue
@@ -413,15 +377,9 @@ export function RatingWidget({ size, ...chrome }: WidgetProps) {
     <WidgetFrame
       size={size}
       title="Contest rating"
-      icon={<Trophy className="h-3.5 w-3.5" strokeWidth={2} />}
-      action={
-        <Link
-          to="/coding"
-          className="inline-flex items-center gap-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Open <ChevronRight className="h-3 w-3" />
-        </Link>
-      }
+      area="coding"
+      icon={<Trophy className="h-4 w-4" strokeWidth={2.25} />}
+      action={<WidgetLink to="/coding" label="Open coding" />}
       {...chrome}
     >
       <StatValue

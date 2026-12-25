@@ -40,15 +40,15 @@ export function DashboardGuidance() {
         <Link
           to="/habits"
           className={cn(
-            "pressable flex w-full items-center gap-3 border-l-2 border-primary bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-2 active:scale-[0.99]",
+            "pressable flex w-full items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-2 active:scale-[0.99]",
           )}
         >
           <Sparkles className="h-4 w-4 shrink-0 text-[var(--primary-glow)]" strokeWidth={1.9} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[12.5px] font-semibold">
+            <span className="block text-[13px] font-semibold">
               A tiny restart for {recoveryHabit.title}
             </span>
-            <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+            <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">
               Two missed days are not a reset. Try the smallest version today — even two minutes
               counts.
             </span>
@@ -60,12 +60,12 @@ export function DashboardGuidance() {
       {protectStreak ? (
         <Link
           to="/habits"
-          className="pressable flex w-full items-center gap-3 border-l-2 border-primary bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-2 active:scale-[0.99]"
+          className="pressable flex w-full items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-2 active:scale-[0.99]"
         >
           <BellRing className="h-4 w-4 shrink-0 text-[var(--primary-glow)]" strokeWidth={1.9} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[12.5px] font-semibold">Protect your streak</span>
-            <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+            <span className="block text-[13px] font-semibold">Protect your streak</span>
+            <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">
               {incompleteHabits.length} habit{incompleteHabits.length === 1 ? "" : "s"} still need a
               check-in. One small win keeps the chain alive.
             </span>

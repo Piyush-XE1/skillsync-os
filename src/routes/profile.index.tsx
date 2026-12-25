@@ -255,21 +255,21 @@ function ProfilePage() {
 
   return (
     <AppShell>
-      <PageHeader eyebrow="You" title="Profile." />
+      <PageHeader title="Profile" />
 
-      <div className="space-y-6 px-5 lg:px-2">
+      <div className="space-y-6 px-3 lg:px-0">
         {/* Identity */}
         <Card className="relative overflow-hidden p-5">
           <div className="relative flex items-center gap-4">
             <button
               onClick={() => avatarFileRef.current?.click()}
-              className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-white/[0.04] text-[20px] font-semibold text-white ring-1 ring-white/[0.08] transition-transform active:scale-95"
+              className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-foreground/[0.04] text-[20px] font-semibold text-white ring-1 ring-foreground/[0.08] transition-transform active:scale-95"
               aria-label="Change profile picture"
             >
               {hydrated && profile.avatar ? (
                 <img src={profile.avatar} alt="Avatar" className="h-full w-full object-cover" />
               ) : (
-                <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] text-primary-foreground">
+                <span className="flex h-full w-full items-center justify-center bg-primary text-primary-foreground">
                   {initials}
                 </span>
               )}
@@ -280,11 +280,11 @@ function ProfilePage() {
                   {hydrated ? profile.name || "Learner" : "…"}
                 </div>
               </div>
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
                 <button onClick={openNameEditor} className="underline-offset-2 hover:underline">
                   Edit name
                 </button>
-                <span className="text-white/10">·</span>
+                <span className="text-foreground/10">·</span>
                 <button
                   onClick={() => avatarFileRef.current?.click()}
                   className="inline-flex items-center gap-1 underline-offset-2 hover:underline"
@@ -293,7 +293,7 @@ function ProfilePage() {
                 </button>
                 {hydrated && profile.avatar ? (
                   <>
-                    <span className="text-white/10">·</span>
+                    <span className="text-foreground/10">·</span>
                     <button
                       onClick={() => updateProfile({ avatar: "" })}
                       className="text-[var(--danger)] underline-offset-2 hover:underline"
@@ -327,8 +327,8 @@ function ProfilePage() {
                 v: hydrated ? `${Math.round(focusTotal / 60)}h` : "—",
               },
             ].map((s) => (
-              <div key={s.k} className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-3">
-                <div className="text-[11px] text-muted-foreground">{s.k}</div>
+              <div key={s.k} className="rounded-2xl border border-transparent bg-surface-2 p-3">
+                <div className="text-[12px] text-muted-foreground">{s.k}</div>
                 <div className="mt-1 text-[18px] font-semibold tracking-tight">{s.v}</div>
               </div>
             ))}
@@ -344,12 +344,12 @@ function ProfilePage() {
           <Card className="overflow-hidden p-0">
             {goals.length === 0 ? (
               <div className="flex items-center justify-between gap-4 p-4">
-                <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+                <p className="text-[13px] leading-relaxed text-muted-foreground">
                   No aims yet. Add what you are working on — gym, academics, or daily habits.
                 </p>
                 <Link
                   to="/goals"
-                  className="shrink-0 rounded-[5px] border border-border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground transition-colors hover:border-primary/50"
+                  className="shrink-0 rounded-md border border-border px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-primary/50"
                 >
                   Add
                 </Link>
@@ -360,10 +360,10 @@ function ProfilePage() {
                   <Link
                     key={goal.id}
                     to="/goals"
-                    className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-white/[0.025]"
+                    className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-foreground/[0.025]"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] bg-[color-mix(in_oklab,var(--primary)_10%,transparent)] text-primary">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_oklab,var(--primary)_10%,transparent)] text-primary">
                         <SemanticIcon
                           value={goal.emoji}
                           fallback={DEFAULT_GOAL_ICON}
@@ -394,7 +394,7 @@ function ProfilePage() {
             </div>
             <div className="flex-1">
               <div className="text-[14px] font-semibold tracking-tight">View analytics</div>
-              <div className="text-[12px] text-muted-foreground">
+              <div className="text-[13px] text-muted-foreground">
                 Learning, projects and habit trends
               </div>
             </div>
@@ -404,12 +404,12 @@ function ProfilePage() {
             to="/habits"
             className="card-surface flex items-center gap-3 p-4 transition-all active:scale-[0.98]"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.04]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-foreground/[0.04]">
               <Activity className="h-5 w-5 text-muted-foreground" strokeWidth={1.75} />
             </div>
             <div className="flex-1">
               <div className="text-[14px] font-semibold tracking-tight">Operation Rebirth</div>
-              <div className="text-[12px] text-muted-foreground">Daily habit tracking</div>
+              <div className="text-[13px] text-muted-foreground">Daily habit tracking</div>
             </div>
             <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
           </Link>
@@ -418,12 +418,12 @@ function ProfilePage() {
               to="/expenses"
               className="card-surface flex items-center gap-3 p-4 transition-all active:scale-[0.98]"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.04]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-foreground/[0.04]">
                 <Wallet className="h-5 w-5 text-muted-foreground" strokeWidth={1.75} />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-[14px] font-semibold tracking-tight">Expense Manager</div>
-                <div className="text-[12px] text-muted-foreground">
+                <div className="text-[13px] text-muted-foreground">
                   Track monthly credits and debits
                 </div>
               </div>
@@ -445,7 +445,7 @@ function ProfilePage() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-[14px] font-semibold tracking-tight">Focus timer</div>
-                <div className="text-[12px] text-muted-foreground">
+                <div className="text-[13px] text-muted-foreground">
                   {focusTotal > 0
                     ? `${focusTotal} minutes of deep work logged`
                     : "Pomodoro sessions and deep-work stats"}
@@ -459,12 +459,12 @@ function ProfilePage() {
               to="/cgpa"
               className="card-surface flex items-center gap-3 p-4 transition-all active:scale-[0.98]"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.04]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-foreground/[0.04]">
                 <Award className="h-5 w-5 text-muted-foreground" strokeWidth={1.75} />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-[14px] font-semibold tracking-tight">CGPA tracker</div>
-                <div className="text-[12px] text-muted-foreground">
+                <div className="text-[13px] text-muted-foreground">
                   Semester-wise grades & target simulator
                 </div>
               </div>
@@ -488,7 +488,7 @@ function ProfilePage() {
                 <div className="text-[14px] font-semibold tracking-tight">Home screen widgets</div>
                 <Chip>3</Chip>
               </div>
-              <div className="text-[12px] text-muted-foreground">
+              <div className="text-[13px] text-muted-foreground">
                 Sticky note, expense logger, and habit check-in
               </div>
             </div>
@@ -510,7 +510,7 @@ function ProfilePage() {
                 className={
                   "absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--surface)] " +
                   (backupStatus.tone === "green"
-                    ? "bg-emerald-400"
+                    ? "bg-success"
                     : backupStatus.tone === "yellow"
                       ? "bg-amber-400"
                       : backupStatus.tone === "red"
@@ -521,7 +521,7 @@ function ProfilePage() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-semibold tracking-tight">Backup &amp; Restore</div>
-              <div className="truncate text-[12px] text-muted-foreground">
+              <div className="truncate text-[13px] text-muted-foreground">
                 {lastBackupMeta
                   ? `${backupStatus.label} · ${formatRelative(lastBackupMeta.createdAt)}`
                   : "Nothing saved yet — make the first copy"}
@@ -538,12 +538,12 @@ function ProfilePage() {
             to="/profile/modules"
             className="card-surface flex items-center gap-3 p-4 transition-all active:scale-[0.98]"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.04]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-foreground/[0.04]">
               <SlidersHorizontal className="h-5 w-5 text-muted-foreground" strokeWidth={1.75} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-semibold tracking-tight">Optional modules</div>
-              <div className="text-[12px] text-muted-foreground">
+              <div className="text-[13px] text-muted-foreground">
                 Enable or hide workspace modules
               </div>
             </div>
@@ -555,7 +555,7 @@ function ProfilePage() {
         <section className="space-y-3">
           <SectionHeader title="Preferences" />
           <Card className="p-2">
-            <div className="divide-y divide-white/[0.05]">
+            <div className="divide-y divide-foreground/[0.05]">
               <Link to="/profile/notifications" className="block">
                 <SettingRow
                   icon={Bell}
@@ -631,7 +631,7 @@ function ProfilePage() {
           {/* Developer mode explainer */}
           <Card className="p-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.03]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.03]">
                 <Code2 className="h-[16px] w-[16px] text-muted-foreground" strokeWidth={1.75} />
               </span>
               <div className="min-w-0 flex-1">
@@ -643,24 +643,24 @@ function ProfilePage() {
                     label="Developer mode"
                   />
                 </div>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                   Unlocks tools built for power-users and testing.
                 </p>
-                <ul className="mt-3 space-y-1.5 text-[12.5px] text-muted-foreground">
+                <ul className="mt-3 space-y-1.5 text-[13px] text-muted-foreground">
                   <li className="flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-white/30" />
+                    <span className="h-1 w-1 rounded-full bg-foreground/30" />
                     Raw JSON data viewer
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-white/30" />
+                    <span className="h-1 w-1 rounded-full bg-foreground/30" />
                     Storage size & diagnostics
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-white/30" />
+                    <span className="h-1 w-1 rounded-full bg-foreground/30" />
                     Reset to demo (seed) data
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-white/30" />
+                    <span className="h-1 w-1 rounded-full bg-foreground/30" />
                     Roadmap import helpers &amp; experimental features
                   </li>
                 </ul>
@@ -670,10 +670,10 @@ function ProfilePage() {
 
           {preferences.developerMode ? (
             <Card className="p-2">
-              <div className="px-3 pb-1 pt-2 text-[11px] uppercase tracking-wider text-muted-foreground">
+              <div className="px-3 pb-1 pt-2 text-[12px] text-muted-foreground">
                 Developer tools
               </div>
-              <div className="divide-y divide-white/[0.05]">
+              <div className="divide-y divide-foreground/[0.05]">
                 <SettingRow
                   icon={HardDrive}
                   label="Storage size"
@@ -699,14 +699,13 @@ function ProfilePage() {
         <section className="space-y-3">
           <SectionHeader title="About" />
           <Card className="relative overflow-hidden p-5">
-            <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[var(--primary)]/15 blur-3xl" />
             <div className="relative flex items-start gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl gradient-primary">
                 <Sparkles className="h-5 w-5 text-white" strokeWidth={1.75} />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-[15px] font-semibold tracking-tight">SkillSync OS</div>
-                <div className="text-[12.5px] text-muted-foreground">
+                <div className="text-[13px] text-muted-foreground">
                   Your personal growth operating system.
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -719,7 +718,7 @@ function ProfilePage() {
                 </div>
               </div>
             </div>
-            <div className="relative mt-4 grid grid-cols-2 gap-2 text-[12px]">
+            <div className="relative mt-4 grid grid-cols-2 gap-2 text-[13px]">
               <AboutStat icon={Info} label="Build" value={`v${APP_VERSION}`} />
               <AboutStat
                 icon={HardDrive}
@@ -727,7 +726,7 @@ function ProfilePage() {
                 value={hydrated ? formatBytes(storageSize) : "—"}
               />
             </div>
-            <p className="relative mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
+            <p className="relative mt-4 text-[12px] leading-relaxed text-muted-foreground">
               Built for daily use. No accounts, no tracking, no cloud — every roadmap, note and
               habit stays on your device.
             </p>
@@ -738,16 +737,16 @@ function ProfilePage() {
                 sound.open();
                 requestLaunchReplay();
               }}
-              className="pressable relative mt-4 flex w-full items-center gap-3 rounded-[16px] border border-white/[0.08] bg-white/[0.03] p-3.5 text-left transition-colors hover:border-[color-mix(in_oklab,var(--primary)_30%,transparent)]"
+              className="pressable relative mt-4 flex w-full items-center gap-3 rounded-[16px] border border-transparent bg-surface-2 p-3.5 text-left transition-colors hover:border-[color-mix(in_oklab,var(--primary)_30%,transparent)]"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-white/[0.05]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-foreground/[0.05]">
                 <RotateCcw className="h-4 w-4 text-muted-foreground" strokeWidth={1.8} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-semibold tracking-tight">
                   Replay opening experience
                 </span>
-                <span className="block text-[11.5px] text-muted-foreground">
+                <span className="block text-[12px] text-muted-foreground">
                   Play the full SkillSync brand sequence
                 </span>
               </span>
@@ -755,16 +754,16 @@ function ProfilePage() {
             </button>
             <Link
               to="/showcase"
-              className="pressable relative mt-4 flex items-center gap-3 rounded-[16px] border border-white/[0.08] bg-white/[0.03] p-3.5 transition-colors hover:border-[color-mix(in_oklab,var(--primary)_30%,transparent)]"
+              className="pressable relative mt-4 flex items-center gap-3 rounded-[16px] border border-transparent bg-surface-2 p-3.5 transition-colors hover:border-[color-mix(in_oklab,var(--primary)_30%,transparent)]"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-white/[0.05]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[13px] bg-foreground/[0.05]">
                 <Rocket className="h-4 w-4 text-muted-foreground" strokeWidth={1.8} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-semibold tracking-tight">
                   Project showcase
                 </span>
-                <span className="block text-[11.5px] text-muted-foreground">
+                <span className="block text-[12px] text-muted-foreground">
                   Architecture, metrics and a one-tap demo workspace
                 </span>
               </span>
@@ -773,7 +772,7 @@ function ProfilePage() {
           </Card>
         </section>
 
-        <p className="pb-4 text-center text-[11px] text-muted-foreground">
+        <p className="pb-4 text-center text-[12px] text-muted-foreground">
           SkillSync · Made for the long game.
         </p>
       </div>
@@ -784,10 +783,10 @@ function ProfilePage() {
           it.
         </p>
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-3 rounded-[18px] border border-border bg-white/[0.03] px-4 py-3.5">
+          <div className="flex items-center justify-between gap-3 rounded-[18px] border border-transparent bg-surface-2 px-4 py-3.5">
             <div className="min-w-0">
               <div className="text-[14px] font-semibold tracking-tight">Haptics</div>
-              <div className="text-[12px] text-muted-foreground">
+              <div className="text-[13px] text-muted-foreground">
                 {hapticsSupported() ? "Supported on this device" : "Not supported on this device"}
               </div>
             </div>
@@ -800,7 +799,7 @@ function ProfilePage() {
 
           <div
             className={
-              "rounded-[18px] border border-border bg-white/[0.03] p-4 transition-opacity " +
+              "rounded-[18px] border border-transparent bg-surface-2 p-4 transition-opacity " +
               ((preferences.haptics ?? true) ? "" : "pointer-events-none opacity-40")
             }
           >
@@ -817,10 +816,10 @@ function ProfilePage() {
                       haptics.selection();
                     }}
                     className={
-                      "rounded-[12px] py-2.5 text-[12.5px] font-medium capitalize transition-all active:scale-[0.97] " +
+                      "rounded-[12px] py-2.5 text-[13px] font-medium capitalize transition-all active:scale-[0.97] " +
                       (active
                         ? "gradient-primary text-primary-foreground shadow-[var(--shadow-glow)]"
-                        : "bg-white/[0.05] text-muted-foreground")
+                        : "bg-foreground/[0.05] text-muted-foreground")
                     }
                   >
                     {lvl}
@@ -838,10 +837,10 @@ function ProfilePage() {
           downloaded. Everything is mixed live from oscillators, so it stays tiny and instant.
         </p>
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-3 rounded-[18px] border border-border bg-white/[0.03] px-4 py-3.5">
+          <div className="flex items-center justify-between gap-3 rounded-[18px] border border-transparent bg-surface-2 px-4 py-3.5">
             <div className="min-w-0">
               <div className="text-[14px] font-semibold tracking-tight">Interface sounds</div>
-              <div className="text-[12px] text-muted-foreground">
+              <div className="text-[13px] text-muted-foreground">
                 {soundSupported() ? "Supported on this device" : "Not supported on this device"}
               </div>
             </div>
@@ -857,13 +856,13 @@ function ProfilePage() {
 
           <div
             className={
-              "rounded-[18px] border border-border bg-white/[0.03] p-4 transition-opacity " +
+              "rounded-[18px] border border-transparent bg-surface-2 p-4 transition-opacity " +
               ((preferences.sound ?? true) ? "" : "pointer-events-none opacity-40")
             }
           >
             <div className="flex items-center justify-between">
               <span className="text-[13px] font-semibold tracking-tight">Volume</span>
-              <span className="text-[12px] tabular-nums text-muted-foreground">
+              <span className="text-[13px] tabular-nums text-muted-foreground">
                 {Math.round((preferences.soundVolume ?? 0.7) * 100)}%
               </span>
             </div>
@@ -876,9 +875,9 @@ function ProfilePage() {
               aria-label="Interface sound volume"
               onChange={(e) => updatePreferences({ soundVolume: Number(e.target.value) / 100 })}
               onPointerUp={() => previewSound("tap")}
-              className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/[0.09] accent-[var(--primary)]"
+              className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-foreground/[0.09] accent-[var(--primary)]"
             />
-            <div className="mt-2 flex justify-between text-[10.5px] uppercase tracking-wider text-muted-foreground/70">
+            <div className="mt-2 flex justify-between text-[12px] text-muted-foreground/70">
               <span>Subtle</span>
               <span>Balanced</span>
               <span>Bold</span>
@@ -887,7 +886,7 @@ function ProfilePage() {
 
           <div
             className={
-              "rounded-[18px] border border-border bg-white/[0.03] p-4 transition-opacity " +
+              "rounded-[18px] border border-transparent bg-surface-2 p-4 transition-opacity " +
               ((preferences.sound ?? true) ? "" : "pointer-events-none opacity-40")
             }
           >
@@ -901,7 +900,7 @@ function ProfilePage() {
                     haptics.selection();
                     previewSound(cue);
                   }}
-                  className="pressable rounded-full border border-white/[0.07] bg-white/[0.03] px-3 py-1.5 text-[12px] font-medium text-muted-foreground transition-colors hover:border-[color-mix(in_oklab,var(--primary)_40%,transparent)] hover:text-foreground"
+                  className="pressable rounded-full border border-transparent bg-surface-2 px-3 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:border-[color-mix(in_oklab,var(--primary)_40%,transparent)] hover:text-foreground"
                 >
                   {SOUND_CUES[cue].label}
                 </button>
@@ -909,7 +908,7 @@ function ProfilePage() {
             </div>
           </div>
 
-          <p className="text-[11.5px] leading-relaxed text-muted-foreground">
+          <p className="text-[12px] leading-relaxed text-muted-foreground">
             The Focus timer has its own completion-chime switch under the timer's settings icon; it
             follows this master volume too.
           </p>
@@ -935,7 +934,7 @@ function ProfilePage() {
                   updatePreferences({ graphicsQuality: option.id });
                 }}
                 className={
-                  "flex w-full items-center justify-between gap-3 rounded-[8px] border px-4 py-3.5 text-left transition-colors " +
+                  "flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors " +
                   (active
                     ? "border-[color-mix(in_oklab,var(--primary)_55%,var(--border))] bg-[color-mix(in_oklab,var(--primary)_8%,var(--surface))]"
                     : "border-border bg-surface")
@@ -943,7 +942,7 @@ function ProfilePage() {
               >
                 <span className="min-w-0">
                   <span className="block text-[13px] font-semibold">{option.label}</span>
-                  <span className="mt-0.5 block text-[11.5px] leading-relaxed text-muted-foreground">
+                  <span className="mt-0.5 block text-[12px] leading-relaxed text-muted-foreground">
                     {option.description}
                   </span>
                 </span>
@@ -971,7 +970,7 @@ function ProfilePage() {
         title="Edit profile"
       >
         <div className="space-y-3">
-          <label className="block text-[12px] text-muted-foreground">Name</label>
+          <label className="block text-[13px] text-muted-foreground">Name</label>
           <TextField
             autoFocus
             value={nameDraft}
@@ -1002,18 +1001,18 @@ function ProfilePage() {
         className="max-h-[92dvh]"
       >
         <div className="space-y-3">
-          <div className="flex items-center justify-between text-[12px] text-muted-foreground">
+          <div className="flex items-center justify-between text-[13px] text-muted-foreground">
             <span>{formatBytes(storageSize)} in localStorage</span>
             <button
               onClick={() => {
                 navigator.clipboard?.writeText(jsonPreview).catch(() => {});
               }}
-              className="rounded-lg bg-white/[0.04] px-2.5 py-1 text-[11.5px] font-medium text-foreground active:scale-95"
+              className="rounded-lg bg-foreground/[0.04] px-2.5 py-1 text-[12px] font-medium text-foreground active:scale-95"
             >
               Copy
             </button>
           </div>
-          <pre className="max-h-[65dvh] overflow-auto rounded-xl border border-white/[0.06] bg-black/40 p-3 text-[11px] leading-relaxed text-muted-foreground">
+          <pre className="max-h-[65dvh] overflow-auto rounded-xl border border-border bg-black/40 p-3 text-[12px] leading-relaxed text-muted-foreground">
             {jsonPreview}
           </pre>
         </div>
@@ -1026,17 +1025,17 @@ function ProfilePage() {
         title="Unlock developer mode"
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3">
+          <div className="flex items-start gap-3 rounded-2xl border border-transparent bg-surface-2 p-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/15 text-[var(--primary-glow)]">
               <Lock className="h-4 w-4" strokeWidth={1.75} />
             </span>
-            <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               Developer mode unlocks raw data access and destructive reset tools. Type your profile
               name to confirm it's really you.
             </p>
           </div>
           <div className="space-y-1.5">
-            <label className="block text-[12px] text-muted-foreground">Your profile name</label>
+            <label className="block text-[13px] text-muted-foreground">Your profile name</label>
             <TextField
               autoFocus
               placeholder={profile.name || "Your name"}
@@ -1064,19 +1063,19 @@ function ProfilePage() {
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--danger)]/15 text-[var(--danger)]">
               <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
             </span>
-            <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               {resetMode === "all"
                 ? "This will permanently erase every roadmap, note, project, planner task, habit log and profile change on this device."
                 : "Your current data will be replaced with the starter demo content. This cannot be undone."}
             </p>
           </div>
-          <p className="text-[12.5px] text-muted-foreground">
+          <p className="text-[13px] text-muted-foreground">
             You'll be asked to type a confirmation phrase on the next step.
           </p>
           <div className="flex gap-2">
             <button
               onClick={closeReset}
-              className="flex-1 rounded-xl border border-white/[0.08] py-2.5 text-[13.5px] font-medium text-foreground active:scale-[0.97]"
+              className="flex-1 rounded-xl border border-border py-2.5 text-[13.5px] font-medium text-foreground active:scale-[0.97]"
             >
               No, cancel
             </button>
@@ -1101,12 +1100,12 @@ function ProfilePage() {
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--danger)]/15 text-[var(--danger)]">
               <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
             </span>
-            <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               This action is permanent. To proceed, type the phrase below exactly and press Confirm.
             </p>
           </div>
           <div className="space-y-1.5">
-            <label className="block text-[12px] text-muted-foreground">
+            <label className="block text-[13px] text-muted-foreground">
               Type <span className="font-mono text-foreground">{resetPhrase}</span>
             </label>
             <TextField
@@ -1125,7 +1124,7 @@ function ProfilePage() {
           <div className="flex gap-2">
             <button
               onClick={closeReset}
-              className="flex-1 rounded-xl border border-white/[0.08] py-2.5 text-[13.5px] font-medium text-foreground active:scale-[0.97]"
+              className="flex-1 rounded-xl border border-border py-2.5 text-[13.5px] font-medium text-foreground active:scale-[0.97]"
             >
               Cancel
             </button>
@@ -1154,11 +1153,11 @@ function AboutStat({
   value: string;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-3 py-2">
+    <div className="flex items-center gap-2 rounded-xl border border-transparent bg-surface-2 px-3 py-2">
       <Icon className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.75} />
       <div className="min-w-0 flex-1">
-        <div className="text-[10.5px] uppercase tracking-wider text-muted-foreground">{label}</div>
-        <div className="truncate text-[12.5px] font-medium">{value}</div>
+        <div className="text-[12px] text-muted-foreground">{label}</div>
+        <div className="truncate text-[13px] font-medium">{value}</div>
       </div>
     </div>
   );
@@ -1177,7 +1176,7 @@ function SettingRow({
 }) {
   return (
     <div className="flex items-center gap-3 rounded-xl px-3 py-3">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03]">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground/[0.03]">
         <Icon className="h-[16px] w-[16px] text-muted-foreground" strokeWidth={1.75} />
       </span>
       <span className="flex-1 text-[14px] font-medium">{label}</span>
@@ -1200,14 +1199,14 @@ function SettingButtonRow({
   return (
     <button
       onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-white/[0.02]"
+      className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-foreground/[0.02]"
     >
       <span
         className={
           "flex h-9 w-9 items-center justify-center rounded-xl " +
           (danger
             ? "bg-[var(--danger)]/10 text-[var(--danger)]"
-            : "bg-white/[0.03] text-muted-foreground")
+            : "bg-foreground/[0.03] text-muted-foreground")
         }
       >
         <Icon className="h-[16px] w-[16px]" strokeWidth={1.75} />

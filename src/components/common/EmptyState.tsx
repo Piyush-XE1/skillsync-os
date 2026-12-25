@@ -13,12 +13,12 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="animate-float-in col-span-full flex flex-col items-center justify-center gap-4 rounded-[8px] border border-dashed border-border-strong bg-card px-6 py-12 text-center">
-      <div className="icon-tile-accent h-12 w-12 rounded-[6px]">
+    <div className="animate-float-in col-span-full flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-border-strong bg-card px-6 py-12 text-center">
+      <div className="icon-tile-accent h-12 w-12 rounded-xl">
         <Icon className="h-5 w-5" strokeWidth={1.6} />
       </div>
       <div className="space-y-1.5">
-        <div className="font-editorial text-[21px] font-normal leading-tight tracking-[-0.025em] text-foreground">
+        <div className="font-editorial text-[21px] leading-tight tracking-[-0.025em] text-foreground">
           {title}
         </div>
         {hint ? (

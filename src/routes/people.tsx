@@ -161,21 +161,21 @@ function PeoplePage() {
         eyebrow={
           <Link to="/profile" className="page-back-link" aria-label="Back to profile">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="truncate">Private journal</span>
+            <span className="truncate">Profile</span>
           </Link>
         }
-        title="People I Met."
+        title="People I Met"
         subtitle="A quiet place to remember people and the lessons you took from them. Only you can see these notes."
         right={<PrimaryAction label="Add person" onClick={openAdd} />}
       />
 
-      <div className="space-y-4 px-5 pb-24 lg:px-2">
+      <div className="space-y-4 px-3 pb-24 lg:px-0">
         <Card className="p-4">
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-primary/30 bg-primary/10 text-primary-glow">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-primary/10 text-primary-glow">
               <Users className="h-4 w-4" strokeWidth={1.7} />
             </span>
-            <p className="text-[12px] leading-relaxed text-muted-foreground">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               This is a personal learning journal, not a social network. Nothing is shared, scored,
               inferred or sent anywhere. Write only what you want to remember.
             </p>
@@ -211,7 +211,7 @@ function PeoplePage() {
             aria-label="Sort people"
             value={sort}
             onChange={(event) => setSort(event.target.value as PeopleSort)}
-            className="font-numerical h-10 rounded-[4px] border border-border bg-background px-3 text-[9px] font-semibold uppercase tracking-[0.08em] text-foreground"
+            className="font-numerical h-10 rounded-xl bg-surface px-3 text-[13px] font-semibold text-foreground"
           >
             <option value="recent">Most recently met</option>
             <option value="alphabetical">Alphabetical</option>
@@ -225,10 +225,10 @@ function PeoplePage() {
                 onClick={() => setTagFilter(tag)}
                 aria-pressed={(tag ?? null) === tagFilter}
                 className={cn(
-                  "font-numerical min-h-10 shrink-0 rounded-[4px] border px-3 py-2 text-[9px] font-medium uppercase tracking-[0.08em] transition-colors",
+                  "font-numerical min-h-10 shrink-0 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors",
                   tagFilter === tag
-                    ? "border-primary bg-[color-mix(in_oklab,var(--primary)_10%,var(--surface))] text-primary-glow"
-                    : "border-border bg-background text-muted-foreground hover:border-border-strong hover:text-foreground",
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-surface text-muted-foreground hover:text-foreground",
                 )}
               >
                 {tag ?? "All"}
@@ -302,7 +302,7 @@ function PeoplePage() {
       >
         <div className="space-y-4">
           <label className="block space-y-1.5">
-            <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            <span className="font-numerical text-[11px] font-medium text-muted-foreground">
               Name *
             </span>
             <TextField
@@ -315,7 +315,7 @@ function PeoplePage() {
 
           {TEXT_FIELDS.map(({ key, rows, placeholder }) => (
             <label key={key} className="block space-y-1.5">
-              <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+              <span className="font-numerical text-[11px] font-medium text-muted-foreground">
                 {PERSON_FIELD_LABELS[key]}
               </span>
               {rows ? (
@@ -340,7 +340,7 @@ function PeoplePage() {
           ))}
 
           <label className="block space-y-1.5">
-            <span className="font-numerical text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            <span className="font-numerical text-[11px] font-medium text-muted-foreground">
               {PERSON_FIELD_LABELS.dateMet}
             </span>
             <TextField
@@ -353,7 +353,7 @@ function PeoplePage() {
           </label>
 
           <div className="space-y-1.5">
-            <span className="font-numerical block text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            <span className="font-numerical block text-[11px] font-medium text-muted-foreground">
               Tags
             </span>
             <TagPicker

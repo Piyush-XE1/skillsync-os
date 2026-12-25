@@ -36,7 +36,7 @@ describe("AppLaunchScreen", () => {
       );
       await new Promise((resolve) => setTimeout(resolve, 30));
     });
-    expect(container.textContent).toContain("Less visual noise. More meaning.");
+    expect(container.textContent).toContain("Everything you are working on, in one place.");
 
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 500));

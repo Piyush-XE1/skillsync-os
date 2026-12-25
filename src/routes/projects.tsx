@@ -74,8 +74,7 @@ function ProjectsPage() {
   return (
     <AppShell>
       <PageHeader
-        eyebrow="Workspace"
-        title="Projects."
+        title="Projects"
         subtitle={
           projects.length === 0
             ? "Everything you're building, in one place."
@@ -84,7 +83,7 @@ function ProjectsPage() {
         right={<PrimaryAction label="Add Project" onClick={createProject} />}
       />
 
-      <div className="mb-5 flex gap-2 px-5 lg:px-2">
+      <div className="mb-5 flex gap-2 px-3 lg:px-0">
         {(["all", "planning", "active", "done"] as Filter[]).map((f) => {
           const active = filter === f;
           return (
@@ -92,9 +91,9 @@ function ProjectsPage() {
               key={f}
               onClick={() => setFilter(f)}
               className={
-                "rounded-full border px-3 py-1.5 text-[12px] font-medium capitalize transition-colors " +
+                "rounded-full border px-3 py-1.5 text-[13px] font-medium capitalize transition-colors " +
                 (active
-                  ? "border-white/10 bg-white/[0.06] text-foreground"
+                  ? "border-border bg-foreground/[0.06] text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground/80")
               }
             >
@@ -104,7 +103,7 @@ function ProjectsPage() {
         })}
       </div>
 
-      <div className="auto-grid px-5 lg:px-2">
+      <div className="auto-grid px-3 lg:px-0">
         {hydrated && filtered.length === 0 ? (
           <EmptyState
             icon={FolderKanban}
@@ -132,9 +131,7 @@ function ProjectsPage() {
         {current ? (
           <div className="space-y-5">
             <div className="space-y-2">
-              <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                Title
-              </label>
+              <label className="text-[12px] text-muted-foreground">Title</label>
               <TextField
                 value={current.title}
                 onChange={(e) => updateProject(current.id, { title: e.target.value })}
@@ -142,9 +139,7 @@ function ProjectsPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                Description
-              </label>
+              <label className="text-[12px] text-muted-foreground">Description</label>
               <TextArea
                 rows={3}
                 value={current.description}
@@ -154,9 +149,7 @@ function ProjectsPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                  Status
-                </label>
+                <label className="text-[12px] text-muted-foreground">Status</label>
                 <select
                   value={current.status}
                   onChange={(e) => {
@@ -170,7 +163,7 @@ function ProjectsPage() {
                       sound.select();
                     }
                   }}
-                  className="w-full rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2.5 text-[13.5px] outline-none"
+                  className="w-full rounded-xl border border-transparent bg-surface-2 px-3 py-2.5 text-[13.5px] outline-none"
                 >
                   <option value="planning">Planning</option>
                   <option value="active">Active</option>
@@ -178,9 +171,7 @@ function ProjectsPage() {
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                  Deadline
-                </label>
+                <label className="text-[12px] text-muted-foreground">Deadline</label>
                 <TextField
                   type="date"
                   value={current.deadline ?? ""}
@@ -195,10 +186,8 @@ function ProjectsPage() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                  Progress
-                </label>
-                <span className="text-[12px] text-muted-foreground">{current.progress}%</span>
+                <label className="text-[12px] text-muted-foreground">Progress</label>
+                <span className="text-[13px] text-muted-foreground">{current.progress}%</span>
               </div>
               <input
                 type="range"
@@ -223,9 +212,7 @@ function ProjectsPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                Tech stack
-              </label>
+              <label className="text-[12px] text-muted-foreground">Tech stack</label>
               <div className="flex flex-wrap gap-1.5">
                 {current.techStack.map((t, i) => (
                   <button
@@ -236,7 +223,7 @@ function ProjectsPage() {
                       });
                       sound.trash();
                     }}
-                    className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-1 text-[10.5px] font-medium text-muted-foreground"
+                    className="rounded-md border border-transparent bg-surface-2 px-2 py-1 text-[12px] font-medium text-muted-foreground"
                   >
                     {t} ×
                   </button>
@@ -275,9 +262,7 @@ function ProjectsPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                GitHub URL
-              </label>
+              <label className="text-[12px] text-muted-foreground">GitHub URL</label>
               <div className="flex gap-2">
                 <TextField
                   value={current.githubUrl}
@@ -290,7 +275,7 @@ function ProjectsPage() {
                     target="_blank"
                     rel="noreferrer"
                     aria-disabled={!isSafeUrl(current.githubUrl)}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-muted-foreground"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-foreground/[0.04] text-muted-foreground"
                   >
                     <ExternalLink className="h-4 w-4" />
                   </a>
@@ -299,9 +284,7 @@ function ProjectsPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                Tasks
-              </label>
+              <label className="text-[12px] text-muted-foreground">Tasks</label>
               <div className="space-y-1.5">
                 {current.tasks.map((t) => (
                   <div key={t.id} className="flex items-center gap-2">
@@ -374,9 +357,7 @@ function ProjectsPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                Notes
-              </label>
+              <label className="text-[12px] text-muted-foreground">Notes</label>
               <TextArea
                 rows={4}
                 value={current.notes}
