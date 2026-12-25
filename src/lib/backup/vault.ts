@@ -343,6 +343,17 @@ export async function saveCloudToken(provider: CloudProvider, token: string | nu
   else await kvDelete(key);
 }
 
+/** Password for cloud copies. Stays on this device, like the cloud tokens. */
+const CLOUD_PASSWORD_KEY = "cloud.password";
+
+export async function loadCloudPassword(): Promise<string | null> {
+  return (await kvGet<string>(CLOUD_PASSWORD_KEY)) ?? null;
+}
+
+export async function saveCloudPassword(password: string): Promise<void> {
+  await kvSet(CLOUD_PASSWORD_KEY, password);
+}
+
 // ============================================================================
 // ONE-TIME CLEANUP OF THE OLD BACKUP LAYOUT
 // ============================================================================

@@ -199,14 +199,20 @@ function ShowcasePage() {
   const [busy, setBusy] = useState(false);
 
   const startDemo = () => {
+    if (!loadDemoWorkspace()) {
+      haptics.error();
+      sound.error();
+      toast.error("Demo not loaded", {
+        description:
+          "There is no room to keep your own workspace safe while the demo runs. Nothing was changed.",
+      });
+      return;
+    }
     haptics.success();
     sound.success();
     setBusy(true);
-    const snapshotSaved = loadDemoWorkspace();
     toast.success("Demo workspace loaded", {
-      description: snapshotSaved
-        ? "Your real data is safely stashed — exit the demo any time to get it back."
-        : "Heads up: browser storage is unavailable, so this demo cannot be restored automatically.",
+      description: "Your real data is safely stashed — exit the demo any time to get it back.",
       duration: 5200,
     });
     void navigate({ to: "/" });

@@ -57,9 +57,14 @@
 - Migrations are **additive**: new domains (Focus, CGPA, Coding, Career) start empty
   with safe defaults; existing records are enriched (e.g. planner tasks gain
   `priority`, topics gain `completedAt`).
-- If the full parse fails, `migrate()` re-parses each top-level field against
-  its own schema and keeps the survivors — a corrupted single module can
-  never take down the whole workspace.
+- If the full parse fails, `migrate()` keeps every valid record and drops only
+  the broken ones (`src/lib/salvage.ts`).
+- All reads and writes go through `src/lib/workspace-storage.ts`. It validates
+  on every load, copies an original it could not fully read to
+  `skillsync:recovery:*` before anything overwrites it, and reports failed
+  saves to `DataSafetyNotice` instead of throwing.
+- Open tabs adopt each other's saves through `storage` events, so one tab never
+  writes a stale copy over another's changes.
 
 ## 4. Aims & goals (the anti-gamification decision)
 

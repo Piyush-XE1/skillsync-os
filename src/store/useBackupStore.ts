@@ -57,6 +57,7 @@ import {
   type VaultKind,
   type VaultStats,
   type VaultSummary,
+  loadCloudPassword,
 } from "@/lib/backup/vault";
 import {
   type CloudProviderStatus,
@@ -76,6 +77,7 @@ import {
   type CloudItem,
 } from "@/lib/backup/cloud";
 import type { CloudSetup } from "@/lib/backup/cloud";
+import { getStorageStatus } from "@/lib/workspace-storage";
 
 // ============================================================================
 // TYPES
@@ -243,6 +245,14 @@ function currentAppData(): AppData {
   return AppDataSchema.parse(JSON.parse(raw) as unknown);
 }
 
+/**
+ * While damaged data is waiting for the user's decision, older automatic copies
+ * may be the only good ones left, so none are rotated out.
+ */
+function mayPruneAuto(): boolean {
+  return getStorageStatus().recoveries.length === 0;
+}
+
 async function safeBackend(): Promise<{ backend: BackupState["backend"]; persistent: boolean }> {
   // Touch the vault once so `persistent` reflects reality, not a guess.
   await listVaultRecords({ limit: 1 });
@@ -316,7 +326,7 @@ export const useBackupStore = create<BackupState & BackupActions>((set, get) => 
     const summary = await putVaultRecord({ text: result.text, meta: result.meta, kind });
     if (kind !== "safety") {
       setLastBackupMeta(result.meta);
-      if (kind === "auto") {
+      if (kind === "auto" && mayPruneAuto()) {
         // Rolling copies are disposable: keep exactly the number the user asked for.
         await pruneVaultKind("auto", get().auto.maxSnapshots || 5);
       }
@@ -537,10 +547,17 @@ export const useBackupStore = create<BackupState & BackupActions>((set, get) => 
       // Never stack dialogs: if the "backup created" sheet is still up it steps
       // aside, so there is exactly one modal flow on screen at a time.
       patch({ created: null });
-      const result = await validateAdvancedBackup(
+      let result = await validateAdvancedBackup(
         text,
         meta.password ? { password: meta.password } : {},
       );
+      if (!result.ok && result.needsPassword && meta.source === "cloud" && !meta.password) {
+        // Our own cloud copies open with the password saved on this device; a
+        // new device, or a changed password, falls through to the prompt.
+        const saved = await loadCloudPassword();
+        const opened = saved ? await validateAdvancedBackup(text, { password: saved }) : null;
+        if (opened?.ok) result = opened;
+      }
       if (!result.ok) {
         if (result.needsPassword) {
           patch({
@@ -827,7 +844,7 @@ export const useBackupStore = create<BackupState & BackupActions>((set, get) => 
       const created = await get().create({ kind: "auto", quiet: true });
       if (created) {
         const keep = get().auto.maxSnapshots || 5;
-        await pruneVaultKind("auto", keep);
+        if (mayPruneAuto()) await pruneVaultKind("auto", keep);
         await syncDerivedState();
         toast.success(`Saved a snapshot (${formatBytes(created.meta.sizeBytes)})`);
       }
@@ -837,6 +854,8 @@ export const useBackupStore = create<BackupState & BackupActions>((set, get) => 
       const state = get();
       if (!state.ready || state.busy) return;
       if (!state.auto.enabled) return;
+      // The demo is not the user's data and must not rotate their copies out.
+      if (useAppStore.getState().demoMode) return;
       if (reason !== "changes" && !isAutoBackupDue(state.auto)) return;
 
       const created = await state.create({
@@ -845,7 +864,7 @@ export const useBackupStore = create<BackupState & BackupActions>((set, get) => 
         quiet: true,
       });
       if (!created) return;
-      await pruneVaultKind("auto", state.auto.maxSnapshots || 5);
+      if (mayPruneAuto()) await pruneVaultKind("auto", state.auto.maxSnapshots || 5);
       get().updateAuto({ lastCreatedAt: created.meta.createdAt });
       // The cloud hop already happened inside create().
     },
@@ -952,10 +971,28 @@ export const useBackupStore = create<BackupState & BackupActions>((set, get) => 
         toast.error(message);
         return;
       }
-      const cloudCopy = await createCloudSafeBackup(decoded.backup.data as AppData);
+      // Google Drive copies are always encrypted — that is what the privacy
+      // policy promises — so without a password nothing is uploaded.
+      let cloudText: string;
+      try {
+        const password = await loadCloudPassword();
+        if (!password && provider === "google-drive") {
+          throw new Error("Set a backup password first. Google Drive copies are always encrypted.");
+        }
+        const cloudCopy = await createCloudSafeBackup(
+          decoded.backup.data as AppData,
+          password ?? undefined,
+        );
+        cloudText = cloudCopy.text;
+      } catch (error) {
+        const message = errorMessage(error, "This backup could not be encrypted for upload.");
+        patch({ cloud: { ...get().cloud, busy: null, error: message } });
+        toast.error(message);
+        return;
+      }
       const result = await cloudUpload(provider, {
         filename: cloudFilename(new Date(record.createdAt).toISOString(), record.id),
-        text: cloudCopy.text,
+        text: cloudText,
         fileId: record.cloud?.provider === provider ? record.cloud.fileId : undefined,
       });
 

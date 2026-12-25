@@ -17,6 +17,7 @@ import { OnboardingFocusSheet } from "@/components/layout/OnboardingFocusSheet";
 import { NotificationRunner } from "@/components/notifications/NotificationRunner";
 import { HomeWidgetRunner } from "@/components/widgets/HomeWidgetRunner";
 import { BackupRunner } from "@/components/backup/BackupRunner";
+import { DataSafetyNotice } from "@/components/backup/DataSafetyNotice";
 import { ThemeManager, APPEARANCE_INIT_SCRIPT } from "@/hooks/use-theme";
 
 function NotFoundComponent() {
@@ -175,6 +176,7 @@ function RootComponent() {
       <BackupRunner />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <DataSafetyNotice />
       <Toaster />
     </>
   );

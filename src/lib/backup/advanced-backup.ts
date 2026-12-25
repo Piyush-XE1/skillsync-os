@@ -20,7 +20,7 @@
  */
 
 import { AppDataSchema, type AppData } from "../schema";
-import { migrate } from "../migrations";
+import { migrate, migrateWithReport } from "../migrations";
 import { errorMessage } from "../utils";
 import { APP_VERSION } from "../version";
 import { newId } from "../id";
@@ -690,8 +690,14 @@ export async function createAdvancedBackup(
  * date key is removed entirely (rather than serialized as `null`) and the
  * checksum is recomputed over that exact payload. Validation restores the
  * schema default locally when a person later downloads this copy.
+ *
+ * With a password the redacted payload is also encrypted, so the storage
+ * provider only ever holds ciphertext.
  */
-export async function createCloudSafeBackup(data: AppData): Promise<CreatedBackup> {
+export async function createCloudSafeBackup(
+  data: AppData,
+  password?: string,
+): Promise<CreatedBackup> {
   const redacted = redactCloudPrivateData(data);
   const created = await createAdvancedBackup(redacted, { compression: false });
   const envelope = JSON.parse(created.text) as BackupEnvelope;
@@ -701,6 +707,12 @@ export async function createCloudSafeBackup(data: AppData): Promise<CreatedBacku
   const checksum = await checksumOfData(payload);
   envelope.data = payload;
   envelope.checksum = checksum;
+  if (password) {
+    const { encryptedData, info } = await encryptData(JSON.stringify(payload), password);
+    envelope.data = encryptedData;
+    envelope.encrypted = true;
+    envelope.encryptionInfo = info;
+  }
   const text = JSON.stringify(envelope);
   const sizeBytes = bytesOf(text);
 
@@ -712,6 +724,7 @@ export async function createCloudSafeBackup(data: AppData): Promise<CreatedBacku
       ...created.meta,
       checksum,
       sizeBytes,
+      encrypted: envelope.encrypted === true,
       modules: Object.keys(payload),
     },
   };
@@ -988,7 +1001,13 @@ export async function validateAdvancedBackup(
 
   let data: AppData;
   try {
-    data = AppDataSchema.parse(migrate(decoded.data));
+    const { data: migrated, lost } = migrateWithReport(decoded.data);
+    data = AppDataSchema.parse(migrated);
+    if (lost.length > 0) {
+      warnings.push(
+        `${lost.length} damaged item${lost.length === 1 ? "" : "s"} in this file could not be read and will be skipped. Keep the original file.`,
+      );
+    }
   } catch (e) {
     return { ok: false, error: errorMessage(e, "Backup structure is invalid.") };
   }

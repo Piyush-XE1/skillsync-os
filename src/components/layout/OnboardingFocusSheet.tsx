@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Compass, Sparkles } from "lucide-react";
 import { BottomSheet } from "@/components/edit/Sheet";
+import { useStorageStatus } from "@/components/backup/DataSafetyNotice";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 import {
   FOCUS_TRACKS,
@@ -25,7 +26,12 @@ export function OnboardingFocusSheet() {
   const [step, setStep] = useState(1);
   const [selectedTrack, setSelectedTrack] = useState<FocusTrackId>("academics");
 
-  const open = hydrated && hasCompletedFirstLaunch && !onboardingCompleted;
+  // Someone whose data just failed to load needs their backups, not a tour.
+  const storage = useStorageStatus();
+  const recovering =
+    storage.problem === "held" || storage.recoveries.some((copy) => copy.reason === "corrupt");
+
+  const open = hydrated && hasCompletedFirstLaunch && !onboardingCompleted && !recovering;
   const track =
     FOCUS_TRACKS.find((candidate) => candidate.id === selectedTrack) ?? FOCUS_TRACKS[0]!;
   const enabledModules =

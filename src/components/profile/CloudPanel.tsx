@@ -8,6 +8,7 @@ import {
   Download,
   ExternalLink,
   FolderSync,
+  KeyRound,
   Loader2,
   RefreshCw,
   Settings2,
@@ -20,11 +21,13 @@ import { Toggle } from "@/components/common/Toggle";
 import { toast } from "sonner";
 import { formatBytes, formatRelative, getCloudBackupConfig } from "@/lib/backup/advanced-backup";
 import { currentToken, requestGoogleToken } from "@/lib/backup/cloud";
+import { loadCloudPassword, saveCloudPassword } from "@/lib/backup/vault";
 import { haptics } from "@/lib/haptics";
 import { errorMessage } from "@/lib/utils";
 import { useBackupStore } from "@/store/useBackupStore";
 
 const PROVIDER = "google-drive" as const;
+const MIN_PASSWORD = 8;
 
 export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
   const cloud = useBackupStore((state) => state.cloud);
@@ -40,6 +43,9 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
   const [browserOpen, setBrowserOpen] = useState(false);
   const [hasToken, setHasToken] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [hasPassword, setHasPassword] = useState(false);
+  /** What to do once a password exists; null while the sheet is closed. */
+  const [passwordFor, setPasswordFor] = useState<"sync" | "auto" | "change" | null>(null);
 
   const status = cloud.status[PROVIDER];
   const items = cloud.items[PROVIDER] ?? [];
@@ -50,6 +56,9 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
     let alive = true;
     void currentToken(PROVIDER).then((token) => {
       if (alive) setHasToken(Boolean(token));
+    });
+    void loadCloudPassword().then((password) => {
+      if (alive) setHasPassword(Boolean(password));
     });
     return () => {
       alive = false;
@@ -75,6 +84,16 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
     } finally {
       setSyncing(false);
     }
+  };
+
+  const savePassword = async (password: string) => {
+    await saveCloudPassword(password);
+    const next = passwordFor;
+    setHasPassword(true);
+    setPasswordFor(null);
+    toast.success("Backup password set");
+    if (next === "auto") await setCloudAutoUpload(PROVIDER, true);
+    if (next === "sync") await syncNow();
   };
 
   return (
@@ -109,7 +128,7 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
         </div>
 
         <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-          Keep a private, restorable copy in a dedicated SkillSync Backups folder in your Google
+          Keep an encrypted, restorable copy in a dedicated SkillSync Backups folder in your Google
           Drive.
         </p>
 
@@ -134,7 +153,7 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
               <Button
                 className="gradient-primary h-11 w-full"
                 disabled={disabled || cloudBusy || syncing}
-                onClick={() => void syncNow()}
+                onClick={() => (hasPassword ? void syncNow() : setPasswordFor("sync"))}
               >
                 {cloudBusy || syncing ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -161,14 +180,39 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
               <div className="min-w-0 flex-1">
                 <p className="text-[12px] font-medium">Keep new backups synced</p>
                 <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted-foreground">
-                  Upload a private-safe Drive copy whenever SkillSync creates a new backup.
+                  Upload an encrypted Drive copy whenever SkillSync creates a new backup.
                 </p>
               </div>
               <Toggle
                 on={Boolean(status?.autoUpload)}
-                onChange={(next) => void setCloudAutoUpload(PROVIDER, next)}
+                onChange={(next) =>
+                  next && !hasPassword
+                    ? setPasswordFor("auto")
+                    : void setCloudAutoUpload(PROVIDER, next)
+                }
                 label="Keep new backups synced with Google Drive"
               />
+            </div>
+
+            <div className="flex items-start gap-3 border-t border-white/[0.07] pt-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-[12px] font-medium">Backup password</p>
+                <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted-foreground">
+                  {hasPassword
+                    ? "Set on this device. You need it to restore on another one."
+                    : "Required before anything is uploaded."}
+                </p>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-11"
+                disabled={disabled}
+                onClick={() => setPasswordFor("change")}
+              >
+                <KeyRound className="h-4 w-4" />
+                {hasPassword ? "Change" : "Set password"}
+              </Button>
             </div>
           </>
         ) : (
@@ -206,6 +250,7 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
           onConnected={() => {
             setHasToken(true);
             setSetupOpen(false);
+            if (!hasPassword) setPasswordFor("change");
           }}
           onConnect={async (clientId, token, autoUpload) =>
             setupCloud({
@@ -222,6 +267,14 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
             setSetupOpen(false);
           }}
           onClose={() => setSetupOpen(false)}
+        />
+      )}
+
+      {passwordFor && (
+        <BackupPasswordSheet
+          changing={hasPassword}
+          onSave={savePassword}
+          onClose={() => setPasswordFor(null)}
         />
       )}
 
@@ -294,6 +347,74 @@ export function CloudPanel({ disabled = false }: { disabled?: boolean }) {
         </div>
       </BottomSheet>
     </>
+  );
+}
+
+function BackupPasswordSheet({
+  changing,
+  onSave,
+  onClose,
+}: {
+  changing: boolean;
+  onSave: (password: string) => Promise<void>;
+  onClose: () => void;
+}) {
+  const [password, setPassword] = useState("");
+  const [repeat, setRepeat] = useState("");
+  const tooShort = password.length > 0 && password.length < MIN_PASSWORD;
+  const mismatch = repeat.length > 0 && repeat !== password;
+  const ready = password.length >= MIN_PASSWORD && repeat === password;
+
+  return (
+    <BottomSheet
+      open
+      onClose={onClose}
+      title={changing ? "Change backup password" : "Set a backup password"}
+      description="Encrypts your backups on this device before they go to Google Drive."
+    >
+      <form
+        className="space-y-4 pb-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (ready) void onSave(password);
+        }}
+      >
+        <div className="space-y-1.5">
+          <Label htmlFor="backup-password">Password</Label>
+          <Input
+            id="backup-password"
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="backup-password-repeat">Repeat password</Label>
+          <Input
+            id="backup-password-repeat"
+            type="password"
+            autoComplete="new-password"
+            value={repeat}
+            onChange={(event) => setRepeat(event.target.value)}
+          />
+        </div>
+        {(tooShort || mismatch) && (
+          <p role="alert" className="text-[11px] text-[var(--danger)]">
+            {tooShort
+              ? `Use at least ${MIN_PASSWORD} characters.`
+              : "The two passwords do not match."}
+          </p>
+        )}
+        <p className="text-[11.5px] leading-relaxed text-muted-foreground">
+          Write it down. Without it these backups cannot be opened, and nobody can reset it.
+          {changing && " Copies already in Drive still need the old password."}
+        </p>
+        <Button type="submit" className="gradient-primary h-11 w-full" disabled={!ready}>
+          Save password
+        </Button>
+      </form>
+    </BottomSheet>
   );
 }
 
@@ -400,7 +521,7 @@ function GoogleSetupSheet({
           <div className="min-w-0 flex-1">
             <p className="text-[12px] font-medium">Keep new backups synced</p>
             <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted-foreground">
-              Send new private-safe copies to Drive after they are created.
+              Send new encrypted copies to Drive after they are created.
             </p>
           </div>
           <Toggle on={keepSynced} onChange={setKeepSynced} label="Keep new backups synced" />

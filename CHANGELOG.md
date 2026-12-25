@@ -2,6 +2,26 @@
 
 All notable changes to SkillSync OS are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- One damaged record no longer discards its whole module. Valid records are
+  kept, and the untouched original is stored so it can be downloaded.
+- Unreadable saved data no longer looks like an empty app. It is kept, and a
+  notice explains what happened.
+- Two open tabs no longer overwrite each other's changes.
+- Demo mode refuses to start when the real workspace cannot be stashed first.
+- A failed save (storage full or blocked) is shown instead of throwing.
+
+### Security
+
+- **Google Drive copies are now encrypted** with a backup password, as the
+  privacy policy says. Copies uploaded by earlier versions were not encrypted;
+  delete them from the SkillSync Backups folder in Drive.
+- The Android app no longer includes workspace data in Google's automatic device
+  backup. Direct phone-to-phone transfer still works.
+
 ## [4.5.1] — 2026-10-25
 
 ### Fixed

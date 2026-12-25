@@ -45,6 +45,7 @@ import {
   type MarkdownFormat,
 } from "@/lib/notes";
 import { cn } from "@/lib/utils";
+import { isWorkspaceSaved } from "@/lib/workspace-storage";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 
 export const Route = createFileRoute("/notes/$noteId_/edit")({
@@ -171,6 +172,10 @@ function NoteEditor() {
           pinned: current.pinned,
           archived: current.archived,
         });
+        if (!isWorkspaceSaved()) {
+          if (announce && mountedRef.current) setStatus("error");
+          return;
+        }
         dirtyRef.current = false;
         if (announce && mountedRef.current) {
           const now = Date.now();
