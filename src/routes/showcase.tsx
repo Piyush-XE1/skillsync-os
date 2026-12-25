@@ -291,7 +291,7 @@ function ShowcasePage() {
                 <div className="mt-1.5 text-[12px] font-semibold text-muted-foreground">
                   {stat.label}
                 </div>
-                <div className="mt-0.5 text-[12px] text-muted-foreground/75">{stat.hint}</div>
+                <div className="mt-0.5 text-[12px] text-muted-foreground">{stat.hint}</div>
               </div>
             ))}
           </div>
@@ -512,7 +512,7 @@ function ShowcasePage() {
               SkillSync OS · built with React, TypeScript and a lot of late nights by{" "}
               <span className="font-medium text-foreground/85">Piyush</span>
             </p>
-            <p className="mt-1 text-[12px] text-muted-foreground/70">
+            <p className="mt-1 text-[12px] text-muted-foreground">
               Offline-first · schema v12 · no analytics, no tracking, no server
             </p>
           </footer>
@@ -528,7 +528,7 @@ function SectionTitle({ eyebrow, title, hint }: { eyebrow: string; title: string
       <div className="text-[12px] font-semibold text-muted-foreground">{eyebrow}</div>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 className="text-fluid-heading font-semibold tracking-[-0.02em]">{title}</h2>
-        {hint ? <span className="text-[12px] text-muted-foreground/75">{hint}</span> : null}
+        {hint ? <span className="text-[12px] text-muted-foreground">{hint}</span> : null}
       </div>
     </div>
   );

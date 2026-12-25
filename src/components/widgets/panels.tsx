@@ -25,9 +25,9 @@ import { Card, Chip, ProgressBar } from "@/components/ui/primitives";
 import { EmptyState } from "@/components/common/EmptyState";
 import { SemanticIcon } from "@/components/common/SemanticIcon";
 import { WidgetFrame, WidgetLink, type WidgetProps } from "./WidgetFrame";
+import { useToday } from "@/hooks/use-clock";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 import { roadmapPct, topicPct } from "@/lib/progress";
-import { todayISO } from "@/lib/date";
 import { dailyQuote } from "@/lib/quotes";
 import { composeReview } from "@/lib/review";
 import { dataForEnabledModules } from "@/lib/modules";
@@ -150,7 +150,7 @@ export function TodayWidget({ size, ...chrome }: WidgetProps) {
   const hydrated = useHydrated();
   const planner = useAppStore((s) => s.planner);
   const updatePlannerTask = useAppStore((s) => s.updatePlannerTask);
-  const today = todayISO();
+  const today = useToday();
 
   const todays = useMemo(
     () => planner.filter((t) => t.date === today && !t.done).slice(0, size === "tile" ? 3 : 6),
@@ -197,11 +197,11 @@ export function TodayWidget({ size, ...chrome }: WidgetProps) {
                 type="button"
                 onClick={() => complete(t.id)}
                 aria-label={`Mark ${t.title} done`}
-                className="pressable flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--danger)]/45 text-[var(--danger)] transition-colors hover:bg-[var(--danger)]/10"
+                className="pressable relative flex h-6 w-6 shrink-0 after:absolute after:-inset-2.5 items-center justify-center rounded-full border border-[var(--danger)]/45 text-[var(--danger)] transition-colors hover:bg-[var(--danger)]/10"
               >
                 <Circle className="h-4 w-4" strokeWidth={2} />
               </button>
-              <span className="min-w-0 flex-1 truncate text-[13.5px]">{t.title}</span>
+              <span className="min-w-0 flex-1 truncate text-[15px]">{t.title}</span>
               <Chip tone="danger">Overdue</Chip>
             </div>
           ))}
@@ -211,14 +211,14 @@ export function TodayWidget({ size, ...chrome }: WidgetProps) {
                 type="button"
                 onClick={() => complete(t.id)}
                 aria-label={`Mark ${t.title} done`}
-                className="pressable group/check flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:border-[var(--primary)] hover:bg-[var(--primary)]/15"
+                className="pressable group/check relative flex h-6 w-6 shrink-0 after:absolute after:-inset-2.5 items-center justify-center rounded-full border-2 border-border-strong transition-colors hover:border-[var(--primary)] hover:bg-[var(--primary)]/15"
               >
                 <Check
                   className="h-3.5 w-3.5 text-transparent transition-colors group-hover/check:text-[var(--primary-glow)]"
                   strokeWidth={3}
                 />
               </button>
-              <span className="min-w-0 flex-1 truncate text-[13.5px]">{t.title}</span>
+              <span className="min-w-0 flex-1 truncate text-[15px]">{t.title}</span>
               {t.priority !== "medium" ? (
                 <Chip tone={PRIORITY_TONE[t.priority]}>{t.priority}</Chip>
               ) : null}
@@ -238,7 +238,7 @@ export function HabitsWidget({ size, ...chrome }: WidgetProps) {
   const habits = useAppStore((s) => s.habits);
   const logs = useAppStore((s) => s.habitLogs);
   const toggleHabitToday = useAppStore((s) => s.toggleHabitToday);
-  const today = todayISO();
+  const today = useToday();
 
   const doneSet = useMemo(
     () => new Set(logs.filter((l) => l.date === today).map((l) => l.habitId)),
@@ -325,12 +325,13 @@ export function WeekReviewWidget({ size, ...chrome }: WidgetProps) {
   const codingProblems = useAppStore((s) => s.coding.problems);
   const roadmaps = useAppStore((s) => s.roadmaps);
   const modules = useAppStore((s) => s.preferences.modules);
+  const today = useToday();
 
   const review = useMemo(() => {
     const data = useAppStore.getState() as unknown as AppData;
     return composeReview(dataForEnabledModules(data, modules));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [habitLogs, planner, focusSessions, codingProblems, roadmaps, modules]);
+  }, [habitLogs, planner, focusSessions, codingProblems, roadmaps, modules, today]);
 
   const maxScore = Math.max(1, ...review.days.map((d) => d.score));
 
@@ -364,7 +365,7 @@ export function WeekReviewWidget({ size, ...chrome }: WidgetProps) {
                   )}
                   style={{ height: `${Math.max(6, (d.score / maxScore) * 100)}%` }}
                 />
-                <span className="text-[11px] text-muted-foreground/70">{d.label}</span>
+                <span className="text-[11px] text-muted-foreground">{d.label}</span>
               </div>
             ))}
           </div>
@@ -377,7 +378,7 @@ export function WeekReviewWidget({ size, ...chrome }: WidgetProps) {
 /* ---------------------------------- quote -------------------------------- */
 
 export function QuoteWidget({ size, ...chrome }: WidgetProps) {
-  const today = todayISO();
+  const today = useToday();
   const quote = useMemo(() => dailyQuote(today), [today]);
   return (
     <WidgetFrame size={size} {...chrome} className="p-5">
@@ -490,7 +491,7 @@ export function GoalsWidget({ size, ...chrome }: WidgetProps) {
           ) : null}
           {quick.length > 0 ? (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[12px] text-muted-foreground/70">Add</span>
+              <span className="text-[12px] text-muted-foreground">Add</span>
               {quick.map((preset) => (
                 <button
                   key={preset.title}
@@ -712,7 +713,7 @@ export function NotesWidget({ size, ...chrome }: WidgetProps) {
                     {n.body || "Empty"}
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/60" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
               </Link>
             ))}
           </div>

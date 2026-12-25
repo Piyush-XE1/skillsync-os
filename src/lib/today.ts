@@ -185,3 +185,70 @@ export function activityStrip(input: TodayInput, now: Date = new Date(), days = 
     };
   });
 }
+
+/** One thing that can be ticked off from Home. */
+export type QueueItem = {
+  key: string;
+  kind: "task" | "habit";
+  id: string;
+  title: string;
+  /** Short context: "Overdue", a time, or "Habit". */
+  meta: string;
+};
+
+export type TodayQueue = { items: QueueItem[]; done: number; total: number };
+
+const PRIORITY_RANK: Record<PlannerTask["priority"], number> = { high: 0, medium: 1, low: 2 };
+
+/**
+ * What is left today, most pressing first: overdue tasks, tasks with a time,
+ * the rest by priority, then habits. `done`/`total` cover today only; overdue
+ * tasks count towards the total until they are finished.
+ */
+export function todayQueue(input: {
+  planner: PlannerTask[];
+  habits: Habit[];
+  habitLogs: Array<{ habitId: string; date: string }>;
+  today: string;
+}): TodayQueue {
+  const { planner, habits, habitLogs, today } = input;
+  const open = planner.filter((task) => !task.done);
+  const overdue = open
+    .filter((task) => task.date < today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const due = open
+    .filter((task) => task.date === today)
+    .sort(
+      (a, b) =>
+        Number(!a.time) - Number(!b.time) ||
+        (a.time ?? "").localeCompare(b.time ?? "") ||
+        PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority],
+    );
+  const logged = new Set(habitLogs.filter((log) => log.date === today).map((log) => log.habitId));
+  const openHabits = habits.filter((habit) => !logged.has(habit.id));
+
+  const task = (entry: PlannerTask, meta: string): QueueItem => ({
+    key: `task:${entry.id}`,
+    kind: "task",
+    id: entry.id,
+    title: entry.title,
+    meta,
+  });
+  const items = [
+    ...overdue.map((entry) => task(entry, "Overdue")),
+    ...due.map((entry) => task(entry, entry.time || "Task")),
+    ...openHabits.map(
+      (habit): QueueItem => ({
+        key: `habit:${habit.id}`,
+        kind: "habit",
+        id: habit.id,
+        title: habit.title,
+        meta: "Habit",
+      }),
+    ),
+  ];
+  const done =
+    planner.filter((entry) => entry.done && entry.date === today).length +
+    (habits.length - openHabits.length);
+  return { items, done, total: done + items.length };
+}

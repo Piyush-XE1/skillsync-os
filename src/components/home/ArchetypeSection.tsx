@@ -196,7 +196,7 @@ export function ArchetypeSection() {
                       <Check className="h-3.5 w-3.5" /> I reviewed this
                     </button>
                     {item.lastReflectedAt ? (
-                      <span className="text-[10px] text-muted-foreground/60">
+                      <span className="text-[10px] text-muted-foreground">
                         {new Date(item.lastReflectedAt).toLocaleDateString(undefined, {
                           month: "short",
                           day: "numeric",

@@ -374,7 +374,7 @@ function ProfilePage() {
                         {goal.title}
                       </span>
                     </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/60" />
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                   </Link>
                 ))}
               </div>
@@ -398,7 +398,7 @@ function ProfilePage() {
                 Learning, projects and habit trends
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+            <ChevronRight className="h-4 w-4 text-muted-foreground" />
           </Link>
           <Link
             to="/habits"
@@ -411,7 +411,7 @@ function ProfilePage() {
               <div className="text-[14px] font-semibold tracking-tight">Operation Rebirth</div>
               <div className="text-[13px] text-muted-foreground">Daily habit tracking</div>
             </div>
-            <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+            <ChevronRight className="h-4 w-4 text-muted-foreground" />
           </Link>
           {preferences.modules.expenses ? (
             <Link
@@ -427,7 +427,7 @@ function ProfilePage() {
                   Track monthly credits and debits
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </Link>
           ) : null}
         </section>
@@ -451,7 +451,7 @@ function ProfilePage() {
                     : "Pomodoro sessions and deep-work stats"}
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </Link>
           ) : null}
           {preferences.modules.cgpa ? (
@@ -468,7 +468,7 @@ function ProfilePage() {
                   Semester-wise grades & target simulator
                 </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </Link>
           ) : null}
         </section>
@@ -492,7 +492,7 @@ function ProfilePage() {
                 Sticky note, expense logger, and habit check-in
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+            <ChevronRight className="h-4 w-4 text-muted-foreground" />
           </Link>
         </section>
 
@@ -527,7 +527,7 @@ function ProfilePage() {
                   : "Nothing saved yet — make the first copy"}
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+            <ChevronRight className="h-4 w-4 text-muted-foreground" />
           </Link>
         </section>
 
@@ -547,7 +547,7 @@ function ProfilePage() {
                 Enable or hide workspace modules
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+            <ChevronRight className="h-4 w-4 text-muted-foreground" />
           </Link>
         </section>
 
@@ -561,7 +561,7 @@ function ProfilePage() {
                   icon={Bell}
                   label="Notifications"
                   hint={preferences.notifications ? "On" : "Off"}
-                  right={<ChevronRight className="h-4 w-4 text-muted-foreground/60" />}
+                  right={<ChevronRight className="h-4 w-4 text-muted-foreground" />}
                 />
               </Link>
 
@@ -578,7 +578,7 @@ function ProfilePage() {
                       <span className="text-[13px] text-muted-foreground">
                         {(preferences.haptics ?? true) ? "On" : "Off"}
                       </span>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </span>
                   }
                 />
@@ -598,7 +598,7 @@ function ProfilePage() {
                           ? `${Math.round((preferences.soundVolume ?? 0.7) * 100)}%`
                           : "Off"}
                       </span>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </span>
                   }
                 />
@@ -620,7 +620,7 @@ function ProfilePage() {
                           )?.label
                         }
                       </span>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </span>
                   }
                 />
@@ -750,7 +750,7 @@ function ProfilePage() {
                   Play the full SkillSync brand sequence
                 </span>
               </span>
-              <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </button>
             <Link
               to="/showcase"
@@ -767,7 +767,7 @@ function ProfilePage() {
                   Architecture, metrics and a one-tap demo workspace
                 </span>
               </span>
-              <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </Link>
           </Card>
         </section>
@@ -877,7 +877,7 @@ function ProfilePage() {
               onPointerUp={() => previewSound("tap")}
               className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-foreground/[0.09] accent-[var(--primary)]"
             />
-            <div className="mt-2 flex justify-between text-[12px] text-muted-foreground/70">
+            <div className="mt-2 flex justify-between text-[12px] text-muted-foreground">
               <span>Subtle</span>
               <span>Balanced</span>
               <span>Bold</span>
@@ -1012,7 +1012,7 @@ function ProfilePage() {
               Copy
             </button>
           </div>
-          <pre className="max-h-[65dvh] overflow-auto rounded-xl border border-border bg-black/40 p-3 text-[12px] leading-relaxed text-muted-foreground">
+          <pre className="max-h-[65dvh] overflow-auto rounded-xl border border-border bg-surface-2 p-3 text-[12px] leading-relaxed text-muted-foreground">
             {jsonPreview}
           </pre>
         </div>
@@ -1217,7 +1217,7 @@ function SettingButtonRow({
       {danger ? (
         <Trash2 className="h-4 w-4 text-[var(--danger)]/70" />
       ) : (
-        <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+        <ChevronRight className="h-4 w-4 text-muted-foreground" />
       )}
     </button>
   );

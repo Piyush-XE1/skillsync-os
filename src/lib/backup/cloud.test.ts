@@ -320,7 +320,9 @@ describe("google drive", () => {
         : respondWith({ id: "file-2" }),
     );
     await cloudUpload("google-drive", { filename: "b.json", text: "{}" });
-    const folder = calls.find((c) => c.url === "https://www.googleapis.com/drive/v3/files?fields=id");
+    const folder = calls.find(
+      (c) => c.url === "https://www.googleapis.com/drive/v3/files?fields=id",
+    );
     expect(folder?.headers["Content-Type"]).toContain("application/json");
     expect(JSON.parse(String(folder?.body))).toEqual({
       name: "SkillSync Backups",

@@ -140,7 +140,7 @@ function AnalyticsPage() {
     () =>
       learningBreakdown(data).map((s) => ({
         ...s,
-        color: s.label === "Completed" ? "var(--primary)" : "oklch(1 0 0 / 0.10)",
+        color: s.label === "Completed" ? "var(--primary)" : "var(--border)",
       })),
     [data],
   );

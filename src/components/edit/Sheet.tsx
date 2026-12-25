@@ -24,9 +24,9 @@ function OverlayPortal({ children }: { children: ReactNode }) {
 const OVERLAY_EXIT_MS = 200;
 
 const BACKDROP_ENTER =
-  "absolute inset-0 bg-black/60 animate-in fade-in duration-200 motion-reduce:animate-none";
+  "absolute inset-0 bg-[color-mix(in_oklab,var(--ink)_55%,transparent)] animate-in fade-in duration-200 motion-reduce:animate-none";
 const BACKDROP_EXIT =
-  "absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
+  "absolute inset-0 bg-[color-mix(in_oklab,var(--ink)_55%,transparent)] opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
 
 /**
  * Responsive edit surface:
@@ -123,7 +123,7 @@ export function BottomSheet({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="pressable flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent bg-surface-2-2 text-muted-foreground transition-colors hover:text-foreground"
+                className="pressable flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-transparent bg-surface-2 text-muted-foreground transition-colors hover:text-foreground"
               >
                 <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
@@ -133,7 +133,7 @@ export function BottomSheet({
             ref={bodyRef}
             className={cn(
               "min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-4 [touch-action:pan-y]",
-              footer ? "pb-3" : "pb-[max(env(safe-area-inset-bottom),24px)] md:pb-6",
+              footer ? "pb-3" : "pb-[max(var(--safe-bottom),24px)] md:pb-6",
             )}
             style={kb > 0 ? { paddingBottom: footer ? 12 : 16 } : undefined}
           >
@@ -143,7 +143,7 @@ export function BottomSheet({
             <div
               className="shrink-0 border-t border-border bg-surface px-6 pt-3 md:pb-5"
               style={{
-                paddingBottom: kb > 0 ? 12 : "max(env(safe-area-inset-bottom),20px)",
+                paddingBottom: kb > 0 ? 12 : "max(var(--safe-bottom),20px)",
               }}
             >
               {footer}

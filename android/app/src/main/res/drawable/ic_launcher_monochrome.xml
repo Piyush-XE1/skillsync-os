@@ -12,15 +12,9 @@
         android:translateY="27">
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M34,8h23v49H8V34A26,26 0,0 1,34 8Z" />
+            android:pathData="M60,10h37.5a12.5,12.5 0,0 1,0 25H60a12.5,12.5 0,0 0,0 25v25a37.5,37.5 0,0 1,0 -75Z" />
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M63,32.5a24.5,24.5 0,1 1,49 0a24.5,24.5 0,1 1,-49 0Z" />
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M8,87.5a24.5,24.5 0,1 1,49 0a24.5,24.5 0,1 1,-49 0Z" />
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M63,63h49v23a26,26 0,0 1,-26 26H63Z" />
+            android:pathData="M60,110H22.5a12.5,12.5 0,0 1,0 -25H60a12.5,12.5 0,0 0,0 -25V35a37.5,37.5 0,0 1,0 75Z" />
     </group>
 </vector>

@@ -101,7 +101,7 @@ function NotificationsPage() {
                 type="button"
                 onClick={markAllRead}
                 disabled={unread === 0}
-                className="pressable flex flex-1 items-center justify-center gap-2 rounded-[14px] border border-transparent bg-surface-2 py-2.5 text-[13px] font-medium disabled:opacity-40"
+                className="pressable flex flex-1 items-center justify-center gap-2 rounded-[14px] border border-transparent bg-surface py-2.5 text-[13px] font-medium disabled:opacity-40"
               >
                 <CheckCheck className="h-4 w-4" strokeWidth={1.75} />
                 Mark all read
@@ -109,7 +109,7 @@ function NotificationsPage() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="pressable flex flex-1 items-center justify-center gap-2 rounded-[14px] border border-transparent bg-surface-2 py-2.5 text-[13px] font-medium text-danger"
+                className="pressable flex flex-1 items-center justify-center gap-2 rounded-[14px] border border-transparent bg-surface py-2.5 text-[13px] font-medium text-danger"
               >
                 <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                 Clear all
@@ -158,7 +158,7 @@ function NotificationsPage() {
                           >
                             {item.title}
                           </div>
-                          <div className="shrink-0 text-[12px] text-muted-foreground/70">
+                          <div className="shrink-0 text-[12px] text-muted-foreground">
                             {timeLabel(item.createdAt)}
                           </div>
                         </div>
@@ -167,7 +167,7 @@ function NotificationsPage() {
                             {item.body}
                           </p>
                         ) : null}
-                        <div className="mt-2 flex items-center gap-2 text-[12px] text-muted-foreground/70">
+                        <div className="mt-2 flex items-center gap-2 text-[12px] text-muted-foreground">
                           <span className="rounded-full bg-foreground/[0.05] px-2 py-0.5">
                             {meta.label}
                           </span>

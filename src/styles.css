@@ -62,8 +62,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --shadow-elegant: 0 16px 34px -28px rgba(0, 0, 0, 0.9);
-  --shadow-float: 0 18px 50px -20px rgba(0, 0, 0, 0.75);
+  --shadow-elegant: 0 10px 24px -18px rgba(29, 31, 78, 0.45);
+  --shadow-float: 0 14px 34px -14px rgba(29, 31, 78, 0.38);
   --shadow-glow: none;
 
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -71,96 +71,126 @@
 }
 
 :root {
-  --area: #f4f3ef;
-  --ink: #151517;
+  /* Every area has a bright colour for solid blocks and a deep one for text,
+     icons and buttons on white. The default pair is the brand's. */
+  --area: #b9c4ff;
+  --deep: #3346ff;
+  --brand: #3346ff;
+  --brand-ink: #ffffff;
+  --brand-pop: #ffd23f;
+  --ink: #1d1f4e;
 
-  --background: #111113;
-  --foreground: #f4f3ef;
-  --surface: #1b1b1e;
-  --surface-2: #27272b;
-  --surface-elevated: #202024;
-  --card: #1b1b1e;
+  --background: color-mix(in oklab, var(--area) 24%, white);
+  --bg-base: var(--background);
+  --foreground: var(--ink);
+  --surface: #ffffff;
+  --surface-2: color-mix(in oklab, var(--area) 20%, white);
+  --surface-elevated: #ffffff;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
-  --popover: #27272b;
+  --popover: #ffffff;
   --popover-foreground: var(--foreground);
 
-  --primary: var(--area);
-  --primary-glow: color-mix(in oklab, var(--area) 84%, white);
-  --primary-foreground: var(--ink);
-  --secondary: color-mix(in oklab, var(--area) 72%, black);
-  --secondary-foreground: var(--ink);
+  --primary: var(--deep);
+  --primary-glow: color-mix(in oklab, var(--deep) 86%, var(--ink));
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in oklab, var(--deep) 80%, var(--ink));
+  --secondary-foreground: #ffffff;
   --glow: transparent;
 
-  --muted: #27272b;
-  --muted-foreground: #a9a8ae;
-  --accent: #27272b;
+  --muted: var(--surface-2);
+  --muted-foreground: #565981;
+  --accent: var(--surface-2);
   --accent-foreground: var(--foreground);
 
-  --success: #7fd98f;
-  --warning: #ffcb57;
-  --danger: #ff8a80;
-  --info: #7cc0ff;
+  --success: #166832;
+  --warning: #8a5f00;
+  --danger: #b52736;
+  --info: #1463b8;
 
-  --border: #2e2e33;
-  --border-strong: #45454c;
-  --divider: #2e2e33;
-  --input: #45454c;
-  --ring: var(--area);
-  --bg-base: #111113;
+  --border: color-mix(in oklab, var(--ink) 11%, white);
+  --border-strong: color-mix(in oklab, var(--ink) 34%, white);
+  --divider: var(--border);
+  --input: color-mix(in oklab, var(--ink) 34%, white);
+  --ring: var(--deep);
 
-  color-scheme: dark;
+  /* Capacitor writes --safe-area-inset-*; env() covers everything else. */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
+  color-scheme: light;
 }
 
 /* Custom properties resolve where they are declared, so the derived colours are
    restated for every element that switches area. */
 [data-area] {
-  --area: #f4f3ef;
-  --primary: var(--area);
-  --primary-glow: color-mix(in oklab, var(--area) 84%, white);
-  --secondary: color-mix(in oklab, var(--area) 72%, black);
-  --ring: var(--area);
+  --area: #b9c4ff;
+  --deep: #3346ff;
+  --background: color-mix(in oklab, var(--area) 24%, white);
+  --bg-base: var(--background);
+  --surface-2: color-mix(in oklab, var(--area) 20%, white);
+  --muted: var(--surface-2);
+  --accent: var(--surface-2);
+  --primary: var(--deep);
+  --primary-glow: color-mix(in oklab, var(--deep) 86%, var(--ink));
+  --secondary: color-mix(in oklab, var(--deep) 80%, var(--ink));
+  --ring: var(--deep);
 }
 [data-area="focus"] {
-  --area: #ff8f5e;
+  --area: #ff9466;
+  --deep: #bf3f0a;
 }
 [data-area="habits"] {
-  --area: #8edb78;
+  --area: #86dc70;
+  --deep: #2c7a2c;
 }
 [data-area="expenses"] {
-  --area: #ffd34e;
+  --area: #ffd23f;
+  --deep: #b04600;
 }
 [data-area="coding"] {
-  --area: #78bfff;
+  --area: #79bfff;
+  --deep: #1463b8;
 }
 [data-area="career"] {
-  --area: #b9a5ff;
+  --area: #bba8ff;
+  --deep: #6540d0;
 }
 [data-area="cgpa"] {
-  --area: #ff9dc6;
+  --area: #ff9fc8;
+  --deep: #bd2560;
 }
 [data-area="learn"] {
-  --area: #55d8bf;
+  --area: #55d9c0;
+  --deep: #0a7566;
 }
 [data-area="projects"] {
-  --area: #93a4ff;
+  --area: #9aabff;
+  --deep: #4252d0;
 }
 [data-area="planner"] {
-  --area: #ff8484;
+  --area: #ff8d8d;
+  --deep: #c4303f;
 }
 [data-area="notes"] {
-  --area: #efdfb4;
+  --area: #f3d98f;
+  --deep: #92500c;
 }
 [data-area="people"] {
-  --area: #e6a8f5;
+  --area: #e8abf7;
+  --deep: #932fae;
 }
 [data-area="goals"] {
-  --area: #c9ee5a;
+  --area: #c8ec56;
+  --deep: #3f7a00;
 }
 [data-area="review"] {
-  --area: #94dbe6;
+  --area: #8cdcea;
+  --deep: #0c6f82;
 }
 [data-area="analytics"] {
-  --area: #94dbe6;
+  --area: #8cdcea;
+  --deep: #0c6f82;
 }
 
 /* A solid block of the area's colour. Contents flip to ink through the same
@@ -170,26 +200,185 @@
   border-color: transparent;
   color: var(--ink);
   --foreground: var(--ink);
-  --muted-foreground: color-mix(in oklab, var(--ink) 74%, var(--area));
-  --primary: var(--ink);
-  --primary-glow: var(--ink);
-  --primary-foreground: var(--area);
+  --muted-foreground: color-mix(in oklab, var(--ink) 84%, var(--area));
+  --primary: color-mix(in oklab, var(--deep) 78%, var(--ink));
+  --primary-glow: color-mix(in oklab, var(--deep) 60%, var(--ink));
+  --primary-foreground: #ffffff;
   --secondary: var(--ink);
   --success: var(--ink);
   --warning: var(--ink);
   --danger: var(--ink);
-  --surface: color-mix(in oklab, var(--ink) 9%, var(--area));
-  --surface-2: color-mix(in oklab, var(--ink) 11%, var(--area));
-  --card: color-mix(in oklab, var(--ink) 9%, var(--area));
+  --surface: color-mix(in oklab, white 48%, var(--area));
+  --surface-2: color-mix(in oklab, white 44%, var(--area));
+  --card: color-mix(in oklab, white 48%, var(--area));
   --border: color-mix(in oklab, var(--ink) 16%, var(--area));
   --border-strong: color-mix(in oklab, var(--ink) 30%, var(--area));
   --ring: var(--ink);
 }
 
+/* The brand's own block: cobalt with white type. Launch screen and Home. */
+.block-brand {
+  background: var(--brand);
+  color: var(--brand-ink);
+  --foreground: var(--brand-ink);
+  --muted-foreground: #dfe3ff;
+  --primary: var(--brand-pop);
+  --primary-glow: var(--brand-pop);
+  --primary-foreground: var(--ink);
+  --surface: color-mix(in oklab, white 13%, var(--brand));
+  --surface-2: color-mix(in oklab, white 24%, var(--brand));
+  --border: color-mix(in oklab, white 24%, var(--brand));
+  --ring: var(--brand-ink);
+}
+
+/* A white sheet inside the brand block: ordinary page tokens again. */
+.home-sheet {
+  --primary-foreground: #ffffff;
+  background: #ffffff;
+  color: var(--ink);
+  --foreground: var(--ink);
+  --muted-foreground: #565981;
+}
+
+/* Until the app has drawn, the page carries the splash screen's colour. */
+html.booting {
+  background: var(--brand)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23fff' d='M60 10h37.5a12.5 12.5 0 0 1 0 25H60a12.5 12.5 0 0 0 0 25v25a37.5 37.5 0 0 1 0-75Z'/%3E%3Cpath fill='%23ffd23f' d='M60 110H22.5a12.5 12.5 0 0 1 0-25H60a12.5 12.5 0 0 0 0-25V35a37.5 37.5 0 0 1 0 75Z'/%3E%3C/svg%3E")
+    center / 96px 96px no-repeat fixed;
+}
+
+/* --- Launch: transforms and opacity only, so it never drops frames --- */
+.launch-cover {
+  /* Overshoots the screen so the rounded edge appears only as it lifts. */
+  height: calc(100dvh + 40px);
+  border-radius: 0 0 40px 40px;
+  overflow: hidden;
+  will-change: transform;
+}
+.launch-cover[data-phase="lifting"] {
+  transform: translate3d(0, -101%, 0);
+  transition: transform 460ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.launch-stage {
+  transition: opacity 180ms linear;
+}
+.launch-cover[data-phase="lifting"] .launch-stage {
+  opacity: 0;
+}
+.launch-mark {
+  overflow: visible;
+}
+[data-sequence="full"] .launch-mark {
+  animation: launch-turn 900ms cubic-bezier(0.65, 0, 0.2, 1) 180ms both;
+}
+[data-sequence="full"] .mark-top {
+  animation: launch-part-top 1100ms cubic-bezier(0.5, 0, 0.2, 1) 120ms both;
+}
+[data-sequence="full"] .mark-bottom {
+  animation: launch-part-bottom 1100ms cubic-bezier(0.5, 0, 0.2, 1) 120ms both;
+}
+[data-sequence="full"] .ssx-launch-title {
+  animation: launch-word 520ms var(--ease-spring) 980ms both;
+}
+[data-sequence="full"] .ssx-launch-copy {
+  animation: launch-word 520ms var(--ease-spring) 1090ms both;
+}
+@keyframes launch-turn {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes launch-part-top {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translate(16px, -16px);
+  }
+  84% {
+    transform: translate(-3px, 3px);
+  }
+}
+@keyframes launch-part-bottom {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translate(-16px, 16px);
+  }
+  84% {
+    transform: translate(3px, -3px);
+  }
+}
+@keyframes launch-word {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Messages --- */
+.toaster[data-sonner-toaster] {
+  font-family: var(--font-sans);
+}
+.toaster [data-sonner-toast][data-styled="true"] {
+  gap: 10px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--brand);
+  padding: 14px 16px;
+  color: #ffffff;
+  box-shadow: var(--shadow-float);
+}
+.toaster [data-sonner-toast] [data-title] {
+  font-size: 15px;
+  font-weight: 700;
+}
+.toaster [data-sonner-toast][data-styled="true"] [data-description] {
+  color: #dfe3ff;
+  font-size: 13px;
+}
+.toaster [data-sonner-toast][data-type="success"] [data-icon] {
+  color: #86dc70;
+}
+.toaster [data-sonner-toast][data-type="error"] [data-icon] {
+  color: #ff9d9d;
+}
+.toaster [data-sonner-toast][data-styled="true"] [data-button] {
+  height: 40px;
+  border-radius: 12px;
+  background: var(--brand-pop);
+  padding-inline: 16px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* A strip behind the system clock, so scrolled content never runs through it. */
+.status-strip {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 45;
+  height: var(--safe-top);
+  background: var(--background);
+  pointer-events: none;
+}
+html[data-status-bar="on-brand"] .status-strip {
+  background: var(--brand);
+}
+
 html {
   background: var(--bg-base);
   -webkit-tap-highlight-color: transparent;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -228,10 +417,6 @@ input[type="date"],
 input[type="time"],
 input[type="number"] {
   font-variant-numeric: tabular-nums;
-}
-
-.monograph-background {
-  background: var(--background);
 }
 
 .font-editorial {
@@ -462,7 +647,7 @@ input[type="number"] {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 999px;
-  background: var(--foreground);
+  background: #ffffff;
   content: "";
   transition:
     transform 220ms var(--ease-spring),
@@ -939,6 +1124,9 @@ html.battery-saver .widget-jiggle > * {
 }
 .note-card {
   position: relative;
+  /* Hundreds of notes stay smooth: cards off screen are not laid out. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
   min-width: 0;
   border: 1px solid transparent;
   border-radius: 20px;
@@ -1414,7 +1602,7 @@ html.battery-saver .widget-jiggle > * {
 }
 .note-editor-topbar {
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 30;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

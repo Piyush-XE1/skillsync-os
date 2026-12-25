@@ -330,7 +330,7 @@ function NotesIndex() {
         title="Create a note"
         description="Choose a useful structure or begin with a blank page. Everything stays editable."
         footer={
-          <div className="pb-[max(env(safe-area-inset-bottom),12px)]">
+          <div className="pb-[max(var(--safe-bottom),12px)]">
             <Button className="gradient-primary h-11 w-full" onClick={createFromTemplate}>
               Create {template.name.toLocaleLowerCase()}
             </Button>

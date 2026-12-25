@@ -179,7 +179,7 @@ export function SelectContent({
     <div
       role="listbox"
       className={cn(
-        "absolute left-0 right-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-border bg-[oklch(0.17_0.01_270/0.97)] p-1 shadow-xl backdrop-blur-xl",
+        "absolute left-0 right-0 top-full z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-xl backdrop-blur-xl",
         className,
       )}
     >

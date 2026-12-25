@@ -621,7 +621,7 @@ function NoteEditor() {
         title="Delete this note?"
         description="This action removes the note from local storage."
         footer={
-          <div className="flex gap-2 pb-[max(env(safe-area-inset-bottom),12px)]">
+          <div className="flex gap-2 pb-[max(var(--safe-bottom),12px)]">
             <Button variant="outline" className="flex-1" onClick={() => setConfirmDelete(false)}>
               Keep note
             </Button>

@@ -1,6 +1,21 @@
-/** SkillSync OS mark: four areas of colour that make up one tile. */
+/** The two hooks of the SkillSync mark. Each is the other turned half a circle. */
 export const MARK_VIEWBOX = "0 0 120 120";
+export const MARK_TOP =
+  "M60 10h37.5a12.5 12.5 0 0 1 0 25H60a12.5 12.5 0 0 0 0 25v25a37.5 37.5 0 0 1 0-75Z";
+export const MARK_BOTTOM =
+  "M60 110H22.5a12.5 12.5 0 0 1 0-25H60a12.5 12.5 0 0 0 0-25V35a37.5 37.5 0 0 1 0 75Z";
 
+/** The bare mark, for cobalt backgrounds. The halves carry classes to animate. */
+export function SkillSyncMark({ size = 96, className }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox={MARK_VIEWBOX} aria-hidden className={className}>
+      <path className="mark-top" d={MARK_TOP} fill="#ffffff" />
+      <path className="mark-bottom" d={MARK_BOTTOM} fill="#ffd23f" />
+    </svg>
+  );
+}
+
+/** The app-icon version: the mark on its cobalt tile. */
 export function SkillSyncLogo({
   size = 128,
   className,
@@ -19,10 +34,11 @@ export function SkillSyncLogo({
       aria-label="SkillSync OS"
       className={className}
     >
-      <path d="M34 8h23v49H8V34A26 26 0 0 1 34 8Z" fill="#ff8f5e" />
-      <circle cx="87.5" cy="32.5" r="24.5" fill="#ffd34e" />
-      <circle cx="32.5" cy="87.5" r="24.5" fill="#78bfff" />
-      <path d="M63 63h49v23a26 26 0 0 1-26 26H63Z" fill="#8edb78" />
+      <rect width="120" height="120" rx="32" fill="#3346ff" />
+      <g transform="translate(24 24) scale(0.6)">
+        <path d={MARK_TOP} fill="#ffffff" />
+        <path d={MARK_BOTTOM} fill="#ffd23f" />
+      </g>
     </svg>
   );
 }

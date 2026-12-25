@@ -184,7 +184,7 @@ function PeoplePage() {
 
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             strokeWidth={1.75}
           />
           <TextField
@@ -192,7 +192,7 @@ function PeoplePage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search people and lessons"
             aria-label="Search people"
-            className="pl-10 pr-10"
+            className="bg-surface pl-10 pr-10"
           />
           {query ? (
             <button

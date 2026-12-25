@@ -1,6 +1,6 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Plus, Trash2, CalendarClock } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Plus, Trash2, CalendarClock } from "lucide-react";
 import { AppShell, PageHeader } from "@/components/layout/AppShell";
 import { Card, Chip, SectionHeader } from "@/components/ui/primitives";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -163,7 +163,7 @@ function PlannerPage() {
                   addGuard.current = false;
                   setOpen(true);
                 }}
-                className="inline-flex items-center gap-1"
+                className="-my-3 inline-flex min-h-11 items-center gap-1 px-2 font-semibold"
               >
                 <Plus className="h-3 w-3" /> Add
               </button>
@@ -192,17 +192,20 @@ function PlannerPage() {
                         updateTask(t.id, { done: !t.done });
                       }}
                       className={cn(
-                        "h-4 w-4 rounded-full border transition-colors",
-                        t.done ? "border-transparent gradient-primary" : "border-border",
+                        "relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors after:absolute after:-inset-2.5",
+                        t.done ? "border-transparent gradient-primary" : "border-border-strong",
                       )}
-                      aria-label="Toggle"
-                    />
+                      aria-pressed={t.done}
+                      aria-label={`${t.title || "Task"} done`}
+                    >
+                      {t.done ? <Check className="h-3.5 w-3.5" strokeWidth={3.5} /> : null}
+                    </button>
                     <input
                       {...NO_AUTOFILL_PROPS}
                       value={t.title}
                       onChange={(e) => updateTask(t.id, { title: e.target.value })}
                       className={cn(
-                        "flex-1 bg-transparent text-[13.5px] outline-none",
+                        "min-w-0 flex-1 bg-transparent text-[15px] outline-none",
                         t.done ? "text-muted-foreground line-through" : "",
                       )}
                     />

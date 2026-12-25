@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <DemoBanner />
       <SideNav />
       <div className="flex min-w-0 flex-1 flex-col">
-        <main className="animate-float-in flex-1 pb-32 pt-[max(env(safe-area-inset-top),12px)] lg:pb-16 lg:pt-8">
+        <main className="animate-float-in flex-1 pb-32 pt-[max(var(--safe-top),12px)] lg:pb-16 lg:pt-8">
           <div className="mx-auto w-full max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg lg:px-6 xl:max-w-screen-xl">
             {children}
           </div>

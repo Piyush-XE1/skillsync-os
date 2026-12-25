@@ -27,7 +27,8 @@ export function useNotificationRunner() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const open = (path: string) => {
-      if (!path) return;
+      // In-app paths only: the value arrives through an Android intent.
+      if (!/^\/(?!\/)/.test(path)) return;
       void navigate({ to: path }).catch(() => {});
     };
     const onOpen = (event: Event) => {

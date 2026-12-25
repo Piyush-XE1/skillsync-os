@@ -251,7 +251,7 @@ function FocusPage() {
                     cy="130"
                     r="120"
                     fill="none"
-                    stroke="oklch(1 0 0 / 0.06)"
+                    stroke="var(--border)"
                     strokeWidth="10"
                   />
                   <circle
@@ -282,7 +282,7 @@ function FocusPage() {
                 value={task}
                 onChange={(e) => setTask(e.target.value)}
                 placeholder={isFocus ? "What are you working on?" : "Take a breather…"}
-                className="mx-auto mt-5 w-full max-w-[280px] rounded-[12px] border border-transparent bg-surface-2 px-3.5 py-2 text-center text-[13px] text-foreground placeholder:text-muted-foreground/60 focus:border-[var(--primary)]/40 focus:outline-none"
+                className="mx-auto mt-5 w-full max-w-[280px] rounded-[12px] border border-transparent bg-surface-2 px-3.5 py-2 text-center text-[13px] text-foreground placeholder:text-muted-foreground focus:border-[var(--primary)]/40 focus:outline-none"
               />
 
               {/* Controls */}

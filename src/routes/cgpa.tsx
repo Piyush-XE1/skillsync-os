@@ -224,16 +224,16 @@ function CgpaPage() {
                       {sem.subjects.map((sub) => (
                         <div
                           key={sub.id}
-                          className="flex items-center gap-2 rounded-2xl border border-transparent bg-surface-2 px-3 py-2"
+                          className="flex flex-wrap items-center gap-2 rounded-2xl bg-surface-2 px-3 py-2.5"
                         >
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate text-[13px] font-medium">{sub.name}</div>
+                          <div className="min-w-0 flex-1 basis-full sm:basis-0">
+                            <div className="truncate text-[14px] font-semibold">{sub.name}</div>
                             <div className="text-[12px] text-muted-foreground">
                               {sub.code ? `${sub.code} · ` : ""}
                               {sub.credits} credits
                             </div>
                           </div>
-                          <div className="flex items-center gap-1">
+                          <div className="flex w-full items-center gap-1 sm:w-auto">
                             {GRADE_KEYS.map((g) => (
                               <button
                                 key={g}
@@ -242,7 +242,7 @@ function CgpaPage() {
                                   haptics.selection();
                                 }}
                                 className={cn(
-                                  "flex h-7 w-7 items-center justify-center rounded-md text-[12px] font-semibold transition-colors",
+                                  "flex h-9 min-w-0 flex-1 items-center justify-center rounded-lg text-[13px] font-semibold sm:w-9 transition-colors",
                                   sub.grade === g
                                     ? "gradient-primary text-white"
                                     : "text-muted-foreground hover:bg-foreground/[0.05]",
@@ -254,9 +254,9 @@ function CgpaPage() {
                             <button
                               onClick={() => deleteCgpaSubject(sem.id, sub.id)}
                               aria-label={`Remove ${sub.name}`}
-                              className="ml-1 flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-danger/10 hover:text-danger"
+                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-danger/10 hover:text-danger"
                             >
-                              <Trash2 className="h-3 w-3" strokeWidth={1.75} />
+                              <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                             </button>
                           </div>
                         </div>

@@ -97,7 +97,7 @@ export function BottomNav() {
         aria-label="Primary"
         aria-hidden={hidden}
         className={cn(
-          "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(env(safe-area-inset-bottom),10px)] transition-all duration-200 ease-[var(--ease-out-soft)] lg:hidden",
+          "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(var(--safe-bottom),10px)] transition-all duration-200 ease-[var(--ease-out-soft)] lg:hidden",
           hidden && "translate-y-[140%] opacity-0",
         )}
       >

@@ -124,7 +124,7 @@ function SearchPage() {
 
   return (
     <div className="relative min-h-[100dvh] w-full">
-      <div className="mx-auto w-full max-w-screen-sm px-5 pt-[max(env(safe-area-inset-top),24px)] lg:max-w-screen-md lg:pt-16">
+      <div className="mx-auto w-full max-w-screen-sm px-5 pt-[max(var(--safe-top),24px)] lg:max-w-screen-md lg:pt-16">
         {/* Input */}
         <div className="glass flex items-center gap-3 rounded-[18px] px-4 py-3.5 shadow-[var(--shadow-float)]">
           <SearchIcon className="h-4.5 w-4.5 shrink-0 text-muted-foreground" strokeWidth={2} />
@@ -148,7 +148,7 @@ function SearchPage() {
               }
             }}
             placeholder="Search roadmaps, topics, notes, projects, habits…"
-            className="min-w-0 flex-1 bg-transparent text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
           <span className="hidden shrink-0 rounded-md border border-transparent bg-surface-2 px-1.5 py-0.5 text-[12px] font-medium text-muted-foreground sm:block">
             ESC

@@ -471,7 +471,7 @@ function GoogleSetupSheet({
           : "A one-time OAuth client ID lets Google securely identify this SkillSync installation."
       }
       footer={
-        <div className="space-y-2 pb-[max(env(safe-area-inset-bottom),12px)]">
+        <div className="space-y-2 pb-[max(var(--safe-bottom),12px)]">
           <Button
             className="gradient-primary h-11 w-full"
             disabled={busy || signingIn || !clientId.trim()}

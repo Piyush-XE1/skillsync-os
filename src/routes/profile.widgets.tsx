@@ -156,7 +156,7 @@ function WidgetsPage() {
             <span className="text-foreground">Widgets</span> →{" "}
             <span className="text-foreground">SkillSync</span> to add them.
           </p>
-          <p className="mt-1.5 text-[11px] text-muted-foreground/75">
+          <p className="mt-1.5 text-[11px] text-muted-foreground">
             The sticky note stays on the device. Expense logging and habit checkmarks use the same
             local records as the app.
           </p>
@@ -234,7 +234,7 @@ function WidgetsPage() {
                   <WidgetPreview type={widget.type} snapshot={snapshot} />
 
                   <div className="mt-auto flex items-center justify-between gap-3">
-                    <span className="min-w-0 truncate text-[11px] text-muted-foreground/80">
+                    <span className="min-w-0 truncate text-[11px] text-muted-foreground">
                       {widget.interaction}
                     </span>
                     <button
@@ -248,7 +248,7 @@ function WidgetsPage() {
                     </button>
                   </div>
                   {native && !pinningSupported ? (
-                    <p className="text-[10.5px] leading-relaxed text-muted-foreground/70">
+                    <p className="text-[10.5px] leading-relaxed text-muted-foreground">
                       Your launcher may not open a pin dialog — add it from the widget picker
                       instead.
                     </p>
@@ -291,7 +291,7 @@ function WidgetsPage() {
               </div>
             ))}
           </Card>
-          <p className="px-1 text-[11px] leading-relaxed text-muted-foreground/70">
+          <p className="px-1 text-[11px] leading-relaxed text-muted-foreground">
             Widgets never send anything off the device. The note stays in Android local storage;
             habits come from a snapshot the app writes.
           </p>

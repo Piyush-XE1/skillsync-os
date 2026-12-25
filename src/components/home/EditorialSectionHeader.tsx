@@ -24,7 +24,7 @@ export function EditorialSectionHeader({
         </h2>
         <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{subtitle}</p>
         {meta ? (
-          <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
+          <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
             {meta}
           </p>
         ) : null}

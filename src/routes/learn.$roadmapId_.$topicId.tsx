@@ -276,7 +276,7 @@ function TopicDetail() {
                   {c.done ? (
                     <CheckCircle2 className="h-5 w-5 text-[var(--primary)]" />
                   ) : (
-                    <Circle className="h-5 w-5 text-muted-foreground/60" strokeWidth={1.5} />
+                    <Circle className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />
                   )}
                 </button>
                 <input
@@ -517,7 +517,7 @@ function SubtopicBlock({
                   {c.done ? (
                     <CheckCircle2 className="h-4 w-4 text-[var(--primary)]" />
                   ) : (
-                    <Circle className="h-4 w-4 text-muted-foreground/60" strokeWidth={1.5} />
+                    <Circle className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
                   )}
                 </button>
                 <input

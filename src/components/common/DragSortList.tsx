@@ -781,7 +781,7 @@ export function DragHandle({
       type="button"
       {...props}
       className={cn(
-        "flex h-8 w-6 shrink-0 touch-none cursor-grab items-center justify-center rounded-lg text-muted-foreground/45 transition-colors",
+        "relative flex h-8 w-6 shrink-0 touch-none after:absolute after:-inset-x-1.5 after:-inset-y-2 cursor-grab items-center justify-center rounded-lg text-muted-foreground/70 transition-colors",
         "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/[0.06] [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground",
         active && "cursor-grabbing bg-foreground/[0.08] text-foreground",
         className,

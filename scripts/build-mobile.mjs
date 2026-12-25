@@ -18,7 +18,15 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { cpSync, copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -41,6 +49,13 @@ const SERVER_CANDIDATES = [
 const ls = (dir) => (existsSync(dir) ? readdirSync(dir).join(", ") : "<missing>");
 
 /* ------------------------------- 1. build ------------------------------- */
+
+// Start clean. Vite may write to .output while an earlier run's copy still sits in
+// dist/client; picking that one up shipped a new page with old, missing scripts:
+// an app that opens to a blank screen.
+for (const dir of [join(root, "dist"), join(root, ".output")]) {
+  rmSync(dir, { recursive: true, force: true });
+}
 
 console.log("\n> vite build");
 const bin = process.platform === "win32" ? "npx.cmd" : "npx";
@@ -115,6 +130,12 @@ if (!existsSync(join(targetDir, "index.html"))) {
 }
 if (!existsSync(join(targetDir, "assets"))) {
   throw new Error(`dist/client/assets is missing — contents: ${ls(targetDir)}`);
+}
+const missing = [...html.matchAll(/(?:src|href)="(\/assets\/[^"?]+)/g)]
+  .map((match) => match[1])
+  .filter((file) => !existsSync(join(targetDir, file)));
+if (missing.length) {
+  throw new Error(`The shell points at files that were not built: ${missing.join(", ")}`);
 }
 const remote = html.match(/(?:src|href)="https?:\/\/[^"]+"/g) ?? [];
 if (remote.length) {

@@ -616,7 +616,7 @@ function ExpensesPage() {
 
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             strokeWidth={1.75}
           />
           <TextField
@@ -624,7 +624,7 @@ function ExpensesPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search title, description or tags"
             aria-label="Search expenses"
-            className="pl-10 pr-10"
+            className="bg-surface pl-10 pr-10"
           />
           {query ? (
             <button

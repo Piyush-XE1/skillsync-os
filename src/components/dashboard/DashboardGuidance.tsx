@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BellRing, Sparkles } from "lucide-react";
-import { todayISO } from "@/lib/date";
+import { useClock } from "@/hooks/use-clock";
 import { firstRecoveryHabit } from "@/lib/habit-streaks";
 import { useAppStore } from "@/store/useAppStore";
 import { cn } from "@/lib/utils";
@@ -11,13 +11,7 @@ export function DashboardGuidance() {
   const modules = useAppStore((state) => state.preferences.modules);
   const habits = useAppStore((state) => state.habits);
   const habitLogs = useAppStore((state) => state.habitLogs);
-  const [now, setNow] = useState(() => new Date());
-  const today = todayISO(now);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const { today, hour } = useClock();
 
   const recoveryHabit = useMemo(
     () => (modules.habits ? firstRecoveryHabit(habits, habitLogs, today) : null),
@@ -30,7 +24,7 @@ export function DashboardGuidance() {
     );
     return habits.filter((habit) => !completed.has(habit.id));
   }, [habits, habitLogs, modules.habits, today]);
-  const protectStreak = modules.habits && now.getHours() >= 20 && incompleteHabits.length > 0;
+  const protectStreak = modules.habits && hour >= 20 && incompleteHabits.length > 0;
 
   if (!recoveryHabit && !protectStreak) return null;
 

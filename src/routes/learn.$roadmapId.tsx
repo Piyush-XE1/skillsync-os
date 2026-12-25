@@ -264,10 +264,7 @@ function RoadmapDetail() {
                             {done ? (
                               <CheckCircle2 className="h-5 w-5" style={{ color: accent }} />
                             ) : (
-                              <Circle
-                                className="h-5 w-5 text-muted-foreground/60"
-                                strokeWidth={1.5}
-                              />
+                              <Circle className="h-5 w-5 text-muted-foreground" strokeWidth={1.5} />
                             )}
                           </button>
                           <button
@@ -418,7 +415,7 @@ function RoadmapDetail() {
                                               />
                                             ) : (
                                               <Circle
-                                                className="h-5 w-5 text-muted-foreground/60"
+                                                className="h-5 w-5 text-muted-foreground"
                                                 strokeWidth={1.5}
                                               />
                                             )}
@@ -523,7 +520,7 @@ function RoadmapDetail() {
                                                           />
                                                         ) : (
                                                           <Circle
-                                                            className="h-4 w-4 text-muted-foreground/60"
+                                                            className="h-4 w-4 text-muted-foreground"
                                                             strokeWidth={1.5}
                                                           />
                                                         )}
@@ -593,7 +590,7 @@ function RoadmapDetail() {
                                                                 />
                                                               ) : (
                                                                 <Circle
-                                                                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60"
+                                                                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
                                                                   strokeWidth={1.5}
                                                                 />
                                                               )}

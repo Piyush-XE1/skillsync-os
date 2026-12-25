@@ -214,7 +214,7 @@ export function BackupSection() {
         title="Your backup is ready"
         description="Save this portable copy somewhere you can find if this device is lost or reset."
         footer={
-          <div className="pb-[max(env(safe-area-inset-bottom),12px)]">
+          <div className="pb-[max(var(--safe-bottom),12px)]">
             <Button
               className="gradient-primary h-11 w-full"
               onClick={() => void saveCreated("download")}

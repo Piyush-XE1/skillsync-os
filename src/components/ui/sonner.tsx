@@ -1,30 +1,26 @@
 import { Toaster as Sonner } from "sonner";
+import { useOverlayOpen } from "@/hooks/use-keyboard-inset";
 
-type ToasterProps = React.ComponentProps<typeof Sonner>;
-
-const Toaster = ({ ...props }: ToasterProps) => {
+/**
+ * Messages appear above the navigation bar, where a thumb can reach "Undo".
+ * While a sheet is open they move to the top, clear of its buttons.
+ * The look lives in styles.css under `.toaster`.
+ */
+export function Toaster() {
+  const overlayOpen = useOverlayOpen();
+  const offset = {
+    top: "calc(var(--safe-top) + 12px)",
+    bottom: "calc(max(var(--safe-bottom), 10px) + 92px)",
+    left: 12,
+    right: 12,
+  };
   return (
     <Sonner
-      className="toaster group"
-      position="top-center"
-      offset={16}
-      toastOptions={{
-        classNames: {
-          toast:
-            "group toast glass group-[.toaster]:rounded-[16px] group-[.toaster]:bg-surface/90 group-[.toaster]:text-foreground group-[.toaster]:shadow-[var(--shadow-float)]",
-          title: "group-[.toast]:text-[14px] group-[.toast]:font-medium",
-          description: "group-[.toast]:text-muted-foreground group-[.toast]:text-[13px]",
-          actionButton:
-            "group-[.toast]:gradient-primary group-[.toast]:text-primary-foreground group-[.toast]:rounded-2xl",
-          cancelButton:
-            "group-[.toast]:bg-foreground/[0.06] group-[.toast]:text-muted-foreground group-[.toast]:rounded-2xl",
-          success: "group-[.toaster]:text-success",
-          error: "group-[.toaster]:text-danger",
-        },
-      }}
-      {...props}
+      className="toaster"
+      position={overlayOpen ? "top-center" : "bottom-center"}
+      offset={offset}
+      mobileOffset={offset}
+      visibleToasts={2}
     />
   );
-};
-
-export { Toaster };
+}

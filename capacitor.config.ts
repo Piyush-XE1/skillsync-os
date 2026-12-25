@@ -6,9 +6,17 @@ const config: CapacitorConfig = {
   webDir: "dist/client",
   server: {
     androidScheme: "https",
+    // Shown instead of a broken app when the phone's WebView is too old.
+    errorPath: "webview-help.html",
   },
   android: {
-    backgroundColor: "#111113",
+    backgroundColor: "#3346ff",
+    // Tailwind 4 needs cascade layers, @property and color-mix().
+    minWebViewVersion: 111,
+  },
+  plugins: {
+    // White bar icons over the cobalt start; the app takes over from there.
+    SystemBars: { style: "DARK" },
   },
 };
 

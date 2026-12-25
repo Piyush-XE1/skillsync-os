@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Same soft charcoal as the app's own background (styles.css). -->
-    <color name="skillsyncBackground">#111113</color>
-    <color name="colorPrimary">#111113</color>
-    <color name="colorPrimaryDark">#111113</color>
-    <color name="colorAccent">#F4F3EF</color>
+    <!-- The splash screen, launcher icon and Home header: the brand colour in styles.css. -->
+    <color name="skillsyncBrand">#3346FF</color>
+    <color name="colorPrimary">#3346FF</color>
+    <color name="colorPrimaryDark">#3346FF</color>
+    <color name="colorAccent">#3346FF</color>
 
-    <!-- Home screen widgets are solid blocks of their area's colour with dark
+    <!-- Home screen widgets are solid blocks of their area's colour with indigo
          ink on top. Keep these in step with the [data-area] rules in styles.css. -->
-    <color name="widgetHabits">#8EDB78</color>
-    <color name="widgetMoney">#FFD34E</color>
-    <color name="widgetNotes">#EFDFB4</color>
-    <color name="widgetInk">#151517</color>
-    <color name="widgetInkMuted">#B8151517</color>
-    <color name="widgetInkFaint">#73151517</color>
-    <color name="widgetInkSoft">#1A151517</color>
+    <color name="widgetHabits">#86DC70</color>
+    <color name="widgetMoney">#FFD23F</color>
+    <color name="widgetNotes">#F3D98F</color>
+    <color name="widgetInk">#1D1F4E</color>
+    <color name="widgetInkMuted">#CC1D1F4E</color>
+    <color name="widgetInkFaint">#731D1F4E</color>
+    <color name="widgetInkSoft">#73FFFFFF</color>
 
-    <!-- The sticky-note editor is a dark sheet, like the app's own. -->
-    <color name="widgetBackground">#1B1B1E</color>
-    <color name="widgetSurface">#27272B</color>
-    <color name="widgetText">#F4F3EF</color>
-    <color name="widgetMuted">#A6A5A1</color>
+    <!-- The sticky-note editor is a white sheet, like the app's own. -->
+    <color name="widgetBackground">#FFFFFF</color>
+    <color name="widgetSurface">#EEF1FF</color>
+    <color name="widgetText">#1D1F4E</color>
+    <color name="widgetMuted">#565981</color>
 </resources>

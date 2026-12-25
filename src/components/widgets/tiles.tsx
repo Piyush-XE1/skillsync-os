@@ -14,6 +14,7 @@ import {
 import { Chip, ProgressBar } from "@/components/ui/primitives";
 import { Sparkline, getAxisLabel } from "@/components/common/Charts";
 import { StatValue, WidgetFrame, WidgetLink, type WidgetProps } from "./WidgetFrame";
+import { useToday } from "@/hooks/use-clock";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 import { focusTotals } from "@/lib/focus";
 import { dataForEnabledModules } from "@/lib/modules";
@@ -21,7 +22,7 @@ import { effortByDay, focusDaily } from "@/lib/trends";
 import { codingStats } from "@/lib/coding";
 import { careerStats } from "@/lib/career";
 import { cumulativeGpa, semesterGpa } from "@/lib/cgpa";
-import { dateISO, todayISO } from "@/lib/date";
+import { dateISO, fromISO } from "@/lib/date";
 import { cn } from "@/lib/utils";
 import type { AppData } from "@/lib/schema";
 
@@ -45,7 +46,9 @@ function money(n: number) {
 export function FocusTodayWidget({ size, ...chrome }: WidgetProps) {
   const hydrated = useHydrated();
   const sessions = useAppStore((s) => s.focus.sessions);
-  const totals = useMemo(() => focusTotals(sessions), [sessions]);
+  const today = useToday();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const totals = useMemo(() => focusTotals(sessions), [sessions, today]);
   return (
     <WidgetFrame
       size={size}
@@ -76,7 +79,7 @@ export function HabitsTodayWidget({ size, ...chrome }: WidgetProps) {
   const hydrated = useHydrated();
   const habits = useAppStore((s) => s.habits);
   const logs = useAppStore((s) => s.habitLogs);
-  const today = todayISO();
+  const today = useToday();
   const done = useMemo(
     () => new Set(logs.filter((l) => l.date === today).map((l) => l.habitId)).size,
     [logs, today],
@@ -117,6 +120,7 @@ export function MomentumWidget({ size, ...chrome }: WidgetProps) {
   const codingProblems = useAppStore((s) => s.coding.problems);
   const roadmaps = useAppStore((s) => s.roadmaps);
   const modules = useAppStore((s) => s.preferences.modules);
+  const today = useToday();
   const week = useMemo(() => {
     const data = useAppStore.getState() as unknown as AppData;
     return effortByDay(dataForEnabledModules(data, modules), 7).map((d) => ({
@@ -124,7 +128,7 @@ export function MomentumWidget({ size, ...chrome }: WidgetProps) {
       value: d.value,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [habitLogs, planner, focusSessions, codingProblems, roadmaps, modules]);
+  }, [habitLogs, planner, focusSessions, codingProblems, roadmaps, modules, today]);
   const total = week.reduce((sum, d) => sum + d.value, 0);
   return (
     <WidgetFrame
@@ -150,11 +154,12 @@ export function MomentumWidget({ size, ...chrome }: WidgetProps) {
 export function DeepWorkWidget({ size, ...chrome }: WidgetProps) {
   const hydrated = useHydrated();
   const sessions = useAppStore((s) => s.focus.sessions);
+  const today = useToday();
   const week = useMemo(() => {
     const data = useAppStore.getState() as unknown as AppData;
     return focusDaily(data, 7).map((d) => ({ label: getAxisLabel(d.label), value: d.value }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sessions]);
+  }, [sessions, today]);
   const total = week.reduce((sum, d) => sum + d.value, 0);
   return (
     <WidgetFrame
@@ -178,20 +183,20 @@ export function DeepWorkWidget({ size, ...chrome }: WidgetProps) {
 export function SolvedWidget({ size, ...chrome }: WidgetProps) {
   const hydrated = useHydrated();
   const problems = useAppStore((s) => s.coding.problems);
+  const today = useToday();
   const week = useMemo(() => {
     const perDay = new Map<string, number>();
     for (const p of problems) {
       const day = dateISO(new Date(p.solvedAt));
       perDay.set(day, (perDay.get(day) ?? 0) + 1);
     }
-    const today = todayISO();
     return Array.from({ length: 7 }).map((_, i) => {
-      const date = new Date(today);
+      const date = fromISO(today);
       date.setDate(date.getDate() - (6 - i));
       const iso = dateISO(date);
       return { label: getAxisLabel(iso), value: perDay.get(iso) ?? 0 };
     });
-  }, [problems]);
+  }, [problems, today]);
   const total = week.reduce((sum, d) => sum + d.value, 0);
   return (
     <WidgetFrame
@@ -217,8 +222,8 @@ export function SolvedWidget({ size, ...chrome }: WidgetProps) {
 export function ExpensesWidget({ size, ...chrome }: WidgetProps) {
   const hydrated = useHydrated();
   const transactions = useAppStore((s) => s.expenses.transactions);
+  const key = useToday().slice(0, 7);
   const month = useMemo(() => {
-    const key = todayISO().slice(0, 7);
     let credit = 0;
     let debit = 0;
     let count = 0;
@@ -229,7 +234,7 @@ export function ExpensesWidget({ size, ...chrome }: WidgetProps) {
       else debit += t.amount;
     }
     return { credit, debit, count, balance: credit - debit };
-  }, [transactions]);
+  }, [transactions, key]);
   const total = month.credit + month.debit;
   const creditShare = total > 0 ? (month.credit / total) * 100 : 50;
   return (

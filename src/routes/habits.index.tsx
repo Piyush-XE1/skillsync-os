@@ -9,8 +9,9 @@ import { SemanticIcon, SemanticIconPicker } from "@/components/common/SemanticIc
 import { BottomSheet } from "@/components/edit/Sheet";
 import { TextField } from "@/components/edit/Fields";
 import { ActionButton } from "@/components/edit/Buttons";
+import { useToday } from "@/hooks/use-clock";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
-import { todayISO, addDaysISO } from "@/lib/date";
+import { addDaysISO } from "@/lib/date";
 import { DEFAULT_HABIT_ICON } from "@/lib/semantic-icons";
 import { emergencyFreezeCandidate, habitStreak } from "@/lib/habit-streaks";
 import { cn } from "@/lib/utils";
@@ -50,7 +51,7 @@ function HabitsPage() {
     if (open) addGuard.current = false;
   }, [open]);
 
-  const today = todayISO();
+  const today = useToday();
   const last7 = useMemo(
     () => Array.from({ length: 7 }).map((_, i) => addDaysISO(today, -6 + i)),
     [today],
@@ -187,7 +188,7 @@ function HabitsPage() {
                         <Flame className="h-3 w-3" /> {streak} day streak
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+                    <ChevronRight className="h-4 w-4 text-muted-foreground" />
                   </div>
                 </div>
 

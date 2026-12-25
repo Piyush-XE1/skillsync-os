@@ -10,6 +10,7 @@ import {
   WIDGET_BY_ID,
   availableWidgets,
   normalizeWidgetLayout,
+  RETIRED_WIDGETS,
   type WidgetId,
   type WidgetPlacement,
 } from "@/lib/widgets";
@@ -123,7 +124,9 @@ export function WidgetCustomizer({ open, onClose }: { open: boolean; onClose: ()
 
   const onDashboard = normalized.filter((entry) => entry.visible && allowed.has(entry.id));
   const available = normalized.filter((entry) => !entry.visible && allowed.has(entry.id));
-  const hiddenByModule = normalized.filter((entry) => !allowed.has(entry.id));
+  const hiddenByModule = normalized.filter(
+    (entry) => !allowed.has(entry.id) && !RETIRED_WIDGETS.has(entry.id),
+  );
 
   const reset = () => {
     const previous = normalized;

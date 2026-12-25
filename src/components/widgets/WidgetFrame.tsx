@@ -86,7 +86,7 @@ export function WidgetFrame({
           "motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px",
           solid && "block-solid",
           dragging &&
-            "border-[color-mix(in_oklab,var(--primary)_45%,transparent)] shadow-[0_30px_60px_-26px_oklch(0_0_0/0.95)] ring-1 ring-[color-mix(in_oklab,var(--primary)_35%,transparent)]",
+            "border-[color-mix(in_oklab,var(--primary)_45%,transparent)] shadow-[0_30px_60px_-26px_rgba(29,31,78,0.5)] ring-1 ring-[color-mix(in_oklab,var(--primary)_35%,transparent)]",
           customizing &&
             !dragging &&
             "border-dashed border-[color-mix(in_oklab,var(--primary)_28%,transparent)]",

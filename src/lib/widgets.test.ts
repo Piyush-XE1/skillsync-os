@@ -118,8 +118,7 @@ describe("visibleWidgets", () => {
     expect(shown).not.toContain("solved");
     expect(shown).not.toContain("momentum");
     expect(shown).not.toContain("weekReview");
-    expect(shown).not.toContain("quickAccess");
-    expect(shown).toContain("goals");
+    expect(shown).toContain("quote");
   });
 
   it("keeps aggregate widgets only when at least one contributing module is enabled", () => {
@@ -130,12 +129,20 @@ describe("visibleWidgets", () => {
     expect(shown).toContain("weekReview");
     expect(shown).not.toContain("habits");
     expect(shown).not.toContain("today");
-    expect(shown).toContain("quickAccess");
+  });
+
+  it("neither shows nor offers widgets that were taken off Home", () => {
+    const layout = defaultWidgetLayout().map((e) => ({ ...e, visible: true }));
+    const offered = availableWidgets(ALL_MODULES).map((def) => def.id);
+    for (const id of ["goals", "quickAccess"]) {
+      expect(ids(visibleWidgets(layout, ALL_MODULES))).not.toContain(id);
+      expect(offered).not.toContain(id);
+    }
   });
 
   it("respects per-widget visibility", () => {
-    const layout = setWidgetVisible(defaultWidgetLayout(), "goals", false);
-    expect(ids(visibleWidgets(layout, ALL_MODULES))).not.toContain("goals");
+    const layout = setWidgetVisible(defaultWidgetLayout(), "quote", false);
+    expect(ids(visibleWidgets(layout, ALL_MODULES))).not.toContain("quote");
   });
 
   it("keeps the user's order", () => {

@@ -112,7 +112,7 @@ export function PhaseNode({ pct, position, color, className }: PhaseNodeProps) {
           boxShadow: `0 8px 22px -8px ${color}cc`,
         }}
       >
-        <span className="flex h-full w-full items-center justify-center rounded-full bg-black/25 backdrop-blur-sm">
+        <span className="flex h-full w-full items-center justify-center rounded-full bg-transparent">
           <Check className="h-5 w-5 text-white" strokeWidth={2.75} />
         </span>
       </span>
@@ -134,7 +134,7 @@ export function PhaseNode({ pct, position, color, className }: PhaseNodeProps) {
         <span className="flex h-full w-full items-center justify-center rounded-full bg-card">
           <span
             className="text-[13px] font-bold tabular-nums"
-            style={{ color: `color-mix(in oklab, ${color} 75%, white)` }}
+            style={{ color: `color-mix(in oklab, ${color} 75%, var(--ink))` }}
           >
             {position}
           </span>
@@ -150,7 +150,7 @@ export function PhaseNode({ pct, position, color, className }: PhaseNodeProps) {
         className,
       )}
     >
-      <span className="text-[13px] font-semibold tabular-nums text-muted-foreground/70">
+      <span className="text-[13px] font-semibold tabular-nums text-muted-foreground">
         {position}
       </span>
     </span>
@@ -198,9 +198,7 @@ export function RouteFinish({
             : undefined
         }
       >
-        <Flag
-          className={cn("h-[18px] w-[18px]", done ? "text-white" : "text-muted-foreground/70")}
-        />
+        <Flag className={cn("h-[18px] w-[18px]", done ? "text-white" : "text-muted-foreground")} />
       </span>
       <span className="text-[13px] font-semibold text-muted-foreground">{label}</span>
     </div>

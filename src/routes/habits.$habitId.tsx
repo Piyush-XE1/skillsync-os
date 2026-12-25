@@ -8,6 +8,7 @@ import { SemanticIcon, SemanticIconPicker } from "@/components/common/SemanticIc
 import { BottomSheet, ConfirmDialog } from "@/components/edit/Sheet";
 import { TextField } from "@/components/edit/Fields";
 import { ActionButton, IconButton } from "@/components/edit/Buttons";
+import { useToday } from "@/hooks/use-clock";
 import { useAppStore, useHydrated } from "@/store/useAppStore";
 import { todayISO, addDaysISO, fromISO } from "@/lib/date";
 import { DEFAULT_HABIT_ICON } from "@/lib/semantic-icons";
@@ -52,7 +53,7 @@ function HabitDetail() {
   const [monthOffset, setMonthOffset] = useState(0);
 
   const doneSet = useMemo(() => new Set(logs.map((l) => l.date)), [logs]);
-  const today = todayISO();
+  const today = useToday();
 
   const currentStreak = useMemo(() => {
     let s = 0;
@@ -316,7 +317,7 @@ function HabitDetail() {
               max={today}
               onChange={(e) => setStartInput(e.target.value)}
             />
-            <p className="text-[12px] text-muted-foreground/80">
+            <p className="text-[12px] text-muted-foreground">
               Stats and calendar are calculated from this date. Check-ins before this date are
               preserved but ignored in totals.
             </p>

@@ -16,7 +16,6 @@ let open = false;
  * difference stays 0 — detecting "open" needs the focus + shrink fallback.
  */
 let baselineHeight = 0;
-let editableFocusCount = 0;
 
 const KEYBOARD_THRESHOLD = 120;
 
@@ -70,7 +69,6 @@ function start() {
     "focusin",
     (e) => {
       if (isEditable(e.target)) {
-        editableFocusCount += 1;
         measure();
       }
     },
@@ -80,7 +78,6 @@ function start() {
     "focusout",
     (e) => {
       if (isEditable(e.target)) {
-        editableFocusCount = Math.max(0, editableFocusCount - 1);
         // The keyboard dismissal animation resizes the viewport; measure both
         // now and just after it typically completes.
         measure();
@@ -92,16 +89,19 @@ function start() {
 
   let frame = 0;
   const measureNow = () => {
+    // Asked fresh each time: a field removed while focused (a sheet closing)
+    // never sends focusout, so counting events would get stuck.
+    const editing = isEditable(document.activeElement);
     // Refreshed only while nothing editable is focused, so an open keyboard
     // never poisons the baseline.
-    if (editableFocusCount === 0) {
+    if (!editing) {
       baselineHeight = Math.max(baselineHeight, vv.height);
     }
     const raw = window.innerHeight - (vv.height + vv.offsetTop);
     const shrink = baselineHeight > 0 ? baselineHeight - (vv.height + vv.offsetTop) : 0;
     publish(
       Math.max(0, Math.round(raw)),
-      raw > KEYBOARD_THRESHOLD || (editableFocusCount > 0 && shrink > KEYBOARD_THRESHOLD),
+      raw > KEYBOARD_THRESHOLD || (editing && shrink > KEYBOARD_THRESHOLD),
     );
   };
   const measure = () => {

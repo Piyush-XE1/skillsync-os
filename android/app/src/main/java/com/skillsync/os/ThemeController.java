@@ -1,86 +1,100 @@
 package com.skillsync.os;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.os.Build;
 import android.view.View;
 import android.view.Window;
+import android.webkit.WebView;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 /**
- * Mirrors the SkillSync in-app theme onto the Android window: transparent
- * edge-to-edge system bars with the correct icon contrast, plus a matching
- * window background so no flash of the wrong colour appears at launch.
+ * Keeps the Android window in step with the web app: transparent edge-to-edge
+ * bars, readable bar icons, and a window colour that never shows a stray flash.
  *
- * The OS colour scheme is never read — SkillSync's own Theme setting is the
- * single source of truth. The last used theme is cached in SharedPreferences so
- * the very first frame after a cold start is already correct.
+ * A cold start is always cobalt, the colour of the splash screen and of the
+ * launch cover that takes over from it. The web app then reports the page
+ * colour and which icons can be read over what is on screen.
  */
 final class ThemeController {
 
-    private static final String PREFS = "skillsync_theme";
-    private static final String KEY_THEME = "theme";
-    private static final String KEY_BACKGROUND = "background";
+    /** First WebView that reports safe areas to the page itself. */
+    private static final int EDGE_TO_EDGE_WEBVIEW = 140;
 
-    private static final int DARK_BG = 0xFF111113;
-    private static final int LIGHT_BG = 0xFFFBFAF8;
+    private static boolean lightPage = false;
+    private static Integer pageColor = null;
 
     private ThemeController() {}
 
-    private static SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    /** Cold start: the splash colour, white icons. */
+    static void applyLaunch(Activity activity) {
+        lightPage = false;
+        pageColor = null;
+        reapply(activity);
     }
 
-    /** "light" or "dark" — defaults to dark (SkillSync's signature theme). */
-    static String stored(Context context) {
-        return "light".equals(prefs(context).getString(KEY_THEME, "dark")) ? "light" : "dark";
+    /** "light" asks for dark icons, "dark" for white ones. UI thread only. */
+    static void apply(Activity activity, String theme, String background) {
+        lightPage = "light".equals(theme);
+        pageColor = parseColor(background);
+        reapply(activity);
     }
 
-    static void store(Context context, String theme, Integer background) {
-        SharedPreferences.Editor editor = prefs(context).edit();
-        editor.putString(KEY_THEME, "light".equals(theme) ? "light" : "dark");
-        if (background != null) editor.putInt(KEY_BACKGROUND, background);
-        editor.apply();
-    }
-
-    private static int background(Context context, String theme) {
-        int fallback = "light".equals(theme) ? LIGHT_BG : DARK_BG;
-        return prefs(context).getInt(KEY_BACKGROUND, fallback);
-    }
-
-    /** Applies the given theme to the activity window. Must run on the UI thread. */
-    static void apply(Activity activity, String theme) {
+    /** Restores the last state after the system has redrawn the bars itself. */
+    static void reapply(Activity activity) {
         if (activity == null) return;
-        boolean light = "light".equals(theme);
+        boolean launching = pageColor == null;
+        int color = launching
+                ? ContextCompat.getColor(activity, R.color.skillsyncBrand)
+                : pageColor;
         Window window = activity.getWindow();
-        WindowCompat.setDecorFitsSystemWindows(window, false);
+        WindowCompat.setDecorFitsSystemWindows(window, !canDrawBehindBars());
         window.setStatusBarColor(Color.TRANSPARENT);
         window.setNavigationBarColor(Color.TRANSPARENT);
 
         View decor = window.getDecorView();
-        decor.setBackgroundColor(background(activity, theme));
+        decor.setBackgroundColor(color);
+        if (activity instanceof MainActivity) {
+            WebView webView = ((MainActivity) activity).webView();
+            if (webView != null) {
+                // Until the page has drawn, the splash picture shows through it.
+                webView.setBackgroundColor(launching ? Color.TRANSPARENT : color);
+                View frame = (View) webView.getParent();
+                if (frame != null && launching) frame.setBackgroundResource(R.drawable.splash);
+                else if (frame != null) frame.setBackgroundColor(color);
+            }
+        }
 
         WindowInsetsControllerCompat controller =
                 WindowCompat.getInsetsController(window, decor);
-        // Light theme -> dark icons; dark theme -> light icons.
-        controller.setAppearanceLightStatusBars(light);
-        controller.setAppearanceLightNavigationBars(light);
+        controller.setAppearanceLightStatusBars(lightPage);
+        // Every page is light at the bottom; only the launch screen is not.
+        controller.setAppearanceLightNavigationBars(!launching);
     }
 
-    /** Cold-start path: apply whatever the user last chose. */
-    static void applyStored(Activity activity) {
-        apply(activity, stored(activity));
-    }
-
-    static int parseColor(String value, String theme) {
+    /**
+     * Older WebViews never learn the bar sizes, so on them Android keeps the app
+     * between the bars instead. From Android 15 the system decides for us.
+     */
+    private static boolean canDrawBehindBars() {
+        if (Build.VERSION.SDK_INT >= 35) return true;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false;
         try {
-            if (value != null && value.startsWith("#")) return Color.parseColor(value);
-        } catch (IllegalArgumentException ignored) {
-            // fall through to the theme default
+            String version = WebView.getCurrentWebViewPackage().versionName;
+            return Integer.parseInt(version.split("\\.")[0]) >= EDGE_TO_EDGE_WEBVIEW;
+        } catch (RuntimeException unknown) {
+            return false;
         }
-        return "light".equals(theme) ? LIGHT_BG : DARK_BG;
+    }
+
+    private static Integer parseColor(String value) {
+        try {
+            return value == null ? null : Color.parseColor(value);
+        } catch (IllegalArgumentException invalid) {
+            return null;
+        }
     }
 }

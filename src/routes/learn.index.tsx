@@ -210,7 +210,7 @@ function LearnPage() {
                           </div>
                         </div>
                       </div>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </div>
 
                     <div className="mt-4 rounded-xl border border-transparent bg-surface-2 p-3">
@@ -400,7 +400,7 @@ function LearnPage() {
               <li>• Progress &amp; status</li>
               <li>• IDs &amp; internal metadata</li>
             </ul>
-            <p className="text-[12px] text-muted-foreground/80">
+            <p className="text-[12px] text-muted-foreground">
               These are managed by SkillSync and should not be in the import file.
             </p>
           </section>
@@ -409,10 +409,10 @@ function LearnPage() {
             <h4 className="text-[13px] font-semibold tracking-tight">
               Official SkillSync JSON schema
             </h4>
-            <pre className="max-h-[280px] overflow-auto rounded-xl border border-border bg-black/40 p-3 text-[12px] leading-relaxed text-foreground/80">
+            <pre className="max-h-[280px] overflow-auto rounded-xl border border-border bg-surface-2 p-3 text-[12px] leading-relaxed text-foreground/80">
               <code>{SCHEMA_EXAMPLE}</code>
             </pre>
-            <p className="text-[12px] text-muted-foreground/80">
+            <p className="text-[12px] text-muted-foreground">
               Unknown fields are ignored. Missing optional fields are fine.
             </p>
           </section>
@@ -456,7 +456,7 @@ function FabRow({
         <div className="text-[14px] font-semibold tracking-tight">{title}</div>
         <div className="truncate text-[13px] text-muted-foreground">{desc}</div>
       </div>
-      <ChevronRight className="h-4 w-4 text-muted-foreground/60" />
+      <ChevronRight className="h-4 w-4 text-muted-foreground" />
     </button>
   );
 }

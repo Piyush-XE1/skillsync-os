@@ -145,16 +145,28 @@ alarm in `WidgetScheduler` keeps "today" honest. Full detail:
 
 ## 9. Design system
 
-One dark theme, with one colour per area of the app. `styles.css` sets `--area`
-for each `[data-area="…"]`, and `--primary` is always `var(--area)`, so any
-component using semantic tokens (`var(--primary)`, `card-surface`,
-`gradient-primary`…) takes the colour of whatever area it sits in. The root
-route sets `data-area` from the URL (`areaForPath` in `src/lib/areas.ts`);
-dashboard tiles, navigation items and search results set it on themselves.
+One light theme, with one colour per area of the app. For each
+`[data-area="…"]`, `styles.css` sets a bright `--area` (solid blocks, page tint)
+and a deep `--deep` (text, icons and buttons on white; `--primary` is always
+`var(--deep)`). Components using semantic tokens (`var(--primary)`,
+`card-surface`, `gradient-primary`…) take the colours of whatever area they sit
+in. The root route sets `data-area` from the URL (`areaForPath` in
+`src/lib/areas.ts`); dashboard tiles, navigation items and search results set it
+on themselves.
 
-`block-solid` fills a surface with its area colour and flips the text tokens to
-ink inside it, so children need no special casing. To add an area, add one
-`[data-area]` rule; an unknown area falls back to ivory.
+`block-solid` fills a surface with its area colour, `block-brand` with the brand
+cobalt; both restate the text tokens, so children need no special casing. To add
+an area, add one `[data-area]` rule; an unknown area gets the brand's pair.
+
+**Start-up** is one continuous picture: the native splash (`splash_mark.xml`),
+the window behind the WebView (`splash.xml`), `html.booting` and
+`AppLaunchScreen` all show the same 96dp mark on the same cobalt. Change one and
+change all four. `setStatusBar` (`src/lib/status-bar.ts`) then picks readable
+status-bar icons, and `--safe-top` / `--safe-bottom` hold the bar sizes; use
+those, not `env()`, which older Android WebViews report as zero.
+
+**"Today"** in a component comes from `useToday()` / `useClock()`, never from
+`todayISO()` during render: Android keeps the app open across midnight.
 
 ## 10. Interaction layer — widgets, drag-sort & sound
 

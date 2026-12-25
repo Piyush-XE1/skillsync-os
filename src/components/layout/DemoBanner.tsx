@@ -29,7 +29,7 @@ export function DemoBanner() {
   };
 
   return (
-    <div className="pointer-events-auto fixed inset-x-0 top-0 z-[60] flex justify-center px-3 pt-[max(env(safe-area-inset-top),8px)]">
+    <div className="pointer-events-auto fixed inset-x-0 top-0 z-[60] flex justify-center px-3 pt-[max(var(--safe-top),8px)]">
       <div className="glass animate-float-in flex max-w-2xl items-center gap-2.5 rounded-full border-[color-mix(in_oklab,var(--warning)_35%,transparent)] bg-[color-mix(in_oklab,var(--warning)_10%,transparent)] px-3 py-1.5 shadow-[var(--shadow-float)]">
         <FlaskConical className="h-3.5 w-3.5 shrink-0 text-[var(--warning)]" strokeWidth={2} />
         <span className="min-w-0 flex-1 text-[12px] font-medium text-foreground/90">

@@ -66,7 +66,7 @@ function ModulesPage() {
           <p className="text-[13px] leading-relaxed text-muted-foreground">
             All modules remain free and can be toggled on/off at any time in Profile → Modules.
           </p>
-          <p className="mt-1.5 text-[12px] text-muted-foreground/75">
+          <p className="mt-1.5 text-[12px] text-muted-foreground">
             Turning a module off only hides its navigation and widgets. Your local records stay
             safe.
           </p>

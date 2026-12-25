@@ -97,7 +97,7 @@ export function DataSafetyNotice() {
   return (
     <div
       role="alert"
-      className="fixed inset-x-0 top-0 z-[90] flex justify-center px-3 pt-[max(env(safe-area-inset-top),8px)]"
+      className="fixed inset-x-0 top-0 z-[90] flex justify-center px-3 pt-[max(var(--safe-top),8px)]"
     >
       <div className="w-full max-w-lg rounded-xl border border-transparent bg-surface-2 bg-surface p-4 shadow-[var(--shadow-float)]">
         <div className="flex items-start gap-3">
